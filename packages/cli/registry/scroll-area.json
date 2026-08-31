@@ -1,0 +1,19 @@
+{
+	"name": "scroll-area",
+	"type": "registry:ui",
+	"description": "Tola scroll area component.",
+	"dependencies": [
+		"@base-ui/react"
+	],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/scroll-area.tsx",
+			"target": "components/ui/scroll-area.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport { ScrollArea as ScrollAreaPrimitive } from \"@base-ui/react/scroll-area\";\n\nimport { cn } from \"../../lib/utils\";\n\nfunction ScrollArea({ className, children, ...props }: ScrollAreaPrimitive.Root.Props) {\n\treturn (\n\t\t<ScrollAreaPrimitive.Root data-slot=\"scroll-area\" className={cn(\"relative overflow-hidden\", className)} {...props}>\n\t\t\t<ScrollAreaPrimitive.Viewport data-slot=\"scroll-area-viewport\" className=\"size-full overscroll-contain\">\n\t\t\t\t<ScrollAreaPrimitive.Content data-slot=\"scroll-area-content\">{children}</ScrollAreaPrimitive.Content>\n\t\t\t</ScrollAreaPrimitive.Viewport>\n\t\t\t<ScrollAreaScrollbar />\n\t\t\t<ScrollAreaPrimitive.Corner data-slot=\"scroll-area-corner\" className=\"bg-transparent\" />\n\t\t</ScrollAreaPrimitive.Root>\n\t);\n}\n\nfunction ScrollAreaScrollbar({\n\tclassName,\n\torientation = \"vertical\",\n\t...props\n}: ScrollAreaPrimitive.Scrollbar.Props) {\n\treturn (\n\t\t<ScrollAreaPrimitive.Scrollbar\n\t\t\tdata-slot=\"scroll-area-scrollbar\"\n\t\t\torientation={orientation}\n\t\t\tclassName={cn(\n\t\t\t\t\"flex touch-none p-px transition-colors select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<ScrollAreaPrimitive.Thumb\n\t\t\t\tdata-slot=\"scroll-area-thumb\"\n\t\t\t\tclassName=\"bg-border relative flex-1 rounded-full\"\n\t\t\t/>\n\t\t</ScrollAreaPrimitive.Scrollbar>\n\t);\n}\n\nexport { ScrollArea, ScrollAreaScrollbar };\n"
+		}
+	]
+}

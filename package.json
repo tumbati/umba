@@ -1,0 +1,19 @@
+{
+	"name": "tola",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"scripts": {
+		"lint": "pnpm --filter @tumbati/tola-ui lint",
+		"dev:docs": "pnpm --filter docs dev",
+		"build:docs": "pnpm --filter docs build",
+		"build:registry": "pnpm --filter tola build:registry"
+	},
+	"devDependencies": {
+		"typescript": "^5.9.3"
+	}
+}

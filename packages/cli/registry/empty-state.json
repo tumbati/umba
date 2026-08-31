@@ -1,0 +1,19 @@
+{
+	"name": "empty-state",
+	"type": "registry:ui",
+	"description": "Tola empty state component.",
+	"dependencies": [
+		"lucide-react"
+	],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/empty-state.tsx",
+			"target": "components/ui/empty-state.tsx",
+			"type": "registry:ui",
+			"content": "import type { LucideIcon } from \"lucide-react\";\nimport type * as React from \"react\";\n\nimport { cn } from \"../../lib/utils\";\n\nfunction EmptyState({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"empty-state\"\n\t\t\tclassName={cn(\n\t\t\t\t\"flex flex-col items-center gap-1 rounded-lg border border-dashed border-border px-6 py-12 text-center\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction EmptyStateIcon({ className, icon: Icon, ...props }: React.ComponentProps<\"div\"> & { icon: LucideIcon }) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"empty-state-icon\"\n\t\t\tclassName={cn(\n\t\t\t\t\"mb-3 flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<Icon className=\"size-5\" />\n\t\t</div>\n\t);\n}\n\nfunction EmptyStateTitle({ className, ...props }: React.ComponentProps<\"h3\">) {\n\treturn <h3 data-slot=\"empty-state-title\" className={cn(\"text-sm font-medium\", className)} {...props} />;\n}\n\nfunction EmptyStateDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n\treturn (\n\t\t<p\n\t\t\tdata-slot=\"empty-state-description\"\n\t\t\tclassName={cn(\"mt-1 max-w-sm text-sm text-muted-foreground\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction EmptyStateActions({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn (\n\t\t<div data-slot=\"empty-state-actions\" className={cn(\"mt-4 flex items-center gap-2\", className)} {...props} />\n\t);\n}\n\nexport { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle };\n"
+		}
+	]
+}

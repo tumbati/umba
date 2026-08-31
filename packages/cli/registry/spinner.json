@@ -1,0 +1,19 @@
+{
+	"name": "spinner",
+	"type": "registry:ui",
+	"description": "Tola spinner component.",
+	"dependencies": [
+		"lucide-react"
+	],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/spinner.tsx",
+			"target": "components/ui/spinner.tsx",
+			"type": "registry:ui",
+			"content": "import { Loader2Icon } from \"lucide-react\";\nimport { cn } from \"../../lib/utils\";\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n\treturn (\n\t\t<Loader2Icon role=\"status\" aria-label=\"Loading\" className={cn(\"size-4 animate-spin\", className)} {...props} />\n\t);\n}\n\nexport { Spinner };\n"
+		}
+	]
+}

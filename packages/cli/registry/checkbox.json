@@ -1,0 +1,20 @@
+{
+	"name": "checkbox",
+	"type": "registry:ui",
+	"description": "Tola checkbox component.",
+	"dependencies": [
+		"@base-ui/react",
+		"lucide-react"
+	],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/checkbox.tsx",
+			"target": "components/ui/checkbox.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\";\nimport { CheckIcon } from \"lucide-react\";\nimport * as React from \"react\";\nimport { cn } from \"../../lib/utils\";\n\nexport interface CheckboxProps extends Omit<CheckboxPrimitive.Root.Props, \"render\"> {\n\tlabel?: React.ReactNode;\n\tlabelPosition?: \"left\" | \"right\";\n\t/** Vertical alignment of the checkbox against the label. Use \"start\" for multi-line labels. */\n\talign?: \"center\" | \"start\";\n\tdescription?: React.ReactNode;\n\terror?: string;\n\trequired?: boolean;\n\tcontainerClassName?: string;\n\tlabelClassName?: string;\n\tdescriptionClassName?: string;\n\terrorClassName?: string;\n}\n\nfunction Checkbox({\n\tclassName,\n\tlabel,\n\tlabelPosition = \"right\",\n\talign = \"center\",\n\tdescription,\n\terror,\n\trequired,\n\tcontainerClassName,\n\tlabelClassName,\n\tdescriptionClassName,\n\terrorClassName,\n\tid,\n\tdisabled,\n\t...props\n}: CheckboxProps) {\n\tconst generatedId = React.useId();\n\tconst fieldId = id ?? (label ? `checkbox-${generatedId}` : undefined);\n\tconst descId = description ? `${fieldId}-desc` : undefined;\n\tconst errId = error ? `${fieldId}-error` : undefined;\n\tconst hasError = Boolean(error);\n\tconst hasMeta = Boolean(label || description || error);\n\n\tconst control = (\n\t\t<CheckboxPrimitive.Root\n\t\t\tid={fieldId}\n\t\t\tdata-slot=\"checkbox\"\n\t\t\tdisabled={disabled}\n\t\t\taria-describedby={[descId, errId].filter(Boolean).join(\" \") || undefined}\n\t\t\taria-invalid={hasError || undefined}\n\t\t\tclassName={cn(\n\t\t\t\t\"peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input outline-none transition-colors after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 group-has-disabled/field:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:bg-input/30 dark:data-checked:bg-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<CheckboxPrimitive.Indicator\n\t\t\t\tdata-slot=\"checkbox-indicator\"\n\t\t\t\tclassName=\"grid place-content-center text-current transition-none [&>svg]:size-3.5\"\n\t\t\t>\n\t\t\t\t<CheckIcon />\n\t\t\t</CheckboxPrimitive.Indicator>\n\t\t</CheckboxPrimitive.Root>\n\t);\n\n\tif (!hasMeta) return control;\n\n\tconst labelNode = label && (\n\t\t<label\n\t\t\thtmlFor={fieldId}\n\t\t\tclassName={cn(\n\t\t\t\t\"select-none font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n\t\t\t\tdisabled && \"cursor-not-allowed opacity-50\",\n\t\t\t\tlabelClassName,\n\t\t\t)}\n\t\t>\n\t\t\t{label}\n\t\t\t{required && <span className=\"text-destructive\"> *</span>}\n\t\t</label>\n\t);\n\n\treturn (\n\t\t<div className={cn(\"flex flex-col gap-1\", containerClassName)}>\n\t\t\t<div className={cn(\"flex gap-2\", align === \"start\" ? \"items-start\" : \"items-center\")}>\n\t\t\t\t{labelPosition === \"left\" && labelNode}\n\t\t\t\t{control}\n\t\t\t\t{labelPosition === \"right\" && labelNode}\n\t\t\t</div>\n\t\t\t{description && !error && (\n\t\t\t\t<p id={descId} className={cn(\"pl-6 text-muted-foreground text-xs\", descriptionClassName)}>\n\t\t\t\t\t{description}\n\t\t\t\t</p>\n\t\t\t)}\n\t\t\t{error && (\n\t\t\t\t<p id={errId} className={cn(\"pl-6 text-destructive text-xs\", errorClassName)}>\n\t\t\t\t\t{error}\n\t\t\t\t</p>\n\t\t\t)}\n\t\t</div>\n\t);\n}\n\nexport { Checkbox };\n"
+		}
+	]
+}

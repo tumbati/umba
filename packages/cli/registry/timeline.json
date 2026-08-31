@@ -1,0 +1,17 @@
+{
+	"name": "timeline",
+	"type": "registry:ui",
+	"description": "Tola timeline component.",
+	"dependencies": [],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/timeline.tsx",
+			"target": "components/ui/timeline.tsx",
+			"type": "registry:ui",
+			"content": "import type * as React from \"react\";\n\nimport { cn } from \"../../lib/utils\";\n\nfunction Timeline({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn <div data-slot=\"timeline\" className={cn(\"flex flex-col\", className)} {...props} />;\n}\n\nfunction TimelineItem({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"timeline-item\"\n\t\t\tclassName={cn(\n\t\t\t\t\"relative flex gap-3 pb-6 last:pb-0 [&:last-child>[data-slot=timeline-connector]]:hidden\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction TimelineMarker({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn (\n\t\t<div data-slot=\"timeline-marker\" className={cn(\"relative flex shrink-0 flex-col items-center\", className)}>\n\t\t\t<div className=\"z-10 size-2.5 shrink-0 rounded-full border-2 border-primary bg-background\" {...props} />\n\t\t\t<div data-slot=\"timeline-connector\" className=\"mt-1 w-px flex-1 bg-border\" />\n\t\t</div>\n\t);\n}\n\nfunction TimelineContent({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn <div data-slot=\"timeline-content\" className={cn(\"flex-1 pb-1\", className)} {...props} />;\n}\n\nfunction TimelineTitle({ className, ...props }: React.ComponentProps<\"p\">) {\n\treturn <p data-slot=\"timeline-title\" className={cn(\"text-sm font-medium\", className)} {...props} />;\n}\n\nfunction TimelineDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n\treturn (\n\t\t<p data-slot=\"timeline-description\" className={cn(\"mt-0.5 text-sm text-muted-foreground\", className)} {...props} />\n\t);\n}\n\nfunction TimelineTime({ className, ...props }: React.ComponentProps<\"time\">) {\n\treturn (\n\t\t<time data-slot=\"timeline-time\" className={cn(\"mt-0.5 text-xs text-muted-foreground\", className)} {...props} />\n\t);\n}\n\nexport { Timeline, TimelineContent, TimelineDescription, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle };\n"
+		}
+	]
+}

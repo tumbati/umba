@@ -1,0 +1,21 @@
+{
+	"name": "toggle-group",
+	"type": "registry:ui",
+	"description": "Tola toggle group component.",
+	"dependencies": [
+		"@base-ui/react",
+		"class-variance-authority"
+	],
+	"registryDependencies": [
+		"toggle",
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/toggle-group.tsx",
+			"target": "components/ui/toggle-group.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\";\nimport { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\";\nimport type { VariantProps } from \"class-variance-authority\";\nimport * as React from \"react\";\nimport { cn } from \"../../lib/utils\";\nimport { toggleVariants } from \"./toggle\";\n\ntype ToggleGroupContextValue = VariantProps<typeof toggleVariants>;\n\nconst ToggleGroupContext = React.createContext<ToggleGroupContextValue>({\n\tvariant: \"default\",\n\tsize: \"default\",\n});\n\nfunction ToggleGroup({\n\tclassName,\n\tvariant,\n\tsize,\n\tchildren,\n\t...props\n}: ToggleGroupPrimitive.Props & VariantProps<typeof toggleVariants>) {\n\treturn (\n\t\t<ToggleGroupPrimitive\n\t\t\tdata-slot=\"toggle-group\"\n\t\t\tdata-variant={variant}\n\t\t\tdata-size={size}\n\t\t\tclassName={cn(\n\t\t\t\t\"group/toggle-group inline-flex w-fit items-center rounded-md\",\n\t\t\t\t\"data-[variant=outline]:shadow-none\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<ToggleGroupContext.Provider value={{ variant, size }}>{children}</ToggleGroupContext.Provider>\n\t\t</ToggleGroupPrimitive>\n\t);\n}\n\nfunction ToggleGroupItem({\n\tclassName,\n\tchildren,\n\tvariant,\n\tsize,\n\t...props\n}: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {\n\tconst ctx = React.useContext(ToggleGroupContext);\n\n\treturn (\n\t\t<TogglePrimitive\n\t\t\tdata-slot=\"toggle-group-item\"\n\t\t\tdata-variant={ctx.variant ?? variant}\n\t\t\tdata-size={ctx.size ?? size}\n\t\t\tclassName={cn(\n\t\t\t\ttoggleVariants({\n\t\t\t\t\tvariant: ctx.variant ?? variant,\n\t\t\t\t\tsize: ctx.size ?? size,\n\t\t\t\t}),\n\t\t\t\t// Strip inner radii so items read as one segmented control.\n\t\t\t\t\"min-w-0 flex-1 shrink-0 rounded-none shadow-none first:rounded-l-md last:rounded-r-md\",\n\t\t\t\t\"focus:z-10 focus-visible:z-10 data-[variant=outline]:border-l-0 data-[variant=outline]:first:border-l\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t{children}\n\t\t</TogglePrimitive>\n\t);\n}\n\nexport { ToggleGroup, ToggleGroupItem };\n"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "skeleton",
+	"type": "registry:ui",
+	"description": "Tola skeleton component.",
+	"dependencies": [],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/skeleton.tsx",
+			"target": "components/ui/skeleton.tsx",
+			"type": "registry:ui",
+			"content": "import { cn } from \"../../lib/utils\";\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n\treturn <div data-slot=\"skeleton\" className={cn(\"bg-muted rounded-md animate-pulse\", className)} {...props} />;\n}\n\nexport { Skeleton };\n"
+		}
+	]
+}

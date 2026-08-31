@@ -1,0 +1,30 @@
+{
+	"name": "tola",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"description": "Source-first CLI for the Tola design system — copies component source into your project.",
+	"bin": {
+		"tola": "./dist/index.js"
+	},
+	"files": [
+		"dist",
+		"registry"
+	],
+	"scripts": {
+		"build:registry": "tsx scripts/build-registry.ts",
+		"build": "tsup src/index.ts --format esm --target node18 --clean --shims && node scripts/chmod-bin.mjs",
+		"dev": "tsx src/index.ts"
+	},
+	"dependencies": {
+		"@clack/prompts": "^1.7.0",
+		"commander": "^15.0.0",
+		"picocolors": "^1.1.1"
+	},
+	"devDependencies": {
+		"@types/node": "^25.4.0",
+		"tsup": "^8.5.1",
+		"tsx": "^4.20.6",
+		"typescript": "^5.9.3"
+	}
+}

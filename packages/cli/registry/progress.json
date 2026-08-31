@@ -1,0 +1,19 @@
+{
+	"name": "progress",
+	"type": "registry:ui",
+	"description": "Tola progress component.",
+	"dependencies": [
+		"@base-ui/react"
+	],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/progress.tsx",
+			"target": "components/ui/progress.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\n\nimport { cn } from \"../../lib/utils\";\n\nfunction Progress({ className, ...props }: ProgressPrimitive.Root.Props) {\n\treturn <ProgressPrimitive.Root data-slot=\"progress\" className={cn(\"flex flex-col gap-2\", className)} {...props} />;\n}\n\nfunction ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {\n\treturn (\n\t\t<ProgressPrimitive.Track\n\t\t\tdata-slot=\"progress-track\"\n\t\t\tclassName={cn(\"bg-muted relative h-1.5 w-full overflow-hidden rounded-full\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.Props) {\n\treturn (\n\t\t<ProgressPrimitive.Indicator\n\t\t\tdata-slot=\"progress-indicator\"\n\t\t\tclassName={cn(\"bg-primary h-full flex-1 rounded-full transition-all duration-300 ease-out\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {\n\treturn (\n\t\t<ProgressPrimitive.Label\n\t\t\tdata-slot=\"progress-label\"\n\t\t\tclassName={cn(\"text-sm font-medium text-foreground\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {\n\treturn (\n\t\t<ProgressPrimitive.Value\n\t\t\tdata-slot=\"progress-value\"\n\t\t\tclassName={cn(\"text-sm text-muted-foreground\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nexport { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue };\n"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "motion-tokens",
+	"type": "registry:lib",
+	"description": "Tola `motion` shared library helper.",
+	"dependencies": [
+		"motion"
+	],
+	"registryDependencies": [],
+	"files": [
+		{
+			"path": "lib/motion.ts",
+			"target": "lib/motion.ts",
+			"type": "registry:lib",
+			"content": "\"use client\";\n\nimport type { Transition, Variants } from \"motion/react\";\n\nexport type { HTMLMotionProps, Transition, Variants } from \"motion/react\";\nexport { AnimatePresence, MotionConfig, motion, useReducedMotion } from \"motion/react\";\n\n/**\n * Tumbati motion signatures — an Apple-smooth feel: spring physics with a gentle bounce and natural\n * deceleration, never a linear tween. Prefer these presets over ad-hoc timings so motion across the\n * app reads as one system.\n */\nexport const durations = {\n\tfast: 0.2,\n\tbase: 0.32,\n\tslow: 0.45,\n} as const;\n\n/** Cubic-bezier easings for the tween cases. `smooth` is Apple's iOS deceleration curve. */\nexport const easings = {\n\tsmooth: [0.32, 0.72, 0, 1],\n\tstandard: [0.4, 0, 0.2, 1],\n} as const;\n\n/**\n * The signature transitions. Springs are the default (natural, slightly elastic); the tweens are for\n * opacity-only fades where a spring would be overkill.\n */\nexport const transitions = {\n\tsmooth: { type: \"spring\", visualDuration: 0.4, bounce: 0.2 },\n\tsnappy: { type: \"spring\", visualDuration: 0.28, bounce: 0.14 },\n\tgentle: { type: \"spring\", visualDuration: 0.6, bounce: 0.24 },\n\tfade: { duration: durations.base, ease: easings.smooth },\n\tfadeFast: { duration: durations.fast, ease: easings.smooth },\n} satisfies Record<string, Transition>;\n\n/** Reusable enter/exit variants. Pair `initial=\"initial\" animate=\"animate\" exit=\"exit\"`. */\nexport const motionVariants = {\n\tfade: {\n\t\tinitial: { opacity: 0 },\n\t\tanimate: { opacity: 1 },\n\t\texit: { opacity: 0 },\n\t},\n\tfadeUp: {\n\t\tinitial: { opacity: 0, y: 10 },\n\t\tanimate: { opacity: 1, y: 0 },\n\t\texit: { opacity: 0, y: 10 },\n\t},\n\tscaleIn: {\n\t\tinitial: { opacity: 0, scale: 0.96 },\n\t\tanimate: { opacity: 1, scale: 1 },\n\t\texit: { opacity: 0, scale: 0.96 },\n\t},\n\tslideRight: {\n\t\tinitial: { opacity: 0, x: -12 },\n\t\tanimate: { opacity: 1, x: 0 },\n\t\texit: { opacity: 0, x: -12 },\n\t},\n} satisfies Record<string, Variants>;\n\n/** A parent variant that staggers its children (each child should carry an enter variant). */\nexport function staggerChildren(gap = 0.05): Variants {\n\treturn { animate: { transition: { staggerChildren: gap } } };\n}\n"
+		}
+	]
+}

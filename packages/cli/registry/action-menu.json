@@ -1,0 +1,19 @@
+{
+	"name": "action-menu",
+	"type": "registry:ui",
+	"description": "Tola action menu component.",
+	"dependencies": [
+		"lucide-react"
+	],
+	"registryDependencies": [
+		"dropdown-menu"
+	],
+	"files": [
+		{
+			"path": "components/ui/action-menu.tsx",
+			"target": "components/ui/action-menu.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport type { LucideIcon } from \"lucide-react\";\nimport type * as React from \"react\";\nimport {\n\tDropdownMenu,\n\tDropdownMenuContent,\n\tDropdownMenuGroup,\n\tDropdownMenuItem,\n\tDropdownMenuLabel,\n\tDropdownMenuSeparator,\n\tDropdownMenuShortcut,\n\tDropdownMenuTrigger,\n} from \"./dropdown-menu\";\n\nexport type ActionMenuEntry =\n\t| {\n\t\t\tlabel: React.ReactNode;\n\t\t\ticon?: LucideIcon;\n\t\t\tonSelect?: () => void;\n\t\t\tdisabled?: boolean;\n\t\t\tvariant?: \"default\" | \"destructive\";\n\t\t\tshortcut?: string;\n\t  }\n\t| { separator: true }\n\t| { heading: React.ReactNode };\n\nexport interface ActionMenuProps\n\textends Pick<React.ComponentProps<typeof DropdownMenuContent>, \"align\" | \"side\" | \"sideOffset\"> {\n\t/** The clickable element that opens the menu. Rendered as the trigger; its own children are kept. */\n\ttrigger: React.ReactElement;\n\titems: ActionMenuEntry[];\n\tlabel?: React.ReactNode;\n\tcontentClassName?: string;\n}\n\n/**\n * A dropdown menu built from a declarative list, so a caller passes a trigger and an array of entries\n * instead of hand-assembling the DropdownMenu primitives every time.\n */\nexport function ActionMenu({ trigger, items, label, contentClassName, align, side, sideOffset }: ActionMenuProps) {\n\treturn (\n\t\t<DropdownMenu>\n\t\t\t<DropdownMenuTrigger render={trigger} />\n\t\t\t<DropdownMenuContent className={contentClassName} align={align} side={side} sideOffset={sideOffset}>\n\t\t\t\t{label != null && (\n\t\t\t\t\t<DropdownMenuGroup>\n\t\t\t\t\t\t<DropdownMenuLabel>{label}</DropdownMenuLabel>\n\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t)}\n\t\t\t\t{items.map((entry, index) => {\n\t\t\t\t\tif (\"separator\" in entry) {\n\t\t\t\t\t\treturn <DropdownMenuSeparator key={`sep-${index}`} />;\n\t\t\t\t\t}\n\t\t\t\t\tif (\"heading\" in entry) {\n\t\t\t\t\t\treturn (\n\t\t\t\t\t\t\t<DropdownMenuGroup key={`head-${index}`}>\n\t\t\t\t\t\t\t\t<DropdownMenuLabel>{entry.heading}</DropdownMenuLabel>\n\t\t\t\t\t\t\t</DropdownMenuGroup>\n\t\t\t\t\t\t);\n\t\t\t\t\t}\n\t\t\t\t\tconst Icon = entry.icon;\n\t\t\t\t\treturn (\n\t\t\t\t\t\t<DropdownMenuItem\n\t\t\t\t\t\t\tkey={`item-${index}`}\n\t\t\t\t\t\t\tvariant={entry.variant}\n\t\t\t\t\t\t\tdisabled={entry.disabled}\n\t\t\t\t\t\t\tonClick={entry.onSelect}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t{Icon && <Icon />}\n\t\t\t\t\t\t\t{entry.label}\n\t\t\t\t\t\t\t{entry.shortcut && <DropdownMenuShortcut>{entry.shortcut}</DropdownMenuShortcut>}\n\t\t\t\t\t\t</DropdownMenuItem>\n\t\t\t\t\t);\n\t\t\t\t})}\n\t\t\t</DropdownMenuContent>\n\t\t</DropdownMenu>\n\t);\n}\n"
+		}
+	]
+}

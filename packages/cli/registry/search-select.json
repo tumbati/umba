@@ -1,0 +1,19 @@
+{
+	"name": "search-select",
+	"type": "registry:ui",
+	"description": "Tola search select component.",
+	"dependencies": [],
+	"registryDependencies": [
+		"combobox",
+		"label",
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/search-select.tsx",
+			"target": "components/ui/search-select.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport { cn } from \"../../lib/utils\";\nimport { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from \"./combobox\";\nimport { Label } from \"./label\";\n\nexport interface SearchSelectOption {\n\tvalue: string;\n\tdisplay: string;\n}\n\nexport interface SearchSelectProps {\n\toptions: readonly SearchSelectOption[];\n\tvalue?: SearchSelectOption | null;\n\tonValueChange?: (option: SearchSelectOption | null) => void;\n\t/**\n\t * Given when the caller does the filtering, typically on the server. The options are then shown\n\t * exactly as passed rather than narrowed again in the browser.\n\t */\n\tonSearchChange?: (query: string) => void;\n\tlabel?: React.ReactNode;\n\tplaceholder?: string;\n\temptyMessage?: string;\n\tloading?: boolean;\n\tdisabled?: boolean;\n\trequired?: boolean;\n\tid?: string;\n\tname?: string;\n\tclassName?: string;\n\tcontainerClassName?: string;\n}\n\n/**\n * A select whose options are typed into rather than scrolled through. Pass `onSearchChange` to own\n * the filtering, which is the only workable mode for a list too long to send to the browser.\n */\nfunction SearchSelect({\n\toptions,\n\tvalue,\n\tonValueChange,\n\tonSearchChange,\n\tlabel,\n\tplaceholder,\n\temptyMessage = \"No match.\",\n\tloading,\n\tdisabled,\n\trequired,\n\tid,\n\tname,\n\tclassName,\n\tcontainerClassName,\n}: SearchSelectProps) {\n\tconst control = (\n\t\t<Combobox\n\t\t\titems={options as SearchSelectOption[]}\n\t\t\tvalue={value ?? null}\n\t\t\tonValueChange={(next: SearchSelectOption | null) => onValueChange?.(next)}\n\t\t\titemToStringLabel={(item: SearchSelectOption) => item.display}\n\t\t\tisItemEqualToValue={(a: SearchSelectOption, b: SearchSelectOption) => a.value === b.value}\n\t\t\tfilter={onSearchChange ? null : undefined}\n\t\t\tonInputValueChange={(next: string) => onSearchChange?.(next)}\n\t\t\tdisabled={disabled}\n\t\t\trequired={required}\n\t\t\tname={name}\n\t\t>\n\t\t\t<ComboboxInput\n\t\t\t\tid={id}\n\t\t\t\tplaceholder={placeholder}\n\t\t\t\tdisabled={disabled}\n\t\t\t\tshowClear\n\t\t\t\tclassName={cn(\"w-full\", className)}\n\t\t\t/>\n\t\t\t<ComboboxContent>\n\t\t\t\t<ComboboxEmpty>{loading ? \"Searching…\" : emptyMessage}</ComboboxEmpty>\n\t\t\t\t<ComboboxList>\n\t\t\t\t\t{(item: SearchSelectOption) => (\n\t\t\t\t\t\t<ComboboxItem key={item.value} value={item}>\n\t\t\t\t\t\t\t{item.display}\n\t\t\t\t\t\t</ComboboxItem>\n\t\t\t\t\t)}\n\t\t\t\t</ComboboxList>\n\t\t\t</ComboboxContent>\n\t\t</Combobox>\n\t);\n\n\tif (!label) return control;\n\n\treturn (\n\t\t<div className={cn(\"flex w-full flex-col gap-2\", containerClassName)}>\n\t\t\t<Label htmlFor={id}>{label}</Label>\n\t\t\t{control}\n\t\t</div>\n\t);\n}\n\nexport { SearchSelect };\n"
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"name": "meter",
+	"type": "registry:ui",
+	"description": "Tola meter component.",
+	"dependencies": [
+		"@base-ui/react"
+	],
+	"registryDependencies": [
+		"utils"
+	],
+	"files": [
+		{
+			"path": "components/ui/meter.tsx",
+			"target": "components/ui/meter.tsx",
+			"type": "registry:ui",
+			"content": "\"use client\";\n\nimport { Meter as MeterPrimitive } from \"@base-ui/react/meter\";\n\nimport { cn } from \"../../lib/utils\";\n\nfunction Meter({ className, ...props }: MeterPrimitive.Root.Props) {\n\treturn <MeterPrimitive.Root data-slot=\"meter\" className={cn(\"flex flex-col gap-2\", className)} {...props} />;\n}\n\nfunction MeterTrack({ className, ...props }: MeterPrimitive.Track.Props) {\n\treturn (\n\t\t<MeterPrimitive.Track\n\t\t\tdata-slot=\"meter-track\"\n\t\t\tclassName={cn(\"bg-muted relative h-1.5 w-full overflow-hidden rounded-full\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction MeterIndicator({ className, ...props }: MeterPrimitive.Indicator.Props) {\n\treturn (\n\t\t<MeterPrimitive.Indicator\n\t\t\tdata-slot=\"meter-indicator\"\n\t\t\tclassName={cn(\"bg-primary h-full rounded-full transition-all duration-300 ease-out\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction MeterLabel({ className, ...props }: MeterPrimitive.Label.Props) {\n\treturn (\n\t\t<MeterPrimitive.Label\n\t\t\tdata-slot=\"meter-label\"\n\t\t\tclassName={cn(\"text-sm font-medium text-foreground\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n\nfunction MeterValue({ className, ...props }: MeterPrimitive.Value.Props) {\n\treturn (\n\t\t<MeterPrimitive.Value data-slot=\"meter-value\" className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n\t);\n}\n\nexport { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue };\n"
+		}
+	]
+}
