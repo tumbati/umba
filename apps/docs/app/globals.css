@@ -1,13 +1,4 @@
-@import "@tumbati/tola-ui/styles/globals.css";
+@import "tailwindcss";
+@import "@tumbati/tola-ui/styles.css";
 @import "@fontsource-variable/geist";
-
-@theme inline {
-	--font-geist-sans: "Geist Variable", sans-serif;
-	--font-geist-mono: ui-monospace, monospace;
-}
-
-@layer base {
-	html {
-		@apply font-sans;
-	}
-}
+@import "@fontsource-variable/geist-mono";

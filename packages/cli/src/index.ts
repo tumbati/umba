@@ -1,49 +1,103 @@
 #!/usr/bin/env node
-import { Command } from "commander";
-import { add } from "./commands/add.js";
-import { init } from "./commands/init.js";
-import { list } from "./commands/list.js";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { componentNames, packageName, packagesOf, readLinked, readStandalone, readStyles, type SourceFile } from "./source";
 
-const program = new Command();
+const help = `Usage
+  tola list                    Show every component.
+  tola add <component...>      Copy components into this project.
 
-program.name("tola").description("Source-first CLI for the Tola design system.").version("0.0.1");
+Options
+  --dir <path>    The folder to write to. The default is components/ui, inside src or app when one exists.
+  --standalone    Copy everything the components need, so the ${packageName} package is not required.
+  --overwrite     Replace files that already exist.`;
 
-program
-	.command("init")
-	.description("Set up Tola in the current project: design tokens, cn() helper, components.json")
-	.option("-y, --yes", "skip prompts and use defaults", false)
-	.option("--cwd <path>", "target directory", process.cwd())
-	.option("--css <path>", "path to your global stylesheet")
-	.option("--components <path>", "path to write components into")
-	.option("--lib <path>", "path to write shared lib helpers into")
-	.option("--hooks <path>", "path to write shared hooks into")
-	.action(async (opts) => {
-		await init({
-			cwd: opts.cwd,
-			yes: opts.yes,
-			css: opts.css,
-			components: opts.components,
-			lib: opts.lib,
-			hooks: opts.hooks,
-		});
+function installedPackages(cwd: string): Set<string> {
+	const manifest = path.join(cwd, "package.json");
+
+	if (!existsSync(manifest)) {
+		throw new Error("There is no package.json here. Run this command from the root of a project.");
+	}
+
+	const { dependencies, devDependencies, peerDependencies } = JSON.parse(readFileSync(manifest, "utf8"));
+	return new Set(Object.keys({ ...dependencies, ...devDependencies, ...peerDependencies }));
+}
+
+function defaultFolder(cwd: string): string {
+	const base = ["src", "app"].find((folder) => existsSync(path.join(cwd, folder))) ?? "";
+	return path.join(base, "components", "ui");
+}
+
+function installCommand(cwd: string, packages: string[]): string {
+	const managers = [
+		["pnpm-lock.yaml", "pnpm add"],
+		["yarn.lock", "yarn add"],
+		["bun.lock", "bun add"],
+	] as const;
+	const command = managers.find(([lockfile]) => existsSync(path.join(cwd, lockfile)))?.[1] ?? "npm install";
+	return `${command} ${packages.join(" ")}`;
+}
+
+function write(files: SourceFile[], folder: string, overwrite: boolean) {
+	mkdirSync(folder, { recursive: true });
+
+	for (const { name, content } of files) {
+		const target = path.join(folder, name);
+		const shown = path.relative(process.cwd(), target);
+
+		if (existsSync(target) && !overwrite) {
+			console.log(`Kept     ${shown}`);
+		} else {
+			writeFileSync(target, content);
+			console.log(`Wrote    ${shown}`);
+		}
+	}
+}
+
+function add(names: string[], options: { dir?: string; standalone: boolean; overwrite: boolean }) {
+	const cwd = process.cwd();
+	const installed = installedPackages(cwd);
+	const linked = installed.has(packageName) && !options.standalone;
+	const files = linked ? readLinked(names) : readStandalone(names);
+	const missing = packagesOf(files).filter((name) => name !== "react" && !installed.has(name));
+
+	write(linked ? files : [...files, readStyles()], path.resolve(cwd, options.dir ?? defaultFolder(cwd)), options.overwrite);
+
+	if (missing.length > 0) {
+		console.log(`\nThese files need packages that are not listed in package.json. Install them with this command.\n  ${installCommand(cwd, missing)}`);
+	}
+
+	if (!linked) {
+		console.log("\nImport styles.css after tailwindcss in the project's main stylesheet.");
+	}
+}
+
+function main() {
+	const { values, positionals } = parseArgs({
+		allowPositionals: true,
+		options: {
+			dir: { type: "string" },
+			standalone: { type: "boolean", default: false },
+			overwrite: { type: "boolean", default: false },
+			help: { type: "boolean", short: "h", default: false },
+		},
 	});
+	const [command, ...names] = positionals;
 
-program
-	.command("add")
-	.description("Add one or more components, copying their source into your project")
-	.argument("<components...>", "component names, e.g. button card dialog")
-	.option("-o, --overwrite", "overwrite existing files without prompting", false)
-	.option("-y, --yes", "skip prompts; skip files that already exist", false)
-	.option("--cwd <path>", "target directory", process.cwd())
-	.action(async (components: string[], opts) => {
-		await add(components, { cwd: opts.cwd, overwrite: opts.overwrite, yes: opts.yes });
-	});
+	if (command === "list") {
+		console.log(componentNames().join("\n"));
+	} else if (command === "add" && names.length > 0) {
+		add([...new Set(names)], values);
+	} else {
+		console.log(help);
+		process.exitCode = values.help ? 0 : 1;
+	}
+}
 
-program
-	.command("list")
-	.description("List every available component")
-	.action(() => {
-		list();
-	});
-
-program.parseAsync();
+try {
+	main();
+} catch (error) {
+	console.error(error instanceof Error ? error.message : error);
+	process.exitCode = 1;
+}

@@ -1,41 +1,83 @@
 # Tola
 
-Tumbati's open-source, source-first UI component system — inspired by shadcn/ui's ownership model, Cloudflare Kumo's system thinking, and Apple's interaction polish, with Tumbati's own brand identity.
+Tola is the Tumbati design system. It is a set of React components that share one theme, so every Tumbati project looks and behaves the same.
 
-Components are copied into your project via a CLI, not installed as a runtime dependency. You own the code from the moment it lands.
+Each component does a whole job in a single import. A dialog is one `Dialog` that takes its trigger, title and buttons, and a menu is one `Menu` that takes a list of items.
 
-## What's in this repo
+## Setup
 
+The package needs React 19 and Tailwind CSS 4.
+
+```bash
+pnpm add @tumbati/tola-ui
 ```
-packages/ui/    @tumbati/tola-ui — the component source (Base UI primitives + Tailwind v4 + class-variance-authority)
-packages/cli/   tola — the CLI (`tola init`, `tola add <component>`), with a registry generated from packages/ui/src
-apps/docs/      Next.js showcase rendering every component live
+
+```css
+@import "tailwindcss";
+@import "@tumbati/tola-ui/styles.css";
 ```
 
-See [`Design-&-Restyling-Instructions.md`](./Design-&-Restyling-Instructions.md) for the full design philosophy — tokens, motion, dark mode, and the per-component restyling process — and [`CLAUDE.md`](./CLAUDE.md) for repo-level guidance on working in this codebase.
+```tsx
+import { Button, Dialog, DialogClose, Field, Input } from "@tumbati/tola-ui";
 
-## Getting started
+<Dialog
+  trigger={<Button variant="primary">Add a car</Button>}
+  title="Add a car"
+  form={<form action={addCar} />}
+  footer={
+    <>
+      <DialogClose />
+      <Button type="submit" variant="primary">Save</Button>
+    </>
+  }
+>
+  <Field label="Name" required>
+    <Input name="name" required />
+  </Field>
+</Dialog>;
+```
+
+Place `ThemeScript` in the document head to keep the chosen theme between visits, and place `Toaster` once at the end of the body to show toasts.
+
+`PhoneInput` and `CountrySelect` have their own entry points, `@tumbati/tola-ui/phone-input` and `@tumbati/tola-ui/country-select`. They need `@tumbati/countries-metadata`, and the phone input also needs `libphonenumber-js`.
+
+## Links
+
+Components that navigate accept the link to draw, so they work with any router.
+
+```tsx
+<Button render={<Link href="/cars" />}>Cars</Button>
+```
+
+## Copied components
+
+The package is the default. A project that has to change a component itself can copy its source with the command line tool.
+
+```bash
+npx @tumbati/tola list
+npx @tumbati/tola add dialog
+```
+
+## Theme
+
+Colours, corners and shadows are CSS variables in `packages/ui/src/styles.css`. Primary actions are black in light mode and white in dark mode. Tumbati green marks the brand, the focus ring and whatever is selected. A project can override any variable in its own stylesheet.
+
+The theme follows the device by default. Setting `data-theme` to `light` or `dark` on the `html` element fixes it.
+
+## Development
 
 ```bash
 pnpm install
-pnpm dev:docs      # run the component showcase at localhost:3000
-pnpm lint          # typecheck packages/ui
+pnpm build
+pnpm dev
+pnpm typecheck
+pnpm test
 ```
 
-## Using the CLI
+The documentation reads the built package, so run `pnpm build` after changing a component.
 
-```bash
-node packages/cli/dist/index.js init              # seed design tokens, cn() helper, components.json
-node packages/cli/dist/index.js add button card    # copy component source into your project
-node packages/cli/dist/index.js list               # see every available component
-```
-
-Run `pnpm --filter tola build` first to produce `dist/`. Once published, this becomes `npx tola init` / `npx tola add button`, per the CLI philosophy in the design doc.
-
-## Design tokens
-
-Primary brand color is Tumbati green (`#42C26A`), used as an accent rather than flooding the interface. Every component reads from a centralized semantic token set in `packages/ui/src/styles/globals.css` — `--background`, `--card`, `--primary`, `--success`/`--warning`/`--info`, radius and motion scales — rather than hard-coding colors. Motion follows an Apple-flavored spring system (`packages/ui/src/lib/motion.ts`) with `prefers-reduced-motion` respected throughout.
-
-## Stack
-
-React 19, Tailwind CSS v4, [Base UI](https://base-ui.com) for headless primitives, `class-variance-authority` for variant APIs, `motion` for spring-based interactions, `@tanstack/react-table` for the data table, `react-day-picker` for the calendar, `cmdk` for the command palette.
+| Folder | Contents |
+| --- | --- |
+| `packages/ui` | The components and the theme |
+| `packages/cli` | The command line tool |
+| `apps/docs` | The documentation, with a live example of every component |

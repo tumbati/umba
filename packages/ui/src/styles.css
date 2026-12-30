@@ -1,0 +1,192 @@
+@source "./components";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+	color-scheme: light dark;
+
+	--background: light-dark(#ffffff, #0a0a0a);
+	--foreground: light-dark(#171717, #ededed);
+	--surface: light-dark(#fafafa, #111111);
+	--surface-foreground: light-dark(#404040, #c4c4c4);
+
+	--card: light-dark(#ffffff, #171717);
+	--card-foreground: var(--foreground);
+	--popover: light-dark(#ffffff, #1a1a1a);
+	--popover-foreground: var(--foreground);
+
+	--primary: light-dark(#171717, #ededed);
+	--primary-hover: light-dark(#3a3a3a, #cfcfcf);
+	--primary-foreground: light-dark(#ffffff, #0a0a0a);
+	--secondary: light-dark(#f2f2f2, #262626);
+	--secondary-foreground: var(--foreground);
+	--muted: light-dark(#f2f2f2, #222222);
+	--muted-foreground: light-dark(#666666, #a1a1a1);
+	--accent: light-dark(#f2f2f2, #262626);
+	--accent-foreground: var(--foreground);
+
+	--border: light-dark(#e8e8e8, #292929);
+	--border-strong: light-dark(#d4d4d4, #404040);
+	--input: light-dark(#d9d9d9, #383838);
+	--field: light-dark(#ffffff, #121212);
+	--ring: var(--selected);
+
+	--brand: #42c26a;
+	--brand-foreground: #06210f;
+	--selected: light-dark(#15803d, #42c26a);
+	--selected-foreground: light-dark(#ffffff, #06210f);
+	--selected-muted: light-dark(#ecf9f0, #10281a);
+
+	--success: light-dark(#19723a, #62c073);
+	--success-muted: light-dark(#eaf8ee, #0f2817);
+	--warning: light-dark(#8f5200, #ffb224);
+	--warning-muted: light-dark(#fff6e0, #2e1f05);
+	--destructive: light-dark(#c62a2f, #ff7a7e);
+	--destructive-muted: light-dark(#ffefef, #34161a);
+	--destructive-solid: light-dark(#c62a2f, #d13b40);
+	--destructive-foreground: #ffffff;
+	--info: light-dark(#0062c4, #62b0ff);
+	--info-muted: light-dark(#edf6ff, #0c2138);
+
+	--chart-1: light-dark(#1f9d4d, #2fa356);
+	--chart-2: light-dark(#6d3fd1, #8a63e6);
+	--chart-3: light-dark(#d97706, #c98500);
+	--chart-4: light-dark(#0072f5, #3b8ef0);
+	--chart-5: light-dark(#d6336c, #dd4f7c);
+	--chart-6: light-dark(#0a94ad, #1a97ab);
+	--chart-rest: light-dark(#a3a3a3, #6b6b6b);
+
+	--radius: 0.5rem;
+
+	--shadow-color: light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3));
+	--shadow-color-strong: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.6));
+	--hairline: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+	--backdrop: light-dark(rgb(10 10 10 / 0.32), rgb(0 0 0 / 0.6));
+
+	--ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light,
+[data-theme="light"] {
+	color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-surface: var(--surface);
+	--color-surface-foreground: var(--surface-foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-input: var(--input);
+	--color-field: var(--field);
+	--color-ring: var(--ring);
+	--color-brand: var(--brand);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-selected: var(--selected);
+	--color-selected-foreground: var(--selected-foreground);
+	--color-selected-muted: var(--selected-muted);
+	--color-success: var(--success);
+	--color-success-muted: var(--success-muted);
+	--color-warning: var(--warning);
+	--color-warning-muted: var(--warning-muted);
+	--color-destructive: var(--destructive);
+	--color-destructive-muted: var(--destructive-muted);
+	--color-destructive-solid: var(--destructive-solid);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-info: var(--info);
+	--color-info-muted: var(--info-muted);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-chart-6: var(--chart-6);
+	--color-chart-rest: var(--chart-rest);
+	--color-backdrop: var(--backdrop);
+
+	--radius-xs: calc(var(--radius) * 0.5);
+	--radius-sm: calc(var(--radius) * 0.625);
+	--radius-md: calc(var(--radius) * 0.75);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.5);
+	--radius-2xl: calc(var(--radius) * 2);
+
+	--shadow-raised: 0 0 0 1px var(--hairline), 0 1px 2px var(--shadow-color);
+	--shadow-floating: 0 0 0 1px var(--hairline), 0 4px 8px -2px var(--shadow-color), 0 12px 28px -6px var(--shadow-color-strong);
+	--shadow-modal: 0 0 0 1px var(--hairline), 0 8px 16px -4px var(--shadow-color), 0 32px 64px -16px var(--shadow-color-strong);
+
+	--ease-soft: var(--ease-out-soft);
+}
+
+@theme {
+	--font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-ui: 0.8125rem;
+	--text-ui--line-height: 1.125rem;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.25rem;
+
+	--animate-shimmer: tola-shimmer 1.6s ease-in-out infinite;
+
+	@keyframes tola-shimmer {
+		50% {
+			opacity: 0.45;
+		}
+	}
+}
+
+@layer base {
+	*,
+	::before,
+	::after {
+		border-color: var(--border);
+	}
+
+	html {
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		background: var(--background);
+		color: var(--foreground);
+	}
+
+	button:not(:disabled),
+	[role="button"]:not([aria-disabled="true"]) {
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
