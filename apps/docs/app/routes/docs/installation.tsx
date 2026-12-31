@@ -119,6 +119,7 @@ export function Welcome() {
 }`,
 		],
 		qr: ["tsx", `import { QrCode } from "@tumbati/umba-ui/qr-code";\nimport { QrScanner } from "@tumbati/umba-ui/qr-scanner";`],
+		map: ["tsx", `import "leaflet/dist/leaflet.css";\nimport { MapView } from "@tumbati/umba-ui/map-view";`],
 		phone: ["tsx", `import { PhoneInput } from "@tumbati/umba-ui/phone-input";\nimport { CountrySelect } from "@tumbati/umba-ui/country-select";`],
 	});
 
@@ -225,6 +226,8 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 							<SnippetBlock snippet={loaderData.phone} title="Phone and country fields" />
 							<PackageCommand kind="add">uqr jsqr</PackageCommand>
 							<SnippetBlock snippet={loaderData.qr} title="QR codes" />
+							<PackageCommand kind="add">leaflet</PackageCommand>
+							<SnippetBlock snippet={loaderData.map} title="Maps" />
 						</div>
 					),
 				},

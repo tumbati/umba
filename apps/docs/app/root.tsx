@@ -1,3 +1,4 @@
+import "leaflet/dist/leaflet.css";
 import "./app.css";
 
 import { ThemeScript, Toaster } from "@tumbati/umba-ui";

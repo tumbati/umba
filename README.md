@@ -43,6 +43,8 @@ Place `ThemeScript` in the document head to keep the chosen theme between visits
 
 `QrCode` and `QrScanner` also have their own entry points. `@tumbati/umba-ui/qr-code` needs `uqr`, and `@tumbati/umba-ui/qr-scanner` needs `jsqr`.
 
+`MapView` is at `@tumbati/umba-ui/map-view`. It needs `leaflet`, its stylesheet `leaflet/dist/leaflet.css`, and the address of a map tile provider.
+
 ## Links
 
 Components that navigate accept a link element from any router.
