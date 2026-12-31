@@ -12,7 +12,7 @@ Each component is built on its own branch from `master`, with documentation, exa
 
 ## Specialised components
 
-- [ ] SignaturePad. Collect a signature on a phone or computer.
+- [x] SignaturePad. Collect a signature on a phone or computer.
 - [ ] QrCode and QrScanner. Display a code for a record, and scan one with the camera.
 - [ ] PermissionTable. Set what each role can view, edit or delete.
 - [ ] ChangeHistory. Show who changed a field, with the old and new values.

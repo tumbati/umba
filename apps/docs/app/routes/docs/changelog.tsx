@@ -42,6 +42,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/form-wizard">FormWizard</Link> divides a long form into steps.
 				</li>
+				<li>
+					<Link to="/components/signature-pad">SignaturePad</Link> collects a drawn or typed signature.
+				</li>
 			</ul>
 		),
 	},
