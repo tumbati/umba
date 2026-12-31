@@ -45,6 +45,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("capture", "formWizard", "Form wizard", "Divides a long form into steps and checks each step before continuing."),
 			entry("capture", "signaturePad", "Signature pad", "Collects a drawn or typed signature."),
 			entry("capture", "sortableList", "Sortable list", "Reorders items by dragging or with the arrow keys."),
+			entry("capture", "tagInput", "Tag input", "Accepts several free-text values, such as email addresses."),
 		],
 	},
 	{
