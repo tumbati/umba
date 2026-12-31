@@ -42,6 +42,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("forms", "inlineEdit", "Inline edit", "Edits a single value in place, without opening a dialog."),
 			entry("forms", "saveBar", "Save bar", "Appears when a form has unsaved changes."),
 			entry("records", "lineItems", "Line items", "Edits rows of items, quantities and prices with a running total."),
+			entry("capture", "formWizard", "Form wizard", "Divides a long form into steps and checks each step before continuing."),
 		],
 	},
 	{
