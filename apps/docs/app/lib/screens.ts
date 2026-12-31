@@ -5,6 +5,7 @@ export const screens = [
 	{ slug: "settings", title: "Settings", description: "Grouped settings that are saved or discarded together." },
 	{ slug: "checkout", title: "Checkout", description: "Delivery and payment options with an order summary." },
 	{ slug: "invoice", title: "Invoice", description: "An invoice editor with a preview that can be printed or saved as a PDF." },
+	{ slug: "import", title: "CSV import", description: "A guided import that matches columns and lists the errors to correct." },
 ] as const;
 
 export type ScreenSlug = (typeof screens)[number]["slug"];

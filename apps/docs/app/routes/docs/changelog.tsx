@@ -35,6 +35,10 @@ const releases: Release[] = [
 					<Link to="/components/print-layout">PrintLayout</Link> prepares invoices and reports for paper, as in the{" "}
 					<Link to="/examples/invoice">invoice page</Link>.
 				</li>
+				<li>
+					<Link to="/components/import-wizard">ImportWizard</Link> imports records from a CSV file, as in the{" "}
+					<Link to="/examples/import">import page</Link>.
+				</li>
 			</ul>
 		),
 	},

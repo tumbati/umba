@@ -1,4 +1,4 @@
-type ExampleFile = "actions" | "forms" | "overlays" | "data" | "feedback" | "records" | "work";
+type ExampleFile = "actions" | "forms" | "overlays" | "data" | "feedback" | "records" | "capture" | "work";
 
 export interface Entry {
 	slug: string;
@@ -78,6 +78,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("work", "board", "Board", "Displays items by stage and moves them between stages."),
 			entry("work", "conversation", "Conversation", "Displays messages between people and accepts replies."),
 			entry("records", "printLayout", "Print layout", "Lays out invoices, receipts and reports for paper or PDF."),
+			entry("capture", "importWizard", "Import wizard", "Imports records from a CSV file after matching columns and correcting errors."),
 		],
 	},
 	{

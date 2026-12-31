@@ -5,6 +5,7 @@ import { type ScreenSlug, screens } from "~/lib/screens";
 import CarScreen from "~/screens/car";
 import CarsScreen from "~/screens/cars";
 import CheckoutScreen from "~/screens/checkout";
+import ImportScreen from "~/screens/import";
 import InvoiceScreen from "~/screens/invoice";
 import SettingsScreen from "~/screens/settings";
 import SignInScreen from "~/screens/sign-in";
@@ -17,6 +18,7 @@ const views: Record<ScreenSlug, ComponentType> = {
 	settings: SettingsScreen,
 	checkout: CheckoutScreen,
 	invoice: InvoiceScreen,
+	import: ImportScreen,
 };
 
 function findScreen(slug: string) {
