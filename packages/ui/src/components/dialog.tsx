@@ -32,7 +32,7 @@ export interface DialogProps extends ModalContent {
 	defaultOpen?: boolean;
 	onOpenChange?: (open: boolean) => void;
 	size?: DialogSize;
-	/** Keeps the dialog open on an outside press, for work that would be lost. */
+	/** Prevents an outside click from closing the dialog and losing unsaved work. */
 	persistent?: boolean;
 	className?: string;
 }

@@ -2,6 +2,7 @@ import { index, layout, prefix, type RouteConfig, route } from "@react-router/de
 
 export default [
 	index("routes/home.tsx"),
+	layout("routes/boundary.tsx", { id: "screen" }, [route("examples/:slug", "routes/screen.tsx")]),
 	layout("routes/shell.tsx", [
 		layout("routes/boundary.tsx", [
 			...prefix("docs", [
@@ -13,6 +14,7 @@ export default [
 				route("typeset", "routes/docs/typeset.tsx"),
 				route("changelog", "routes/docs/changelog.tsx"),
 			]),
+			route("examples", "routes/examples.tsx"),
 			route("components", "routes/components.tsx"),
 			route("components/:slug", "routes/component.tsx"),
 			route("*", "routes/missing.tsx"),

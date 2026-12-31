@@ -29,6 +29,25 @@ function accepts(file: File, accept: readonly string[]): boolean {
 	);
 }
 
+export interface FileLimits {
+	/** File extensions such as ".pdf", or media types such as "image/*". */
+	accept?: readonly string[];
+	/** In bytes. */
+	maxSize?: number;
+}
+
+export function fileProblem(file: File, { accept = [], maxSize = 20 * megabyte }: FileLimits): string | null {
+	if (!accepts(file, accept)) {
+		return `${file.name} is not an accepted type of file.`;
+	}
+
+	if (file.size === 0) {
+		return `${file.name} is empty.`;
+	}
+
+	return file.size > maxSize ? `${file.name} is larger than ${formatFileSize(maxSize)}.` : null;
+}
+
 export function FileUpload({
 	name,
 	accept = [],
@@ -39,14 +58,10 @@ export function FileUpload({
 	disabled = false,
 	onFilesChange,
 	className,
-}: {
+}: FileLimits & {
 	name?: string;
-	/** File extensions such as ".pdf", or media types such as "image/*". */
-	accept?: readonly string[];
 	hint?: ReactNode;
 	multiple?: boolean;
-	/** In bytes. */
-	maxSize?: number;
 	required?: boolean;
 	disabled?: boolean;
 	onFilesChange?: (files: File[]) => void;
@@ -73,17 +88,7 @@ export function FileUpload({
 		onFilesChange?.(next);
 	}
 
-	function problemWith(file: File): string | null {
-		if (!accepts(file, accept)) {
-			return `${file.name} is not an accepted type of file.`;
-		}
-
-		if (file.size === 0) {
-			return `${file.name} is empty.`;
-		}
-
-		return file.size > maxSize ? `${file.name} is larger than ${formatFileSize(maxSize)}.` : null;
-	}
+	const problemWith = (file: File) => fileProblem(file, { accept, maxSize });
 
 	function take(list: FileList | null) {
 		if (disabled || !list?.length) {
@@ -140,7 +145,7 @@ export function FileUpload({
 			>
 				<Upload aria-hidden="true" className={cn("mb-1.5 size-5 text-muted-foreground", dragging && "text-selected")} />
 				<span className="text-sm font-medium">
-					{dragging ? "Drop to add" : `Drop ${multiple ? "files" : "a file"} here or click to browse`}
+					{dragging ? `Release to add ${multiple ? "the files" : "the file"}` : `Drop ${multiple ? "files" : "a file"} here or click to browse`}
 				</span>
 				<span className="text-ui text-muted-foreground">{hint ?? `Up to ${formatFileSize(maxSize)}`}</span>
 			</button>

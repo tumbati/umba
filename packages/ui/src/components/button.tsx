@@ -88,7 +88,7 @@ export function Button(props: ButtonProps) {
 	return useButton(props, false);
 }
 
-/** `label` is announced and shown as the browser's title. */
+/** `label` is the accessible name and the browser tooltip. */
 export function IconButton({ label, variant = "ghost", ...props }: ButtonProps & { label: string }) {
 	return useButton({ "aria-label": label, title: label, variant, ...props }, true);
 }

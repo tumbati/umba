@@ -16,7 +16,7 @@ export function Stat({
 	label: ReactNode;
 	value: ReactNode;
 	icon?: ReactNode;
-	/** The change from the period before, as a fraction. A value of 0.12 reads as 12%. */
+	/** The change from the previous period as a fraction. A value of 0.12 is shown as 12%. */
 	change?: number;
 	goodWhen?: "up" | "down";
 	note?: ReactNode;

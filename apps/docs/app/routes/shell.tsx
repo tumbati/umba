@@ -1,7 +1,7 @@
 import { AppShell, ThemeSwitch } from "@tumbati/umba-ui";
 import { Link, matchPath, Outlet, useLocation } from "react-router";
 import { catalog } from "~/lib/catalog";
-import { componentsPage, guides } from "~/lib/pages";
+import { componentsPage, examplesPage, guides } from "~/lib/pages";
 import { Logo } from "~/logo";
 import { DocsSearch } from "~/search";
 
@@ -24,8 +24,8 @@ export default function Shell() {
 			}
 			nav={[
 				{
-					label: "Get started",
-					items: [...guides, componentsPage].map(({ title, href }) => item(title, href)),
+					label: "Guides",
+					items: [...guides, examplesPage, componentsPage].map(({ title, href }) => item(title, href)),
 				},
 				...catalog.map(({ label, entries }) => ({
 					label,

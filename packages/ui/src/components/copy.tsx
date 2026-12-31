@@ -10,7 +10,7 @@ type CopyState = "idle" | "copied" | "failed";
 const labels: Record<CopyState, string | null> = {
 	idle: null,
 	copied: "Copied",
-	failed: "Copying was blocked. Select the text instead.",
+	failed: "Unable to copy. Select the text and copy it manually.",
 };
 
 export function CopyButton({

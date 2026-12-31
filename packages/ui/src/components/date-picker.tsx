@@ -23,9 +23,9 @@ export function readDate(text: string, displayFormat = "d MMM yyyy"): Date | und
 }
 
 interface SharedProps {
-	/** The earliest day, written as 2026-01-31. */
+	/** The earliest date, such as 2026-01-31. */
 	min?: string;
-	/** The latest day, written as 2026-01-31. */
+	/** The latest date, such as 2026-01-31. */
 	max?: string;
 	displayFormat?: string;
 	disabled?: boolean;
@@ -44,14 +44,14 @@ function boundsOf({ min, max }: Pick<SharedProps, "min" | "max">) {
 	};
 }
 
-/** Values are written as 2026-01-31. Text that is not a date is passed on for the form to refuse. */
+/** Values use the format 2026-01-31. Invalid text is passed on so that form validation can reject it. */
 export function DatePicker({
 	value,
 	defaultValue = "",
 	onValueChange,
 	name,
 	required,
-	placeholder = "Type or pick a date",
+	placeholder = "Enter or select a date",
 	min,
 	max,
 	displayFormat = "d MMM yyyy",
@@ -140,7 +140,7 @@ export function DateRangePicker({
 	value,
 	onValueChange,
 	presets = [],
-	placeholder = "Pick a date range",
+	placeholder = "Select a date range",
 	min,
 	max,
 	displayFormat = "d MMM yyyy",

@@ -42,7 +42,7 @@ export function ThemeStudio() {
 		<div className="min-w-0 overflow-hidden rounded-xl shadow-raised">
 			<div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-b bg-card p-4 sm:px-6">
 				<fieldset className="flex items-center gap-3">
-					<legend className="float-left text-ui font-medium">Selection</legend>
+					<legend className="float-left text-ui font-medium">Selection colour</legend>
 					<div className="flex gap-2">
 						{accents.map((option) => (
 							<label
@@ -83,7 +83,7 @@ function Preview() {
 	return (
 		<Card
 			title="Delivery"
-			description="Where the car goes after the port."
+			description="Delivery options after customs clearance."
 			actions={
 				<Badge dot tone="brand">
 					Ready
@@ -91,7 +91,7 @@ function Preview() {
 			}
 			footer={
 				<>
-					<span>Saved a moment ago</span>
+					<span>Saved just now</span>
 					<Button size="sm" variant="primary">
 						Book a driver
 					</Button>
@@ -102,20 +102,20 @@ function Preview() {
 				tabs={[
 					{
 						value: "home",
-						label: "To my home",
+						label: "Home delivery",
 						content: (
 							<div className="grid gap-5">
 								<Field label="Area">
 									<Input defaultValue="Area 47, Lilongwe" />
 								</Field>
-								<Checkbox defaultChecked label="Add insurance" description="Cover from the port to the door." />
-								<Switch defaultChecked label="Text me on the way" />
+								<Checkbox defaultChecked label="Add insurance" description="Covers the car from the port to the delivery address." />
+								<Switch defaultChecked label="Send delivery updates by text message" />
 								<Slider showValue aria-label="Deposit" defaultValue={60} />
-								<Progress label="Clearing" value={72} />
+								<Progress label="Customs clearance" value={72} />
 							</div>
 						),
 					},
-					{ value: "yard", label: "To the yard", content: <p className="text-sm">Collect it from the yard within five days.</p> },
+					{ value: "yard", label: "Yard collection", content: <p className="text-sm">Collect the car from the yard within five days.</p> },
 				]}
 			/>
 		</Card>

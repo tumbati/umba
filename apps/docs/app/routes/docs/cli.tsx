@@ -33,10 +33,10 @@ Wrote    src/components/ui/styles.css`,
 	});
 
 const options = [
-	{ name: "--dir <path>", text: "The folder to write to. Without it, files go to components/ui, inside src or app when one exists." },
-	{ name: "--standalone", text: "Copies everything the components need, so the package is not required." },
-	{ name: "--overwrite", text: "Replaces files that already exist. Without it, your version is always kept." },
-	{ name: "--help, -h", text: "Shows every command and option." },
+	{ name: "--dir <path>", text: "The folder to write to. The default is components/ui, inside src or app when one exists." },
+	{ name: "--standalone", text: "Copies all required files, so that the package is not needed." },
+	{ name: "--overwrite", text: "Replaces existing files. Existing files are kept by default." },
+	{ name: "--help, -h", text: "Displays the available commands and options." },
 ];
 
 export default function Cli({ loaderData }: Route.ComponentProps) {
@@ -50,50 +50,49 @@ export default function Cli({ loaderData }: Route.ComponentProps) {
 					body: (
 						<Typeset className="max-w-2xl">
 							<p>
-								Most projects never need this tool. Start with the package, and change the look through the theme. Reach for the
-								tool when a component has to <strong>behave</strong> differently in one project.
+								Use the package by default, and change its appearance through the theme. Copy a component only when a project
+								needs to change its behaviour or structure.
 							</p>
-							<p>A copied component is yours. It no longer changes when the package does, so copy as few as you can.</p>
+							<p>Copied components do not receive package updates.</p>
 						</Typeset>
 					),
 				},
 				{
 					id: "list",
-					title: "list",
-					description: "Shows the name of every component that can be copied.",
+					title: "List components",
+					description: "The list command displays the name of every available component.",
 					body: <PackageCommand kind="run">@tumbati/umba list</PackageCommand>,
 				},
 				{
 					id: "add",
-					title: "add",
-					description: "Copies one or more components. Run it from the root of the project.",
+					title: "Add components",
+					description: "The add command copies one or more components. Run it from the root of the project.",
 					body: (
 						<Typeset size="sm">
 							<PackageCommand kind="run">@tumbati/umba add dialog</PackageCommand>
 							<p>
-								When the project has the package, only the component you named is written. Everything it relies on still comes
-								from the package.
+								If the project already lists the package, only the named component is copied. Its dependencies are imported from
+								the package.
 							</p>
 							<SnippetBlock snippet={loaderData.linked} title="Output" />
 							<SnippetBlock snippet={loaderData.linkedFile} title="src/components/ui/dialog.tsx" />
-							<p>Then import your copy in place of the original. The two work side by side.</p>
+							<p>Import the copied component in place of the original.</p>
 							<SnippetBlock snippet={loaderData.swap} />
-							<p>Components copied in one command use each other's copies.</p>
+							<p>Components copied in the same command import each other's copies.</p>
 							<PackageCommand kind="run">@tumbati/umba add dialog button</PackageCommand>
 						</Typeset>
 					),
 				},
 				{
 					id: "standalone",
-					title: "Without the package",
-					description: "A project that does not list the package receives everything the component needs, with the theme.",
+					title: "Use without the package",
+					description: "If the project does not list the package, the tool also copies the required files and the theme.",
 					body: (
 						<Typeset size="sm">
 							<PackageCommand kind="run">@tumbati/umba add dialog --standalone</PackageCommand>
 							<SnippetBlock snippet={loaderData.standalone} title="Output" />
 							<p>
-								The tool then prints the command that installs any missing packages, using the package manager your project
-								already has. Import the theme once in the main stylesheet.
+								The tool displays the command that installs any missing packages. Import the theme in the main stylesheet.
 							</p>
 							<SnippetBlock snippet={loaderData.standaloneStyles} title="src/app.css" />
 						</Typeset>
@@ -115,16 +114,16 @@ export default function Cli({ loaderData }: Route.ComponentProps) {
 				},
 				{
 					id: "update",
-					title: "Update a copy",
+					title: "Update a copied component",
 					body: (
 						<Typeset className="max-w-2xl">
-							<p>The tool never replaces your work by accident. To take a newer version of a component you copied:</p>
+							<p>Replacing a copied component overwrites any local changes. Follow these steps to update it.</p>
 							<ol>
-								<li>Commit your changes, so nothing can be lost.</li>
+								<li>Commit your changes.</li>
 								<li>
 									Run the command again with <code>--overwrite</code>.
 								</li>
-								<li>Compare the two versions in your editor and put your changes back.</li>
+								<li>Compare the two versions and reapply your changes.</li>
 							</ol>
 						</Typeset>
 					),

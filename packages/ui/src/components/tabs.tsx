@@ -82,7 +82,7 @@ export function Tabs<Value extends string>({
 	);
 }
 
-/** Tabs that change the address. Each one renders the application's own link. */
+/** Tabs that navigate to separate pages through the link supplied by the application. */
 export function LinkTabs({
 	label,
 	tabs,

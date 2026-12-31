@@ -8,11 +8,13 @@ import {
 	Calendar,
 	Card,
 	Chart,
+	Conversation,
 	DatePicker,
 	DescriptionList,
 	Donut,
 	EmptyState,
 	Field,
+	Gallery,
 	IconButton,
 	Input,
 	Meter,
@@ -27,12 +29,12 @@ import {
 	Slider,
 	Sparkline,
 	Switch,
-	Textarea,
 	toast,
 } from "@tumbati/umba-ui";
-import { ArrowUp, Bell, Car, ChevronDown, CreditCard, FileText, House, Paperclip, Plus, Settings, Ship, Users } from "lucide-react";
+import { Bell, Car, ChevronDown, CreditCard, FileText, House, Plus, Settings, Ship, Users } from "lucide-react";
 import { type ComponentType, useState } from "react";
 import { timeline } from "../examples/data";
+import { firstMessages, photos } from "../examples/work";
 
 const dollars = (value: number) =>
 	value.toLocaleString("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -46,7 +48,7 @@ function Controls() {
 				<div className="flex flex-wrap items-center gap-2">
 					<Button variant="primary">
 						<Plus aria-hidden="true" />
-						New car
+						Add a car
 					</Button>
 					<Button>Export</Button>
 					<IconButton label="Notifications" variant="secondary">
@@ -77,7 +79,7 @@ function Controls() {
 				</div>
 				<ButtonGroup aria-label="Share" className="justify-self-start">
 					<Button>Copy link</Button>
-					<IconButton label="More ways to share" variant="secondary">
+					<IconButton label="More sharing options" variant="secondary">
 						<ChevronDown aria-hidden="true" />
 					</IconButton>
 				</ButtonGroup>
@@ -88,7 +90,7 @@ function Controls() {
 
 function Balance() {
 	return (
-		<Card title="Ready to pay out" actions={<Badge tone="warning">Pending</Badge>}>
+		<Card title="Available for payout" actions={<Badge tone="warning">Pending</Badge>}>
 			<p className="text-4xl font-semibold tracking-[-0.05em]">$12,480</p>
 			<Sparkline label="Balance over the year" values={[4, 6, 5, 8, 9, 8, 12, 14, 13, 17]} className="my-4" />
 			<DescriptionList
@@ -99,7 +101,7 @@ function Balance() {
 				]}
 			/>
 			<Button variant="primary" className="mt-4 w-full">
-				Send to the bank
+				Transfer to bank account
 			</Button>
 		</Card>
 	);
@@ -107,7 +109,7 @@ function Balance() {
 
 function NewShipment() {
 	return (
-		<Card title="New shipment" description="Tell us what is coming and when.">
+		<Card title="New shipment" description="Enter the vessel, port and arrival date.">
 			<form
 				className="grid gap-4"
 				onSubmit={(event) => {
@@ -150,7 +152,7 @@ function Team() {
 	];
 
 	return (
-		<Card title="People" description="Who can see this project." actions={<Button size="sm">Invite</Button>}>
+		<Card title="Project members" actions={<Button size="sm">Invite member</Button>}>
 			<ul className="grid gap-3.5">
 				{people.map(({ name, role }) => (
 					<li key={name} className="flex items-center gap-2.5 text-ui">
@@ -190,9 +192,9 @@ function Alerts() {
 	return (
 		<Card title="Notifications">
 			<div className="divide-y *:py-3.5 *:first:pt-0 *:last:pb-0">
-				<Switch defaultChecked label="Arrivals" description="When a car reaches the port." />
-				<Switch defaultChecked label="Payments" description="When duty or freight is paid." />
-				<Switch label="Weekly summary" description="Every Monday morning." />
+				<Switch defaultChecked label="Arrivals" description="Sent when a car reaches the port." />
+				<Switch defaultChecked label="Payments" description="Sent when duty or freight is paid." />
+				<Switch label="Weekly summary" description="Sent every Monday morning." />
 			</div>
 		</Card>
 	);
@@ -219,11 +221,11 @@ function Verify() {
 	return (
 		<Card>
 			<div className="grid justify-items-center gap-1 py-3 text-center">
-				<p className="font-semibold tracking-tight">Check your phone</p>
-				<p className="mb-4 text-ui text-muted-foreground">We sent a code to 0991 234 567.</p>
+				<p className="font-semibold tracking-tight">Enter the verification code</p>
+				<p className="mb-4 text-ui text-muted-foreground">The code was sent to 0991 234 567.</p>
 				<OtpInput length={5} aria-label="Verification code" />
 				<Button variant="ghost" className="mt-3">
-					Send it again
+					Resend code
 				</Button>
 			</div>
 		</Card>
@@ -265,8 +267,8 @@ function Plan() {
 				variant="cards"
 				defaultValue="home"
 				options={[
-					{ value: "home", label: "To my home", description: "Arrives in two days." },
-					{ value: "yard", label: "To the yard", description: "Collect it yourself." },
+					{ value: "home", label: "Home delivery", description: "Arrives in two days." },
+					{ value: "yard", label: "Yard collection", description: "Collect the car from the yard." },
 				]}
 			/>
 		</Card>
@@ -275,7 +277,7 @@ function Plan() {
 
 function Uploads() {
 	return (
-		<Card title="Documents" description="Two of three are ready.">
+		<Card title="Documents" description="Upload progress for each document.">
 			<div className="grid gap-4">
 				<Progress label="Bill of lading" value={100} tone="success" />
 				<Progress label="Invoice" value={64} />
@@ -312,33 +314,35 @@ function Schedule() {
 }
 
 function Message() {
+	const [messages, setMessages] = useState(firstMessages.slice(-2));
+
 	return (
-		<Card title="Message the buyer">
-			<div className="grid gap-3">
-				<div className="flex gap-2.5">
-					<Avatar size="sm" name="Grace Mbewe" />
-					<p className="rounded-lg rounded-tl-none bg-muted px-3 py-2 text-ui">Has my car left the port yet?</p>
-				</div>
-				<Textarea aria-label="Reply" defaultValue="Yes, it cleared this morning. The driver leaves at noon." />
-				<div className="flex justify-between">
-					<IconButton label="Attach a file">
-						<Paperclip aria-hidden="true" />
-					</IconButton>
-					<IconButton label="Send" variant="primary" onClick={() => toast.success("Message sent")}>
-						<ArrowUp aria-hidden="true" />
-					</IconButton>
-				</div>
-			</div>
+		<Card flush title="Messages">
+			<Conversation
+				label="Messages with Grace Mbewe"
+				messages={messages}
+				onSend={({ text }) =>
+					setMessages([...messages, { id: String(messages.length), from: { name: "Amara Chen" }, mine: true, body: text }])
+				}
+			/>
+		</Card>
+	);
+}
+
+function Photos() {
+	return (
+		<Card title="Toyota Axio" footer="Silver, 2019, 48,200 km">
+			<Gallery label="Photos of the car" images={photos} />
 		</Card>
 	);
 }
 
 function Deposit() {
 	return (
-		<Card title="Deposit" footer="You can change this until the car ships.">
+		<Card title="Deposit" footer="The deposit can be changed until the car ships.">
 			<div className="grid gap-3">
 				<Slider showValue aria-label="Deposit" defaultValue={40} />
-				<Alert tone="success">A deposit of 40% holds the price.</Alert>
+				<Alert tone="success">A 40% deposit reserves the price.</Alert>
 			</div>
 		</Card>
 	);
@@ -346,7 +350,7 @@ function Deposit() {
 
 function Progressing() {
 	return (
-		<Card title="TMB-2041" actions={<Button size="sm">Track</Button>}>
+		<Card title="TMB-2041" actions={<Button size="sm">Track shipment</Button>}>
 			<timeline.Default />
 		</Card>
 	);
@@ -354,13 +358,13 @@ function Progressing() {
 
 function Questions() {
 	return (
-		<Card title="Help">
+		<Card title="Frequently asked questions">
 			<Accordion
 				className="-my-3"
 				defaultOpen={["duty"]}
 				items={[
-					{ value: "duty", title: "When is duty paid?", content: "Once the car reaches the border, before it is released." },
-					{ value: "papers", title: "Which papers do I need?", content: "The bill of lading, the invoice and a tax number." },
+					{ value: "duty", title: "When is duty paid?", content: "Duty is paid when the car reaches the border, before it is released." },
+					{ value: "papers", title: "Which documents are required?", content: "The bill of lading, the invoice and a tax number are required." },
 					{ value: "driver", title: "Can I send my own driver?", content: "Yes. Add their name before the car is cleared." },
 				]}
 			/>
@@ -375,14 +379,15 @@ function Nothing() {
 				className="py-9"
 				icon={<Car aria-hidden="true" />}
 				title="No saved cars"
-				description="Save a car to compare its full cost later."
-				action={<Button size="sm">Find a car</Button>}
+				description="Save a car to compare its cost later."
+				action={<Button size="sm">Browse cars</Button>}
 			/>
 		</Card>
 	);
 }
 
 const screens: Record<string, ComponentType> = {
+	Photos,
 	Controls,
 	Navigation,
 	Status,

@@ -1,7 +1,7 @@
 {
 	"name": "@tumbati/umba-ui",
 	"version": "0.1.0",
-	"description": "The Tumbati design system. Compact, accessible React components on one theme.",
+	"description": "React components and the theme of the Tumbati design system.",
 	"license": "MIT",
 	"type": "module",
 	"repository": {

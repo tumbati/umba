@@ -112,8 +112,8 @@ export default function Root() {
 
 export function Welcome() {
   return (
-    <Button variant="primary" onClick={() => toast.success("Umba is ready")}>
-      Try it
+    <Button variant="primary" onClick={() => toast.success("Umba is installed")}>
+      Show message
     </Button>
   );
 }`,
@@ -128,10 +128,9 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 			sections={[
 				{
 					id: "requirements",
-					title: "Before you start",
+					title: "Requirements",
 					body: (
 						<Typeset className="max-w-2xl">
-							<p>Umba needs two things in the project.</p>
 							<ul>
 								<li>
 									<strong>React 19</strong>, with <code>react-dom</code>.
@@ -146,7 +145,7 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 				{
 					id: "package",
 					title: "Install the package",
-					description: "The second and third packages are the fonts. Leave them out if the project has its own.",
+					description: "The Geist font packages are optional if the project uses its own fonts.",
 					body: (
 						<PackageCommand kind="add">
 							@tumbati/umba-ui @fontsource-variable/geist @fontsource-variable/geist-mono
@@ -155,14 +154,14 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 				},
 				{
 					id: "styles",
-					title: "Add the theme",
-					description: "Import it after Tailwind in the main stylesheet. Tailwind finds the classes the components use on its own.",
+					title: "Import the theme",
+					description: "Import the theme after Tailwind CSS in the main stylesheet.",
 					body: <SnippetBlock snippet={loaderData.styles} title="app.css" />,
 				},
 				{
 					id: "framework",
-					title: "Set up the page",
-					description: "Two small pieces go around the application. One restores the saved theme before the first paint, and the other shows toasts.",
+					title: "Configure the framework",
+					description: "Add the theme script, which restores the saved theme before the first paint, and the Toaster component, which displays toast messages.",
 					body: (
 						<Tabs
 							tabs={[
@@ -171,11 +170,10 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 									label: "Vite",
 									content: (
 										<Typeset size="sm">
-											<p>Turn on Tailwind in the build.</p>
+											<p>Add the Tailwind CSS plugin to the Vite configuration.</p>
 											<SnippetBlock snippet={loaderData.vitePlugin} title="vite.config.ts" />
 											<p>
-												The page is drawn in the browser, so the theme script goes straight into the HTML file instead of{" "}
-												<code>ThemeScript</code>.
+												Place the theme script directly in the HTML file, because the application is rendered in the browser.
 											</p>
 											<SnippetBlock snippet={loaderData.viteHtml} title="index.html" />
 											<SnippetBlock snippet={loaderData.viteMain} title="main.tsx" />
@@ -188,8 +186,8 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 									content: (
 										<Typeset size="sm">
 											<p>
-												Turn on Tailwind, then place the theme script in the head. <code>suppressHydrationWarning</code> is
-												needed because the script sets the theme before React starts.
+												Add the Tailwind CSS plugin, then place the theme script in the head. <code>suppressHydrationWarning</code> is
+												required because the script sets the theme before React hydrates the page.
 											</p>
 											<SnippetBlock snippet={loaderData.nextPostcss} title="postcss.config.mjs" />
 											<SnippetBlock snippet={loaderData.nextLayout} title="app/layout.tsx" />
@@ -201,7 +199,7 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 									label: "React Router",
 									content: (
 										<Typeset size="sm">
-											<p>This site is set up the same way.</p>
+											<p>Place the theme script and the toaster in the root layout.</p>
 											<SnippetBlock snippet={loaderData.routerRoot} title="app/root.tsx" />
 										</Typeset>
 									),
@@ -213,13 +211,13 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 				{
 					id: "first-component",
 					title: "Use a component",
-					description: "Press the button. A toast means the theme, the behaviour and the toaster are all in place.",
+					description: "Select the button to confirm that the theme and the toaster are working.",
 					body: <SnippetBlock snippet={loaderData.first} title="welcome.tsx" />,
 				},
 				{
 					id: "optional",
 					title: "Phone and country fields",
-					description: "These two carry large data sets, so they have their own entry points and packages. Skip them if the project has no use for them.",
+					description: "These components depend on large data sets, so they have separate entry points and additional packages.",
 					body: (
 						<div className="grid min-w-0 grid-cols-1 gap-4">
 							<PackageCommand kind="add">@tumbati/countries-metadata libphonenumber-js</PackageCommand>
@@ -229,21 +227,21 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 				},
 				{
 					id: "trouble",
-					title: "If something looks wrong",
+					title: "Troubleshooting",
 					body: (
 						<Typeset className="max-w-2xl">
 							<dl>
 								<dt>Components have no styles</dt>
 								<dd>
-									Check that the theme is imported after <code>tailwindcss</code>, and in the same stylesheet.
+									Import the theme after <code>tailwindcss</code> in the same stylesheet.
 								</dd>
-								<dt>The text is in the wrong font</dt>
+								<dt>The wrong font is displayed</dt>
 								<dd>
-									Import the font files, or point <code>--font-sans</code> at your own font. The <Link to="/docs/theming">theming guide</Link> shows how.
+									Import the font files, or set <code>--font-sans</code> to another font as shown in the <Link to="/docs/theming">theming guide</Link>.
 								</dd>
-								<dt>The page flashes light before turning dark</dt>
-								<dd>The theme script has to run in the head, before the body is drawn.</dd>
-								<dt>Toasts never appear</dt>
+								<dt>The light theme appears briefly before the dark theme</dt>
+								<dd>Place the theme script in the document head.</dd>
+								<dt>Toast messages do not appear</dt>
 								<dd>
 									Place one <code>Toaster</code> near the root of the application.
 								</dd>

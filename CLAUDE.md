@@ -21,6 +21,8 @@ pnpm build:docs
 - `packages/cli` copies the ui sources into its own build, so a new component needs no registration there.
 - `apps/docs/app/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/app/examples`, and the site shows both the running example and its source.
 - `apps/docs/app/lib/pages.ts` lists the guides in reading order. Each one is a route in `apps/docs/app/routes/docs` that passes its sections to `DocsPage`. The navigation, search, footer and page turner all read this list.
+- `apps/docs/app/screens` holds whole example pages. `apps/docs/app/lib/screens.ts` lists them, and each is served on its own at `/examples/<slug>` and previewed with its source at `/examples`.
+- `apps/docs/public/samples` holds the drawings and sample documents the examples use.
 - The props tables are read from the component source at build time, so a comment on a prop appears on the site.
 - `apps/docs` uses React Router 8 in framework mode. Every page is rendered to static HTML at build time, so loaders run only during the build.
 
