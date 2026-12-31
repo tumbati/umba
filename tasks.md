@@ -19,4 +19,4 @@ Each component is built on its own branch from `master`, with documentation, exa
 - [x] TreeView. Browse nested items, such as folders, departments or account codes.
 - [x] SortableList. Reorder items by dragging or from the keyboard.
 - [x] TagInput. Enter several free-text values, such as email addresses.
-- [ ] MapView. Show locations and a delivery route.
+- [x] MapView. Show locations and a delivery route.

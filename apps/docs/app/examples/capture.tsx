@@ -15,6 +15,7 @@ import {
 	toast,
 } from "@tumbati/umba-ui";
 
+import { MapView } from "@tumbati/umba-ui/map-view";
 import { QrCode } from "@tumbati/umba-ui/qr-code";
 import { QrScanner } from "@tumbati/umba-ui/qr-scanner";
 import { useState } from "react";
@@ -190,6 +191,33 @@ export const tagInput = {
 			<Field label="Labels" hint="Up to three labels." className="w-full max-w-md">
 				<TagInput max={3} defaultValue={["hybrid", "low mileage"]} />
 			</Field>
+		);
+	},
+};
+
+export const mapView = {
+	Route() {
+		return (
+			<MapView
+				label="Delivery route"
+				places={[
+					{ id: "dar", label: "Dar es Salaam", position: [-6.82, 39.29], detail: "Collected on 18 January", tone: "success" },
+					{ id: "songwe", label: "Songwe border", position: [-9.59, 33.77], detail: "Customs clearance", tone: "warning" },
+					{ id: "lilongwe", label: "Lilongwe", position: [-13.96, 33.79], detail: "Expected on 22 January", tone: "info" },
+				]}
+				route={[
+					[-6.82, 39.29],
+					[-7.77, 35.69],
+					[-8.91, 33.46],
+					[-9.59, 33.77],
+					[-11.46, 34.02],
+					[-13.96, 33.79],
+				]}
+				tiles={{
+					url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+					attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+				}}
+			/>
 		);
 	},
 };

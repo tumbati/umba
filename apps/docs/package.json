@@ -17,6 +17,7 @@
 		"@tumbati/umba-ui": "workspace:*",
 		"isbot": "^5.1.0",
 		"jsqr": "^1.4.0",
+		"leaflet": "^1.9.4",
 		"libphonenumber-js": "^1.13.18",
 		"lucide-react": "^1.97.0",
 		"react": "^19.2.7",

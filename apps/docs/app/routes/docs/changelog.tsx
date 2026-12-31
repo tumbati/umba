@@ -63,6 +63,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/tag-input">TagInput</Link> accepts several free-text values.
 				</li>
+				<li>
+					<Link to="/components/map-view">MapView</Link> displays places and a route on a map.
+				</li>
 			</ul>
 		),
 	},
