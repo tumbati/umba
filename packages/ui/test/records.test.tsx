@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { type Column, DataTable } from "../src";
+import { type Column, DataTable, type LineItem, LineItems, lineTotals } from "../src";
 
 const user = userEvent.setup();
 
@@ -73,5 +73,44 @@ describe("DataTable columns, details and totals", () => {
 	it("can be scrolled from the keyboard when its height is limited", () => {
 		render(<DataTable {...props} maxHeight="10rem" />);
 		expect(screen.getByRole("region", { name: "Cars" }).tabIndex).toBe(0);
+	});
+});
+
+describe("LineItems", () => {
+	const items: LineItem[] = [
+		{ id: "a", description: "Car", quantity: 1, price: 100 },
+		{ id: "b", description: "Storage", quantity: 3, price: 1.1 },
+	];
+
+	it("rounds each amount before adding it, so the total matches the lines", () => {
+		expect(lineTotals(items, { taxRate: 0.165 })).toEqual({ subtotal: 103.3, tax: 17.04, total: 120.34 });
+		expect(lineTotals([{ id: "a", description: "", quantity: 1, price: 1.005 }]).total).toBe(1.01);
+		expect(lineTotals([{ id: "a", description: "", quantity: null, price: null }]).total).toBe(0);
+	});
+
+	it("updates the total and the form value as a quantity changes", async () => {
+		const onValueChange = vi.fn();
+		const { container } = render(
+			<form>
+				<LineItems name="items" currency="USD" defaultValue={items} onValueChange={onValueChange} />
+			</form>,
+		);
+		const quantity = screen.getByRole("textbox", { name: "Quantity, item 1" });
+		await user.clear(quantity);
+		await user.type(quantity, "2");
+
+		expect(onValueChange.mock.lastCall?.[1].total).toBe(203.3);
+		const sent = JSON.parse(String(new FormData(container.querySelector("form")!).get("items")));
+		expect(sent[0]).toEqual({ id: "a", description: "Car", quantity: 2, price: 100 });
+	});
+
+	it("moves the focus to a new row, and somewhere sensible after a removal", async () => {
+		render(<LineItems currency="USD" />);
+		await user.click(screen.getByRole("button", { name: "Add item" }));
+		expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Description, item 1" }));
+
+		await user.click(screen.getAllByRole("button", { name: "Remove item 1" })[0]!);
+		expect(screen.getByText("No items added")).toBeTruthy();
+		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add item" }));
 	});
 });
