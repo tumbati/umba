@@ -58,7 +58,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 	{
 		label: "Data",
 		entries: [
-			entry("data", "dataTable", "Data table", "Sorts, paginates and selects rows held in the browser or on a server.", "data-table", "filter-menu"),
+			entry("data", "dataTable", "Data table", "Sorts, paginates, selects and expands rows held in the browser or on a server.", "data-table", "filter-menu"),
 			entry("data", "charts", "Charts", "Displays trends, comparisons and proportions.", "chart"),
 			entry("data", "stat", "Stat", "Displays key figures and how they have changed."),
 			entry("data", "card", "Card", "Groups related content, with an optional title, actions and footer."),

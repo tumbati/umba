@@ -20,6 +20,8 @@ export interface MenuAction {
 	render?: ReactElement;
 	/** Draws a tick when true and reserves its space when false. */
 	checked?: boolean;
+	/** Keeps the menu open after a checked item is selected. */
+	keepOpen?: boolean;
 	/** Asks before `onSelect` runs. */
 	confirm?: Confirmation;
 	items?: MenuItems;
@@ -84,7 +86,7 @@ function Action({ action, ask }: { action: MenuAction; ask: Ask }) {
 		</MenuPrimitive.Item>
 	) : (
 		<MenuPrimitive.CheckboxItem
-			closeOnClick
+			closeOnClick={!action.keepOpen}
 			checked={action.checked}
 			disabled={action.disabled}
 			className={className}

@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
-import { cloneElement, type ReactElement, type ReactNode, useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, ChevronRight, ChevronsUpDown, Columns3 } from "lucide-react";
+import { cloneElement, Fragment, type ReactElement, type ReactNode, useId, useMemo, useState } from "react";
 import { Alert } from "./alert";
-import { Button } from "./button";
+import { Button, IconButton } from "./button";
 import { Checkbox } from "./checkbox";
 import { cn } from "./cn";
 import { EmptyState } from "./empty-state";
-import { ActionMenu, type MenuItems } from "./menu";
+import { ActionMenu, Menu, type MenuItems } from "./menu";
 import { Pagination, type PaginationProps } from "./pagination";
 import { Skeleton } from "./skeleton";
 import { focusRing, trayClass, trayPanelClass } from "./styles";
@@ -20,6 +20,10 @@ export interface Column<Row> {
 	/** The value to sort by. Set it to true to sort by the row's own value under `key`. */
 	sort?: true | ((row: Row) => string | number | Date | null | undefined);
 	align?: "left" | "right";
+	/** Displayed in the totals row. Receives every row, or only the current page when `server` is set. */
+	total?: (rows: readonly Row[]) => ReactNode;
+	/** Prevents the column from being hidden. */
+	alwaysShown?: boolean;
 	className?: string;
 }
 
@@ -40,6 +44,16 @@ export interface DataTableProps<Row> {
 	rowLink?: (row: Row) => ReactElement<Record<string, unknown>>;
 	rowActions?: (row: Row) => MenuItems;
 	toolbar?: ReactNode;
+	/** Adds a menu that shows and hides columns. */
+	columnMenu?: boolean;
+	/** The keys of the hidden columns. */
+	hiddenColumns?: readonly string[];
+	defaultHiddenColumns?: readonly string[];
+	onHiddenColumnsChange?: (keys: string[]) => void;
+	/** Displayed below a row when it is expanded. */
+	rowDetails?: (row: Row) => ReactNode;
+	/** Any CSS length. The rows scroll within this height and the header stays in view. */
+	maxHeight?: string;
 	selected?: ReadonlySet<string>;
 	onSelectedChange?: (selected: Set<string>) => void;
 	/** Replaces the toolbar while rows are selected. */
@@ -93,13 +107,19 @@ function sortRows<Row>(rows: readonly Row[], columns: readonly Column<Row>[], so
 
 export function DataTable<Row>({
 	label,
-	columns,
+	columns: allColumns,
 	rows,
 	rowKey,
 	rowName = rowKey,
 	rowLink,
 	rowActions,
 	toolbar,
+	columnMenu = false,
+	hiddenColumns,
+	defaultHiddenColumns = [],
+	onHiddenColumnsChange,
+	rowDetails,
+	maxHeight,
 	selected,
 	onSelectedChange,
 	selectionActions,
@@ -114,11 +134,18 @@ export function DataTable<Row>({
 	const [localSort, setLocalSort] = useState<Sort | null>(null);
 	const [localPage, setLocalPage] = useState(1);
 	const [localSize, setLocalSize] = useState(pageSize);
+	const [localHidden, setLocalHidden] = useState(defaultHiddenColumns);
+	const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+	const id = useId();
+
+	const hidden = hiddenColumns ?? localHidden;
+	const columns = allColumns.filter(({ key, alwaysShown }) => alwaysShown || !hidden.includes(key));
+	const totalled = columns.some(({ total }) => total);
 
 	const sort = server ? (server.sort ?? null) : localSort;
 	const ordered = useMemo(
-		() => (server ? rows : sortRows(rows, columns, localSort)),
-		[server, rows, columns, localSort],
+		() => (server ? rows : sortRows(rows, allColumns, localSort)),
+		[server, rows, allColumns, localSort],
 	);
 	const pages = Math.max(1, Math.ceil(rows.length / localSize));
 	const page = Math.min(localPage, pages);
@@ -165,15 +192,34 @@ export function DataTable<Row>({
 		onSelectedChange?.(next);
 	}
 
+	function toggleColumn(key: string) {
+		const next = hidden.includes(key) ? hidden.filter((other) => other !== key) : [...hidden, key];
+		setLocalHidden(next);
+		onHiddenColumnsChange?.(next);
+	}
+
+	function toggleRow(key: string) {
+		const next = new Set(expanded);
+
+		if (!next.delete(key)) {
+			next.add(key);
+		}
+
+		setExpanded(next);
+	}
+
 	const padding = density === "compact" ? "px-3 py-1.5" : "px-4 py-2.5";
 	const edge = density === "compact" ? "py-1" : "py-1.5";
-	const width = columns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0);
+	const width = columns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0) + (rowDetails ? 1 : 0);
 	const waiting = loading && shown.length === 0;
 	const selecting = selectable && selected.size > 0;
+	const scrolling = maxHeight ? { role: "region", "aria-label": label, tabIndex: 0, style: { maxHeight } } : {};
+	const headingClass = cn(padding, maxHeight && "sticky top-0 z-2 bg-card shadow-[inset_0_-1px_0_var(--border)]");
+	const totalClass = cn(padding, "font-medium", maxHeight && "sticky bottom-0 z-2 bg-card shadow-[inset_0_1px_0_var(--border)]");
 
 	return (
 		<div className={cn(trayClass, "min-w-0 rounded-xl", className)}>
-			{toolbar || selecting ? (
+			{toolbar || columnMenu || selecting ? (
 				<div className="flex min-h-12 flex-wrap items-center gap-2 px-3 py-2">
 					{selecting ? (
 						<>
@@ -186,12 +232,34 @@ export function DataTable<Row>({
 							<div className="ml-auto flex flex-wrap items-center gap-2">{selectionActions}</div>
 						</>
 					) : (
-						toolbar
+						<>
+							{toolbar}
+							{columnMenu ? (
+								<div className="ml-auto">
+									<Menu
+										align="end"
+										trigger={
+											<Button size="sm">
+												<Columns3 aria-hidden="true" />
+												Columns
+											</Button>
+										}
+										items={allColumns.map(({ key, header, alwaysShown }) => ({
+											label: header,
+											checked: columns.some((column) => column.key === key),
+											disabled: alwaysShown || (columns.length === 1 && columns[0]?.key === key),
+											keepOpen: true,
+											onSelect: () => toggleColumn(key),
+										}))}
+									/>
+								</div>
+							) : null}
+						</>
 					)}
 				</div>
 			) : null}
 
-			<div className={cn(trayPanelClass, "relative overflow-x-auto")}>
+			<div className={cn(trayPanelClass, "relative overflow-auto", maxHeight && focusRing)} {...scrolling}>
 				{error ? (
 					<Alert
 						tone="danger"
@@ -211,8 +279,13 @@ export function DataTable<Row>({
 					<table aria-label={label} aria-busy={loading || undefined} className="w-full border-collapse text-left text-ui">
 						<thead>
 							<tr className="border-b">
+								{rowDetails ? (
+									<th scope="col" className={cn(headingClass, "w-px pr-0")}>
+										<span className="sr-only">Details</span>
+									</th>
+								) : null}
 								{selectable ? (
-									<th scope="col" className={cn(padding, "w-px pr-0")}>
+									<th scope="col" className={cn(headingClass, "w-px pr-0")}>
 										<Checkbox
 											aria-label="Select every row on this page"
 											checked={chosen > 0 && chosen === keys.length}
@@ -228,11 +301,11 @@ export function DataTable<Row>({
 										column={column}
 										sort={sort}
 										onSort={changeSort}
-										className={cn(padding, column.className)}
+										className={cn(headingClass, column.className)}
 									/>
 								))}
 								{rowActions ? (
-									<th scope="col" className="w-px">
+									<th scope="col" className={cn(headingClass, "w-px px-0")}>
 										<span className="sr-only">Actions</span>
 									</th>
 								) : null}
@@ -253,36 +326,63 @@ export function DataTable<Row>({
 										const key = rowKey(row);
 										const picked = selectable && selected.has(key);
 
+										const open = rowDetails !== undefined && expanded.has(key);
+										const detailsId = `${id}-${key}`;
+
 										return (
-											<tr
-												key={key}
-												data-selected={picked || undefined}
-												className="relative transition-colors hover:bg-surface data-selected:bg-selected-muted"
-											>
-												{selectable ? (
-													<td className={cn(padding, "relative z-1 pr-0")}>
-														<Checkbox
-															aria-label={`Select ${rowName(row)}`}
-															checked={picked}
-															onCheckedChange={(on) => select([key], on)}
+											<Fragment key={key}>
+												<tr
+													data-selected={picked || undefined}
+													className="relative transition-colors hover:bg-surface data-selected:bg-selected-muted"
+												>
+													{rowDetails ? (
+														<td className={cn(edge, "relative z-1 pr-0 pl-2")}>
+															<IconButton
+																size="sm"
+																label={`${open ? "Hide" : "Show"} details for ${rowName(row)}`}
+																aria-expanded={open}
+																aria-controls={open ? detailsId : undefined}
+																onClick={() => toggleRow(key)}
+															>
+																<ChevronRight
+																	aria-hidden="true"
+																	className={cn("transition-transform duration-150", open && "rotate-90")}
+																/>
+															</IconButton>
+														</td>
+													) : null}
+													{selectable ? (
+														<td className={cn(padding, "relative z-1 pr-0")}>
+															<Checkbox
+																aria-label={`Select ${rowName(row)}`}
+																checked={picked}
+																onCheckedChange={(on) => select([key], on)}
+															/>
+														</td>
+													) : null}
+													{columns.map((column, index) => (
+														<Cell
+															key={column.key}
+															column={column}
+															row={row}
+															link={index === 0 ? rowLink?.(row) : undefined}
+															className={cn(padding, column.className)}
 														/>
-													</td>
+													))}
+													{rowActions ? (
+														<td className={cn(edge, "relative z-1 pr-2 text-right")}>
+															<ActionMenu label={`Actions for ${rowName(row)}`} items={rowActions(row)} />
+														</td>
+													) : null}
+												</tr>
+												{open ? (
+													<tr id={detailsId} className="bg-surface">
+														<td colSpan={width} className="p-4">
+															{rowDetails(row)}
+														</td>
+													</tr>
 												) : null}
-												{columns.map((column, index) => (
-													<Cell
-														key={column.key}
-														column={column}
-														row={row}
-														link={index === 0 ? rowLink?.(row) : undefined}
-														className={cn(padding, column.className)}
-													/>
-												))}
-												{rowActions ? (
-													<td className={cn(edge, "relative z-1 pr-2 text-right")}>
-														<ActionMenu label={`Actions for ${rowName(row)}`} items={rowActions(row)} />
-													</td>
-												) : null}
-											</tr>
+											</Fragment>
 										);
 									})}
 							{!waiting && shown.length === 0 ? (
@@ -291,6 +391,23 @@ export function DataTable<Row>({
 								</tr>
 							) : null}
 						</tbody>
+						{totalled && !waiting && rows.length > 0 ? (
+							<tfoot>
+								<tr className="border-t">
+									{rowDetails ? <td className={totalClass} /> : null}
+									{selectable ? <td className={totalClass} /> : null}
+									{columns.map(({ key, total, align, className: columnClass }, index) => (
+										<td
+											key={key}
+											className={cn(totalClass, align === "right" && "text-right tabular-nums", columnClass, "text-foreground")}
+										>
+											{total ? total(rows) : index === 0 ? "Total" : null}
+										</td>
+									))}
+									{rowActions ? <td className={totalClass} /> : null}
+								</tr>
+							</tfoot>
+						) : null}
 					</table>
 				)}
 			</div>
