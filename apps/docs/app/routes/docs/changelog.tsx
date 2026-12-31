@@ -28,6 +28,9 @@ const releases: Release[] = [
 					<Link to="/components/data-table">DataTable</Link> can hide columns, expand rows, add a totals row and keep its header
 					in view.
 				</li>
+				<li>
+					<Link to="/components/line-items">LineItems</Link> edits the rows of an invoice or a quotation.
+				</li>
 			</ul>
 		),
 	},

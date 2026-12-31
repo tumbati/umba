@@ -31,6 +31,7 @@ export * from "./components/gallery";
 export * from "./components/inline-edit";
 export * from "./components/input";
 export * from "./components/kbd";
+export * from "./components/line-items";
 export * from "./components/menu";
 export * from "./components/modal-layout";
 export * from "./components/notifications";

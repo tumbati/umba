@@ -5,7 +5,7 @@ Each component is built on its own branch from `master`, with documentation, exa
 ## Records and documents
 
 - [x] DataTable upgrades. Show or hide columns, expand a row, keep the header in view and add a totals row.
-- [ ] LineItems. Edit rows of items, quantities and prices with a running total.
+- [x] LineItems. Edit rows of items, quantities and prices with a running total.
 - [ ] PrintLayout. Lay out invoices, receipts and reports for paper, with page breaks and repeated headers. Includes an invoice example page.
 - [ ] ImportWizard. Upload a CSV file, match its columns and correct errors before saving. Includes an import example page.
 - [ ] FormWizard. Split a long form into steps and check each step before moving on.

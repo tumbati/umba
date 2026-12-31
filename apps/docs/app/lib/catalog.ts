@@ -1,4 +1,4 @@
-type ExampleFile = "actions" | "forms" | "overlays" | "data" | "feedback" | "work";
+type ExampleFile = "actions" | "forms" | "overlays" | "data" | "feedback" | "records" | "work";
 
 export interface Entry {
 	slug: string;
@@ -41,6 +41,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("forms", "fileUpload", "File upload", "Accepts dropped or selected files and checks their type and size."),
 			entry("forms", "inlineEdit", "Inline edit", "Edits a single value in place, without opening a dialog."),
 			entry("forms", "saveBar", "Save bar", "Appears when a form has unsaved changes."),
+			entry("records", "lineItems", "Line items", "Edits rows of items, quantities and prices with a running total."),
 		],
 	},
 	{
