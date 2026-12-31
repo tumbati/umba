@@ -86,10 +86,13 @@ export default function Cars() {
 					title="Cars"
 					description="Cars being imported and their current stage."
 					actions={
-						<Button variant="primary" onClick={() => toast("Adding cars is not available in this example.")}>
-							<Plus aria-hidden="true" />
-							Add a car
-						</Button>
+						<>
+							<Button render={<Link to="/examples/import" />}>Import cars</Button>
+							<Button variant="primary" onClick={() => toast("Adding cars is not available in this example.")}>
+								<Plus aria-hidden="true" />
+								Add a car
+							</Button>
+						</>
 					}
 				/>
 				<div className="flex flex-wrap items-center justify-between gap-3">
