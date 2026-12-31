@@ -69,6 +69,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("data", "avatar", "Avatar", "Represents a person with a picture or initials."),
 			entry("data", "descriptionList", "Description list", "Displays the details of a single record."),
 			entry("data", "timeline", "Timeline", "Lists events with their dates and details."),
+			entry("records", "treeView", "Tree view", "Displays nested items that can be expanded and selected."),
 		],
 	},
 	{
