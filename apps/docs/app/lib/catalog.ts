@@ -83,6 +83,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("capture", "importWizard", "Import wizard", "Imports records from a CSV file after matching columns and correcting errors."),
 			entry("capture", "qrCodes", "QR code and scanner", "Displays a QR code for a record and scans codes with the camera.", "qr-code", "qr-scanner"),
 			entry("records", "permissionTable", "Permission table", "Sets what each role can view, edit or delete."),
+			entry("records", "changeHistory", "Change history", "Shows who changed a record, with the previous and new values."),
 		],
 	},
 	{

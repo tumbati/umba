@@ -15,7 +15,7 @@ Each component is built on its own branch from `master`, with documentation, exa
 - [x] SignaturePad. Collect a signature on a phone or computer.
 - [x] QrCode and QrScanner. Display a code for a record, and scan one with the camera.
 - [x] PermissionTable. Set what each role can view, edit or delete.
-- [ ] ChangeHistory. Show who changed a field, with the old and new values.
+- [x] ChangeHistory. Show who changed a field, with the old and new values.
 - [ ] TreeView. Browse nested items, such as folders, departments or account codes.
 - [ ] SortableList. Reorder items by dragging or from the keyboard.
 - [ ] TagInput. Enter several free-text values, such as email addresses.

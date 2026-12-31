@@ -1,5 +1,6 @@
 import {
 	Button,
+	ChangeHistory,
 	type LineItem,
 	LineItems,
 	PermissionTable,
@@ -101,5 +102,47 @@ export const permissionTable = {
 				}}
 			/>
 		);
+	},
+};
+
+export const changeHistory = {
+	Default() {
+		return (
+			<ChangeHistory
+				className="w-full max-w-2xl"
+				entries={[
+					{
+						id: "3",
+						person: { name: "Amara Chen" },
+						action: "updated the shipment",
+						time: "09:41",
+						day: "Today",
+						changes: [
+							{ field: "Status", from: "At port", to: "Cleared" },
+							{ field: "Collection date", to: "18 January 2027" },
+						],
+					},
+					{
+						id: "2",
+						person: { name: "Chikondi Banda" },
+						action: "updated the car",
+						time: "16:05",
+						day: "Yesterday",
+						changes: [
+							{ field: "Price", from: "$5,400", to: "$5,200" },
+							{ field: "Mileage", from: "42,800 km", to: "48,200 km" },
+							{ field: "Colour", from: "Grey", to: "Silver" },
+							{ field: "Keys", from: "1 key", to: "2 keys" },
+							{ field: "Notes", from: "Check the spare wheel" },
+							{ field: "Port", from: "Beira", to: "Dar es Salaam" },
+						],
+					},
+					{ id: "1", person: { name: "Thoko Phiri" }, action: "added the car", time: "11:20", day: "Yesterday" },
+				]}
+			/>
+		);
+	},
+	Empty() {
+		return <ChangeHistory entries={[]} />;
 	},
 };
