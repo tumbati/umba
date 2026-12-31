@@ -18,6 +18,20 @@ interface Release {
 
 const releases: Release[] = [
 	{
+		id: "records",
+		title: "Tools for records and documents",
+		date: "31 December 2026",
+		label: "New",
+		body: (
+			<ul>
+				<li>
+					<Link to="/components/data-table">DataTable</Link> can hide columns, expand rows, add a totals row and keep its header
+					in view.
+				</li>
+			</ul>
+		),
+	},
+	{
 		id: "work",
 		title: "Ten components and five example pages",
 		date: "31 December 2026",

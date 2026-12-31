@@ -76,6 +76,12 @@ export const shipmentColumns: Column<Shipment>[] = [
 	{ key: "cost", header: "Cost", sort: true, align: "right", cell: (row) => money(row.cost) },
 ];
 
+const totalledColumns = shipmentColumns.map((column): Column<Shipment> =>
+	column.key === "cost"
+		? { ...column, total: (rows) => money(rows.reduce((sum, { cost }) => sum + cost, 0)) }
+		: { ...column, alwaysShown: column.key === "car" },
+);
+
 export const dataTable = {
 	Default() {
 		const [query, setQuery] = useState("");
@@ -120,6 +126,42 @@ export const dataTable = {
 					</>
 				}
 				empty={<EmptyState icon={<Car />} title="No shipments found" description="Change the search or clear the filters." />}
+			/>
+		);
+	},
+	ColumnsAndTotals() {
+		return (
+			<DataTable
+				columnMenu
+				label="Costs by car"
+				className="w-full"
+				maxHeight="22rem"
+				defaultHiddenColumns={["id"]}
+				columns={totalledColumns}
+				rows={shipments.slice(0, 14)}
+				rowKey={(row) => row.id}
+			/>
+		);
+	},
+	RowDetails() {
+		return (
+			<DataTable
+				label="Shipments with details"
+				className="w-full"
+				columns={shipmentColumns}
+				rows={shipments.slice(0, 4)}
+				rowKey={(row) => row.id}
+				rowName={(row) => row.car}
+				rowDetails={(row) => (
+					<DescriptionList
+						className="max-w-md"
+						items={[
+							{ label: "Vessel", value: "Morning Lily" },
+							{ label: "Port", value: "Dar es Salaam" },
+							{ label: "Buyer", value: row.buyer },
+						]}
+					/>
+				)}
 			/>
 		);
 	},
