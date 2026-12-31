@@ -31,6 +31,10 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/line-items">LineItems</Link> edits the rows of an invoice or a quotation.
 				</li>
+				<li>
+					<Link to="/components/print-layout">PrintLayout</Link> prepares invoices and reports for paper, as in the{" "}
+					<Link to="/examples/invoice">invoice page</Link>.
+				</li>
 			</ul>
 		),
 	},

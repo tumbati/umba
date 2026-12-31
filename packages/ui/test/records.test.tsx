@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { type Column, DataTable, type LineItem, LineItems, lineTotals } from "../src";
+import { type Column, DataTable, type LineItem, LineItems, lineTotals, PrintLayout } from "../src";
 
 const user = userEvent.setup();
 
@@ -112,5 +112,25 @@ describe("LineItems", () => {
 		await user.click(screen.getAllByRole("button", { name: "Remove item 1" })[0]!);
 		expect(screen.getByText("No items added")).toBeTruthy();
 		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add item" }));
+	});
+});
+
+describe("PrintLayout", () => {
+	it("prints with its title as the document name, then restores the page title", async () => {
+		const titles: string[] = [];
+		vi.stubGlobal("print", () => titles.push(document.title));
+		document.title = "Cars";
+		render(
+			<PrintLayout title="Invoice 12" header="Car Imports">
+				<p>Paid</p>
+			</PrintLayout>,
+		);
+
+		await user.click(screen.getByRole("button", { name: "Print or save as PDF" }));
+		expect(titles).toEqual(["Invoice 12"]);
+
+		window.dispatchEvent(new Event("afterprint"));
+		expect(document.title).toBe("Cars");
+		vi.unstubAllGlobals();
 	});
 });

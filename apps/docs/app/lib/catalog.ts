@@ -77,6 +77,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("work", "scheduler", "Scheduler", "Displays events by week or month."),
 			entry("work", "board", "Board", "Displays items by stage and moves them between stages."),
 			entry("work", "conversation", "Conversation", "Displays messages between people and accepts replies."),
+			entry("records", "printLayout", "Print layout", "Lays out invoices, receipts and reports for paper or PDF."),
 		],
 	},
 	{
