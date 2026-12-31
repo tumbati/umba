@@ -1,6 +1,13 @@
 import {
+	DatePicker,
+	Field,
+	FormWizard,
 	type ImportField,
 	ImportWizard,
+	Input,
+	NumberInput,
+	RadioGroup,
+	Select,
 	toast,
 } from "@tumbati/umba-ui";
 
@@ -32,6 +39,73 @@ export const importWizard = {
 				fields={carFields}
 				templateName="cars-template.csv"
 				onImport={(records) => toast.success(`${records.length} cars imported`)}
+			/>
+		);
+	},
+};
+
+export const formWizard = {
+	Default() {
+		return (
+			<FormWizard
+				label="Add a car"
+				submitLabel="Add car"
+				className="w-full max-w-2xl"
+				onSubmit={(event) => {
+					event.preventDefault();
+					toast.success(`${new FormData(event.currentTarget).get("name")} added`);
+				}}
+				steps={[
+					{
+						label: "Car",
+						content: (
+							<div className="grid gap-4 sm:grid-cols-2">
+								<Field label="Name" required>
+									<Input name="name" required placeholder="Toyota Axio" />
+								</Field>
+								<Field label="Price">
+									<NumberInput name="price" currency="USD" decimals={0} />
+								</Field>
+							</div>
+						),
+					},
+					{
+						label: "Shipping",
+						content: (
+							<div className="grid gap-4 sm:grid-cols-2">
+								<Field label="Port" required>
+									<Select
+										name="port"
+										required
+										options={[
+											{ value: "dar", label: "Dar es Salaam" },
+											{ value: "beira", label: "Beira" },
+										]}
+									/>
+								</Field>
+								<Field label="Arrival date">
+									<DatePicker name="arrival" />
+								</Field>
+							</div>
+						),
+					},
+					{
+						label: "Delivery",
+						content: (
+							<Field label="Delivery option">
+								<RadioGroup
+									variant="cards"
+									name="delivery"
+									defaultValue="home"
+									options={[
+										{ value: "home", label: "Home delivery" },
+										{ value: "yard", label: "Yard collection" },
+									]}
+								/>
+							</Field>
+						),
+					},
+				]}
 			/>
 		);
 	},

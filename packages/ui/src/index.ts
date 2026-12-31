@@ -28,6 +28,7 @@ export * from "./components/empty-state";
 export * from "./components/field";
 export * from "./components/file-upload";
 export * from "./components/filter-menu";
+export * from "./components/form-wizard";
 export * from "./components/gallery";
 export * from "./components/import-wizard";
 export * from "./components/inline-edit";

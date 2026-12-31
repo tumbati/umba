@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { type ImportField, ImportWizard, parseCsv, readCsv, writeCsv } from "../src";
+import { Field, FormWizard, type ImportField, Input, ImportWizard, parseCsv, readCsv, Select, writeCsv } from "../src";
 
 const user = userEvent.setup();
 
@@ -107,5 +107,83 @@ describe("ImportWizard", () => {
 		await user.click(screen.getByRole("button", { name: "Import 1 record" }));
 		await waitFor(() => expect(screen.getByRole("alert").textContent).toBe("Unable to import the records. Try again."));
 		expect(screen.getByRole("textbox", { name: "Car, row 2" })).toHaveProperty("value", "Axio");
+	});
+});
+
+describe("FormWizard", () => {
+	const steps = [
+		{ label: "Car", content: <input aria-label="Name" name="name" required /> },
+		{ label: "Port", content: <input aria-label="Port" name="port" required /> },
+	];
+	const next = () => user.click(screen.getByRole("button", { name: "Next step" }));
+
+	it("stays on a step until its fields are valid, then submits every field together", async () => {
+		const sent = vi.fn();
+		render(
+			<FormWizard
+				label="Add a car"
+				steps={steps}
+				onSubmit={(event) => {
+					event.preventDefault();
+					sent(Object.fromEntries(new FormData(event.currentTarget)));
+				}}
+			/>,
+		);
+
+		await next();
+		expect(screen.getByRole("textbox", { name: "Name" })).toBeTruthy();
+
+		await user.type(screen.getByRole("textbox", { name: "Name" }), "Axio");
+		await next();
+		await user.type(await screen.findByRole("textbox", { name: "Port" }), "Beira{Enter}");
+
+		await waitFor(() => expect(sent).toHaveBeenCalledExactlyOnceWith({ name: "Axio", port: "Beira" }));
+	});
+
+	it("goes back to the first incomplete step when an earlier answer is removed", async () => {
+		const onSubmit = vi.fn();
+		render(<FormWizard label="Add a car" steps={steps} onSubmit={onSubmit} />);
+		await user.type(screen.getByRole("textbox", { name: "Name" }), "Axio");
+		await next();
+		await user.click(await screen.findByRole("button", { name: "Previous step" }));
+		await user.clear(await screen.findByRole("textbox", { name: "Name" }));
+		await user.click(screen.getByRole("button", { name: /Port/ }));
+
+		expect(screen.getByRole("textbox", { name: "Name" })).toBeTruthy();
+		expect(onSubmit).not.toHaveBeenCalled();
+	});
+
+	it("shows the message from a step that fails its own check", async () => {
+		const checked = steps.map((step, index) => ({ ...step, validate: async () => (index === 0 ? "This car has already been added." : null) }));
+		render(<FormWizard label="Add a car" steps={checked} />);
+		await user.type(screen.getByRole("textbox", { name: "Name" }), "Axio");
+		await next();
+		expect((await screen.findByRole("alert")).textContent).toBe("This car has already been added.");
+	});
+
+	it("checks the library's own controls and moves the focus to the new step", async () => {
+		render(
+			<FormWizard
+				label="Add a car"
+				steps={[
+					{
+						label: "Port",
+						content: (
+							<Field label="Port">
+								<Select name="port" required options={[{ value: "beira", label: "Beira" }]} />
+							</Field>
+						),
+					},
+					{ label: "Notes", content: <Input aria-label="Notes" /> },
+				]}
+			/>,
+		);
+		await next();
+		expect(screen.queryByRole("textbox", { name: "Notes" })).toBeNull();
+
+		await user.click(screen.getByRole("combobox", { name: "Port" }));
+		await user.click(await screen.findByRole("option", { name: "Beira" }));
+		await next();
+		await waitFor(() => expect(document.activeElement?.getAttribute("aria-label")).toBe("Notes, step 2 of 2"));
 	});
 });
