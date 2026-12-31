@@ -15,7 +15,7 @@ export interface ComponentApi {
 }
 
 const root = path.resolve(process.cwd(), "../../packages/ui");
-const separateEntries = new Set(["phone-input", "country-select"]);
+const separateEntries = new Set(["phone-input", "country-select", "qr-code", "qr-scanner"]);
 const internal = new Set(["OptionBody", "RequiredMark", "ToneIcon"]);
 const drawing = new Set(["className", "style", "render"]);
 

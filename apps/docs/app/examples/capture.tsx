@@ -13,6 +13,8 @@ import {
 	toast,
 } from "@tumbati/umba-ui";
 
+import { QrCode } from "@tumbati/umba-ui/qr-code";
+import { QrScanner } from "@tumbati/umba-ui/qr-scanner";
 export const carFields: ImportField[] = [
 	{ key: "name", label: "Car", required: true, example: "Toyota Axio" },
 	{ key: "buyer", label: "Buyer", required: true, aliases: ["Client", "Customer"], example: "Grace Mbewe" },
@@ -129,5 +131,14 @@ export const signaturePad = {
 				</Button>
 			</form>
 		);
+	},
+};
+
+export const qrCodes = {
+	Code() {
+		return <QrCode value="https://example.com/cars/TMB-2041" label="QR code for TMB-2041" />;
+	},
+	Scanner() {
+		return <QrScanner onScan={(value) => toast(value)} />;
 	},
 };

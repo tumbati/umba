@@ -41,6 +41,8 @@ Place `ThemeScript` in the document head to keep the chosen theme between visits
 
 `PhoneInput` and `CountrySelect` have their own entry points, `@tumbati/umba-ui/phone-input` and `@tumbati/umba-ui/country-select`. They need `@tumbati/countries-metadata`, and the phone input also needs `libphonenumber-js`.
 
+`QrCode` and `QrScanner` also have their own entry points. `@tumbati/umba-ui/qr-code` needs `uqr`, and `@tumbati/umba-ui/qr-scanner` needs `jsqr`.
+
 ## Links
 
 Components that navigate accept a link element from any router.

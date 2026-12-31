@@ -118,6 +118,7 @@ export function Welcome() {
   );
 }`,
 		],
+		qr: ["tsx", `import { QrCode } from "@tumbati/umba-ui/qr-code";\nimport { QrScanner } from "@tumbati/umba-ui/qr-scanner";`],
 		phone: ["tsx", `import { PhoneInput } from "@tumbati/umba-ui/phone-input";\nimport { CountrySelect } from "@tumbati/umba-ui/country-select";`],
 	});
 
@@ -216,12 +217,14 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 				},
 				{
 					id: "optional",
-					title: "Phone and country fields",
-					description: "These components depend on large data sets, so they have separate entry points and additional packages.",
+					title: "Components with additional packages",
+					description: "These components depend on other packages, so they have separate entry points. Install only the packages that the project needs.",
 					body: (
 						<div className="grid min-w-0 grid-cols-1 gap-4">
 							<PackageCommand kind="add">@tumbati/countries-metadata libphonenumber-js</PackageCommand>
-							<SnippetBlock snippet={loaderData.phone} />
+							<SnippetBlock snippet={loaderData.phone} title="Phone and country fields" />
+							<PackageCommand kind="add">uqr jsqr</PackageCommand>
+							<SnippetBlock snippet={loaderData.qr} title="QR codes" />
 						</div>
 					),
 				},
