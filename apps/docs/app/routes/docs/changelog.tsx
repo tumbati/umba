@@ -54,6 +54,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/change-history">ChangeHistory</Link> shows who changed a record, and what they changed.
 				</li>
+				<li>
+					<Link to="/components/tree-view">TreeView</Link> displays nested items, such as folders or accounts.
+				</li>
 			</ul>
 		),
 	},

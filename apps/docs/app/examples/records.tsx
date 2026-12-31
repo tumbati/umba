@@ -1,5 +1,6 @@
 import {
 	Button,
+	Card,
 	ChangeHistory,
 	type LineItem,
 	LineItems,
@@ -7,8 +8,12 @@ import {
 	PrintBreak,
 	PrintGroup,
 	PrintLayout,
+	type TreeItem,
+	TreeView,
 } from "@tumbati/umba-ui";
 
+import { FileText, Folder } from "lucide-react";
+import { useState } from "react";
 export const invoiceItems: LineItem[] = [
 	{ id: "car", description: "Toyota Axio, 2019", quantity: 1, price: 5200 },
 	{ id: "freight", description: "Freight, Yokohama to Dar es Salaam", quantity: 1, price: 1450 },
@@ -144,5 +149,48 @@ export const changeHistory = {
 	},
 	Empty() {
 		return <ChangeHistory entries={[]} />;
+	},
+};
+
+const folders: TreeItem[] = [
+	{
+		id: "cars",
+		label: "Cars",
+		icon: <Folder />,
+		detail: 3,
+		items: [
+			{
+				id: "axio",
+				label: "Toyota Axio",
+				icon: <Folder />,
+				detail: 2,
+				items: [
+					{ id: "axio-invoice", label: "invoice.pdf", icon: <FileText /> },
+					{ id: "axio-lading", label: "bill-of-lading.png", icon: <FileText /> },
+				],
+			},
+			{ id: "demio", label: "Mazda Demio", icon: <Folder />, detail: 0, items: [] },
+			{ id: "prices", label: "price-list.xlsx", icon: <FileText /> },
+		],
+	},
+	{ id: "contracts", label: "Contracts", icon: <Folder />, detail: 1, items: [{ id: "agent", label: "agent.pdf", icon: <FileText /> }] },
+	{ id: "readme", label: "contacts.csv", icon: <FileText /> },
+];
+
+export const treeView = {
+	Default() {
+		const [selected, setSelected] = useState("axio-invoice");
+
+		return (
+			<Card title="Files" className="w-full max-w-sm">
+				<TreeView
+					label="Files"
+					items={folders}
+					defaultExpanded={["cars", "axio"]}
+					selected={selected}
+					onSelect={({ id }) => setSelected(id)}
+				/>
+			</Card>
+		);
 	},
 };
