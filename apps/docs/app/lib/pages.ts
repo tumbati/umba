@@ -1,4 +1,5 @@
 import { entries } from "./catalog";
+import { screens } from "./screens";
 
 export interface Page {
 	title: string;
@@ -7,23 +8,32 @@ export interface Page {
 }
 
 export const guides: Page[] = [
-	{ title: "Introduction", href: "/docs", description: "What Umba is, and the ideas every component follows." },
-	{ title: "Installation", href: "/docs/installation", description: "Add Umba to a new or existing React project." },
-	{ title: "Theming", href: "/docs/theming", description: "Change the colours, corners and fonts of every component from one place." },
-	{ title: "Foundations", href: "/docs/foundations", description: "The colours, type, corners and shadows that every component reads." },
-	{ title: "CLI", href: "/docs/cli", description: "Copy a component into a project when it has to change." },
-	{ title: "Typeset", href: "/docs/typeset", description: "Turn plain HTML and rendered markdown into comfortable reading." },
-	{ title: "Changelog", href: "/docs/changelog", description: "What is new in Umba, with the latest first." },
+	{ title: "Introduction", href: "/docs", description: "The purpose of Umba and the principles its components follow." },
+	{ title: "Installation", href: "/docs/installation", description: "Set up Umba in a new or existing React project." },
+	{ title: "Theming", href: "/docs/theming", description: "Change the colours, corners and fonts used by every component." },
+	{ title: "Foundations", href: "/docs/foundations", description: "The colours, typography, corners and shadows defined by the theme." },
+	{ title: "CLI", href: "/docs/cli", description: "Copy component source code into a project with the command line tool." },
+	{ title: "Typeset", href: "/docs/typeset", description: "Style plain HTML and rendered Markdown." },
+	{ title: "Changelog", href: "/docs/changelog", description: "Changes to Umba, with the most recent first." },
 ];
 
 export const componentsPage: Page = {
 	title: "Components",
 	href: "/components",
-	description: "Every component, grouped by the job it does.",
+	description: "All components, grouped by purpose.",
 };
+
+export const examplesPage: Page = {
+	title: "Example pages",
+	href: "/examples",
+	description: "Complete pages built with Umba, with their source code.",
+};
+
+export const screenPaths = screens.map(({ slug }) => `/examples/${slug}`);
 
 export const pages: Page[] = [
 	...guides,
+	examplesPage,
 	componentsPage,
 	...entries.map(({ slug, title, description }) => ({ title, description, href: `/components/${slug}` })),
 ];

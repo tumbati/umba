@@ -3,12 +3,12 @@ import { Menu } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 import { catalog } from "../lib/catalog";
-import { componentsPage, guideAt, guides } from "../lib/pages";
+import { componentsPage, examplesPage, guideAt, guides } from "../lib/pages";
 import { Logo } from "../logo";
 import { gutter } from "../page";
 import { DocsSearch } from "../search";
 
-const main = [guideAt("/docs"), componentsPage, guideAt("/docs/theming"), guideAt("/docs/typeset"), guideAt("/docs/changelog")];
+const main = [guideAt("/docs"), componentsPage, examplesPage, guideAt("/docs/theming"), guideAt("/docs/typeset"), guideAt("/docs/changelog")];
 
 const linkClass =
 	"rounded-sm text-ui text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30";
@@ -31,7 +31,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 					open={open}
 					onOpenChange={setOpen}
 					trigger={
-						<IconButton label="Open the navigation" className="-mr-4 -ml-2 lg:hidden">
+						<IconButton label="Open navigation" className="-mr-4 -ml-2 lg:hidden">
 							<Menu aria-hidden="true" />
 						</IconButton>
 					}
@@ -65,7 +65,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 }
 
 const columns = [
-	{ label: "Guides", links: guides.map(({ title, href }) => ({ title, href })) },
+	{ label: "Guides", links: [...guides, examplesPage].map(({ title, href }) => ({ title, href })) },
 	...catalog.map(({ label, entries }) => ({
 		label,
 		links: entries.map(({ slug, title }) => ({ title, href: `/components/${slug}` })),
@@ -75,7 +75,7 @@ const columns = [
 function Footer() {
 	return (
 		<footer className={cn("grid gap-12 border-t py-14", gutter)}>
-			<div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 xl:grid-cols-7">
+			<div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 xl:grid-cols-8">
 				{columns.map(({ label, links }) => (
 					<nav key={label} aria-label={label} className="grid content-start gap-3">
 						<p className="text-ui font-medium">{label}</p>
@@ -96,7 +96,7 @@ function Footer() {
 				<div className="sm:hidden">
 					<ThemeSwitch />
 				</div>
-				<p>The design system behind every Tumbati product.</p>
+				<p>The Tumbati design system</p>
 			</div>
 		</footer>
 	);

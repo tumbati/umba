@@ -19,9 +19,9 @@ export function Steps({
 }: {
 	label: string;
 	steps: readonly Step[];
-	/** The index of the step in progress. Earlier steps read as finished. */
+	/** The index of the step in progress. Earlier steps are shown as complete. */
 	current: number;
-	/** Lets the person open a step. Without it the steps only show progress. */
+	/** Makes the steps selectable. They only show progress when this is omitted. */
 	onSelect?: (index: number) => void;
 	className?: string;
 }) {

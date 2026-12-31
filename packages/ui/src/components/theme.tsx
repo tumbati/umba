@@ -67,7 +67,7 @@ export function useTheme(): { theme: Theme; setTheme: (theme: Theme) => void } {
 
 const script = `try{var t=localStorage.getItem("${storageKey}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
-/** Placed in the document head, so the saved theme is in force before the first paint. */
+/** Place it in the document head so that the saved theme applies before the first paint. */
 export function ThemeScript({ nonce }: { nonce?: string }) {
 	return <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: script }} />;
 }

@@ -125,7 +125,7 @@ export function AppShell({
 						onOpenChange={setOpen}
 						footer={sidebarFooter}
 						trigger={
-							<IconButton label="Open the navigation" className="-ml-2 lg:hidden">
+							<IconButton label="Open navigation" className="-ml-2 lg:hidden">
 								<MenuIcon aria-hidden="true" />
 							</IconButton>
 						}

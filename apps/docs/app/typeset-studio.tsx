@@ -45,27 +45,27 @@ export function TypesetStudio() {
 function Article() {
 	return (
 		<>
-			<h2>What it costs to bring a car home</h2>
+			<h2>The cost of importing a car</h2>
 			<p>
-				The price on the dealer's page is only the start. Freight, duty and clearing can add <strong>more than half</strong>{" "}
-				again, so work out the total before you pay a deposit.
+				The total includes the purchase price, freight and duty. Calculate the <strong>full cost</strong> before paying a
+				deposit.
 			</p>
-			<blockquote>The cheapest car is the one whose full cost you knew on the first day.</blockquote>
-			<h3>Before you pay</h3>
+			<blockquote>The figures in this article are examples.</blockquote>
+			<h3>Before paying a deposit</h3>
 			<ol>
-				<li>Ask for the chassis number and check it.</li>
+				<li>Request the chassis number and check it.</li>
 				<li>
-					Compare the freight for each port.
+					Compare the freight cost for each port.
 					<ul>
-						<li>Dar es Salaam is often quicker.</li>
-						<li>Beira is closer to Blantyre.</li>
+						<li>Dar es Salaam</li>
+						<li>Beira</li>
 					</ul>
 				</li>
 				<li>
 					Keep the invoice as <code>invoice.pdf</code>.
 				</li>
 			</ol>
-			<h3>A worked example</h3>
+			<h3>Example costs</h3>
 			<table>
 				<thead>
 					<tr>

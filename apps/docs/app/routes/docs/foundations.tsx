@@ -9,27 +9,27 @@ export const meta = () => metaFor(page);
 const colours = [
 	{
 		title: "Surfaces",
-		description: "The page is a quiet off-white or black. White and raised panels hold what can be read or pressed.",
+		description: "Backgrounds and borders for pages, panels and fields.",
 		names: ["background", "surface", "card", "popover", "muted", "accent", "border", "input"],
 	},
 	{
-		title: "Ink and actions",
-		description: "Primary actions are near-black in light and near-white in dark.",
+		title: "Text and actions",
+		description: "Primary actions are near-black in the light theme and near-white in the dark theme.",
 		names: ["foreground", "surface-foreground", "muted-foreground", "primary", "secondary"],
 	},
 	{
 		title: "Brand and selection",
-		description: "Green marks the brand, the focus ring and whatever is selected.",
+		description: "Green identifies the brand, the focused element and selected items.",
 		names: ["brand", "selected", "selected-muted", "ring"],
 	},
 	{
-		title: "States",
-		description: "A state is always written in words as well as shown in colour.",
+		title: "Statuses",
+		description: "Display a text label with each status colour.",
 		names: ["success", "success-muted", "warning", "warning-muted", "destructive", "destructive-muted", "info", "info-muted"],
 	},
 	{
 		title: "Charts",
-		description: "Series take these colours in order. The last one stands for everything else.",
+		description: "Series use these colours in order. The chart-rest colour represents all remaining values.",
 		names: ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6", "chart-rest"],
 	},
 ];
@@ -66,8 +66,8 @@ const sections: DocsSection[] = [
 	})),
 	{
 		id: "type",
-		title: "Type",
-		description: "Geist in six sizes. The larger the text, the tighter it is set.",
+		title: "Typography",
+		description: "Text styles and their classes.",
 		body: (
 			<ul className="divide-y border-y *:py-4">
 				{type.map(({ name, className }) => (
@@ -82,7 +82,7 @@ const sections: DocsSection[] = [
 	{
 		id: "corners",
 		title: "Corners",
-		description: "Small controls take small corners, and panels take larger ones.",
+		description: "Small controls use smaller corners than panels.",
 		body: (
 			<ul className="flex flex-wrap gap-6">
 				{radii.map((name) => (
@@ -96,8 +96,8 @@ const sections: DocsSection[] = [
 	},
 	{
 		id: "depth",
-		title: "Depth",
-		description: "Edges are fine lines. Only what floats casts a shadow you notice.",
+		title: "Shadows",
+		description: "Shadows for raised panels, floating elements and dialogs.",
 		body: (
 			<ul className="grid gap-6 sm:grid-cols-3">
 				{shadows.map((name) => (

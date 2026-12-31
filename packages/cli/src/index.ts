@@ -5,19 +5,19 @@ import { parseArgs } from "node:util";
 import { componentNames, packageName, packagesOf, readLinked, readStandalone, readStyles, type SourceFile } from "./source";
 
 const help = `Usage
-  umba list                    Show every component.
+  umba list                    List the available components.
   umba add <component...>      Copy components into this project.
 
 Options
-  --dir <path>    The folder to write to. The default is components/ui, inside src or app when one exists.
-  --standalone    Copy everything the components need, so the ${packageName} package is not required.
+  --dir <path>    The destination folder. The default is components/ui, inside src or app when one exists.
+  --standalone    Copy all required files, so that the ${packageName} package is not needed.
   --overwrite     Replace files that already exist.`;
 
 function installedPackages(cwd: string): Set<string> {
 	const manifest = path.join(cwd, "package.json");
 
 	if (!existsSync(manifest)) {
-		throw new Error("There is no package.json here. Run this command from the root of a project.");
+		throw new Error("No package.json found. Run this command from the root of the project.");
 	}
 
 	const { dependencies, devDependencies, peerDependencies } = JSON.parse(readFileSync(manifest, "utf8"));
@@ -65,7 +65,7 @@ function add(names: string[], options: { dir?: string; standalone: boolean; over
 	write(linked ? files : [...files, readStyles()], path.resolve(cwd, options.dir ?? defaultFolder(cwd)), options.overwrite);
 
 	if (missing.length > 0) {
-		console.log(`\nThese files need packages that are not listed in package.json. Install them with this command.\n  ${installCommand(cwd, missing)}`);
+		console.log(`\nThe copied files require packages that are not listed in package.json. Run this command to install them.\n  ${installCommand(cwd, missing)}`);
 	}
 
 	if (!linked) {

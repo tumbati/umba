@@ -1,8 +1,8 @@
 # Umba
 
-Umba is the Tumbati design system. It is a set of React components that share one theme, so every Tumbati project looks and behaves the same.
+Umba is the Tumbati design system. It provides React components that share one theme, so that Tumbati products look and behave consistently.
 
-Each component does a whole job in a single import. A dialog is one `Dialog` that takes its trigger, title and buttons, and a menu is one `Menu` that takes a list of items.
+Each component is a single import. For example, `Dialog` accepts its trigger, title and buttons, and `Menu` accepts a list of items.
 
 ## Setup
 
@@ -27,7 +27,7 @@ import { Button, Dialog, DialogClose, Field, Input } from "@tumbati/umba-ui";
   footer={
     <>
       <DialogClose />
-      <Button type="submit" variant="primary">Save</Button>
+      <Button type="submit" variant="primary">Add car</Button>
     </>
   }
 >
@@ -43,7 +43,7 @@ Place `ThemeScript` in the document head to keep the chosen theme between visits
 
 ## Links
 
-Components that navigate accept the link to draw, so they work with any router.
+Components that navigate accept a link element from any router.
 
 ```tsx
 <Button render={<Link href="/cars" />}>Cars</Button>
@@ -51,7 +51,7 @@ Components that navigate accept the link to draw, so they work with any router.
 
 ## Copied components
 
-The package is the default. A project that has to change a component itself can copy its source with the command line tool.
+Use the package by default. A project that needs to change a component can copy its source with the command line tool.
 
 ```bash
 npx @tumbati/umba list
@@ -60,7 +60,7 @@ npx @tumbati/umba add dialog
 
 ## Theme
 
-Colours, corners and shadows are CSS variables in `packages/ui/src/styles.css`. Primary actions are black in light mode and white in dark mode. Tumbati green marks the brand, the focus ring and whatever is selected. A project can override any variable in its own stylesheet.
+Colours, corners and shadows are CSS variables in `packages/ui/src/styles.css`. Primary actions are black in light mode and white in dark mode. Tumbati green identifies the brand, the focused element and selected items. A project can override any variable in its own stylesheet.
 
 The theme follows the device by default. Setting `data-theme` to `light` or `dark` on the `html` element fixes it.
 
@@ -80,4 +80,4 @@ The documentation reads the built package, so run `pnpm build` after changing a 
 | --- | --- |
 | `packages/ui` | The components and the theme |
 | `packages/cli` | The command line tool |
-| `apps/docs` | The documentation, with a live example of every component |
+| `apps/docs` | The documentation, with interactive component examples |

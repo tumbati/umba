@@ -1,5 +1,3 @@
-import { CodeBlock } from "@tumbati/umba-ui";
-import { ChevronRight } from "lucide-react";
 import { useMemo } from "react";
 import { data } from "react-router";
 import { ApiTable } from "~/api-table";
@@ -10,6 +8,7 @@ import { entries } from "~/lib/catalog";
 import { metaFor } from "~/lib/pages";
 import { readExamples, snippets } from "~/lib/source.server";
 import { PackageCommand, SnippetBlock } from "~/snippet";
+import { SourcePanel } from "~/source-panel";
 import type { Route } from "./+types/component";
 
 function findEntry(slug: string) {
@@ -60,7 +59,7 @@ export default function ComponentPage({ loaderData: { entry, examples, usage, ap
 			{
 				id: "props",
 				title: "Props",
-				description: "Read from the source of the component, so this list always matches the code.",
+				description: "Generated from the component source code.",
 				body: (
 					<div className="grid min-w-0 grid-cols-1 gap-8">
 						{api.map((component) => (
@@ -72,7 +71,7 @@ export default function ComponentPage({ loaderData: { entry, examples, usage, ap
 			{
 				id: "source",
 				title: "Source",
-				description: "Use the package first. Copy the source only when a project needs to change the component itself.",
+				description: "Copy the source only when a project needs to change the component itself.",
 				body: <PackageCommand kind="run">{`@tumbati/umba add ${entry.sources.join(" ")}`}</PackageCommand>,
 			},
 		],
@@ -80,19 +79,4 @@ export default function ComponentPage({ loaderData: { entry, examples, usage, ap
 	);
 
 	return <DocsPage key={entry.slug} page={{ ...entry, href: `/components/${entry.slug}` }} sections={sections} />;
-}
-
-function SourcePanel({ code, html }: { code: string; html: string }) {
-	return (
-		<details className="group rounded-b-xl border-t bg-card">
-			<summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded-b-xl px-4 text-ui text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30 [&::-webkit-details-marker]:hidden">
-				<ChevronRight aria-hidden="true" className="size-3.5 transition-transform duration-150 group-open:rotate-90" />
-				<span className="group-open:hidden">Show code</span>
-				<span className="hidden group-open:inline">Hide code</span>
-			</summary>
-			<CodeBlock code={code} className="max-h-120 overflow-auto rounded-t-none border-t shadow-none">
-				<code dangerouslySetInnerHTML={{ __html: html }} />
-			</CodeBlock>
-		</details>
-	);
 }

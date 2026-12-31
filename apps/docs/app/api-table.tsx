@@ -23,7 +23,7 @@ export function ApiTable({ name, props }: ComponentApi) {
 					</table>
 				</div>
 			) : (
-				<p className="text-sm text-muted-foreground">It takes the attributes of the element it draws.</p>
+				<p className="text-sm text-muted-foreground">Accepts the attributes of the underlying HTML element.</p>
 			)}
 		</div>
 	);

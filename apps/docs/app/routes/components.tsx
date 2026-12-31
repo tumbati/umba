@@ -6,7 +6,7 @@ import { LinkGrid } from "~/link-grid";
 export const meta = () => metaFor(componentsPage);
 
 const sections = catalog.map(({ label, entries }) => ({
-	id: label.toLowerCase(),
+	id: label.toLowerCase().replaceAll(" ", "-"),
 	title: label,
 	body: <LinkGrid links={entries.map(({ slug, title, description }) => ({ title, description, href: `/components/${slug}` }))} />,
 }));

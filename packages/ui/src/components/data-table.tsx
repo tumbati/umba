@@ -34,7 +34,7 @@ export interface DataTableProps<Row> {
 	columns: readonly Column<Row>[];
 	rows: readonly Row[];
 	rowKey: (row: Row) => string;
-	/** What a row is called, used to name its checkbox and menu. */
+	/** Used in the accessible names of the row checkbox and menu. */
 	rowName?: (row: Row) => string;
 	/** The link a row opens, such as a router link. The whole row becomes its target. */
 	rowLink?: (row: Row) => ReactElement<Record<string, unknown>>;
@@ -181,7 +181,7 @@ export function DataTable<Row>({
 								{selected.size.toLocaleString()} selected
 							</span>
 							<Button size="sm" variant="ghost" onClick={() => onSelectedChange?.(new Set())}>
-								Clear
+								Clear selection
 							</Button>
 							<div className="ml-auto flex flex-wrap items-center gap-2">{selectionActions}</div>
 						</>
@@ -195,7 +195,7 @@ export function DataTable<Row>({
 				{error ? (
 					<Alert
 						tone="danger"
-						title="The data could not be loaded."
+						title="Unable to load the records."
 						className="m-3"
 						action={
 							error.onRetry ? (
@@ -287,7 +287,7 @@ export function DataTable<Row>({
 									})}
 							{!waiting && shown.length === 0 ? (
 								<tr>
-									<td colSpan={width}>{empty ?? <EmptyState title="Nothing to show" />}</td>
+									<td colSpan={width}>{empty ?? <EmptyState title="No records found" />}</td>
 								</tr>
 							) : null}
 						</tbody>

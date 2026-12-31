@@ -1,7 +1,7 @@
 {
 	"name": "@tumbati/umba",
 	"version": "0.1.0",
-	"description": "Copies Umba components into a project that needs to change them.",
+	"description": "Copies the source code of Umba components into a project.",
 	"license": "MIT",
 	"type": "module",
 	"repository": {

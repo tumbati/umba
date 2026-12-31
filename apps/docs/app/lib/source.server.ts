@@ -3,6 +3,8 @@ import type { Entry } from "./catalog";
 
 const files = import.meta.glob<string>("../examples/*.tsx", { query: "?raw", import: "default", eager: true });
 
+const screenFiles = import.meta.glob<string>("../screens/*.tsx", { query: "?raw", import: "default", eager: true });
+
 export interface Snippet {
 	code: string;
 	html: string;
@@ -47,4 +49,9 @@ export function readExamples({ file, name }: Entry): Promise<ExampleSource[]> {
 			return { name: title, code, html: await highlight(code) };
 		}),
 	);
+}
+
+export async function readScreen(slug: string): Promise<Snippet> {
+	const code = (screenFiles[`../screens/${slug}.tsx`] ?? "").replaceAll("\t", "  ").trim();
+	return { code, html: await highlight(code) };
 }
