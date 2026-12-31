@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { Field, FormWizard, type ImportField, Input, ImportWizard, parseCsv, readCsv, Select, writeCsv } from "../src";
+import { Field, FormWizard, type ImportField, Input, ImportWizard, parseCsv, readCsv, Select, SignaturePad, writeCsv } from "../src";
 
 const user = userEvent.setup();
 
@@ -185,5 +185,58 @@ describe("FormWizard", () => {
 		await user.click(await screen.findByRole("option", { name: "Beira" }));
 		await next();
 		await waitFor(() => expect(document.activeElement?.getAttribute("aria-label")).toBe("Notes, step 2 of 2"));
+	});
+});
+
+describe("SignaturePad", () => {
+	const drawing = "data:image/png;base64,drawing";
+
+	beforeEach(() => {
+		const context = { scale() {}, stroke() {}, fillText() {} };
+		vi.stubGlobal("Path2D", class {});
+		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as unknown as null);
+		vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue(drawing);
+	});
+
+	function sign() {
+		const pad = screen.getByRole("img");
+		fireEvent.pointerDown(pad, { clientX: 10, clientY: 10, button: 0, isPrimary: true });
+		fireEvent.pointerMove(pad, { clientX: 60, clientY: 40, isPrimary: true });
+		fireEvent.pointerUp(pad, { isPrimary: true });
+	}
+
+	it("posts the drawing, and is empty again after an undo", async () => {
+		const onValueChange = vi.fn();
+		const { container } = render(
+			<form>
+				<SignaturePad required name="signature" onValueChange={onValueChange} />
+			</form>,
+		);
+		const form = container.querySelector("form")!;
+		expect(form.checkValidity()).toBe(false);
+
+		sign();
+		expect(onValueChange).toHaveBeenLastCalledWith(drawing);
+		expect(new FormData(form).get("signature")).toBe(drawing);
+		expect(form.checkValidity()).toBe(true);
+
+		await user.click(screen.getByRole("button", { name: "Undo" }));
+		expect(onValueChange).toHaveBeenLastCalledWith(null);
+		expect(form.checkValidity()).toBe(false);
+	});
+
+	it("accepts a typed name from people who cannot draw", async () => {
+		const onValueChange = vi.fn();
+		render(<SignaturePad onValueChange={onValueChange} />);
+		await user.click(screen.getByRole("button", { name: "Type signature" }));
+		await user.type(screen.getByRole("textbox", { name: "Full name" }), "Grace Mbewe");
+		expect(onValueChange).toHaveBeenLastCalledWith(drawing);
+	});
+
+	it("ignores drawing while it is disabled", () => {
+		const onValueChange = vi.fn();
+		render(<SignaturePad disabled onValueChange={onValueChange} />);
+		sign();
+		expect(onValueChange).not.toHaveBeenCalled();
 	});
 });

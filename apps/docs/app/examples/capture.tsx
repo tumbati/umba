@@ -1,4 +1,5 @@
 import {
+	Button,
 	DatePicker,
 	Field,
 	FormWizard,
@@ -8,6 +9,7 @@ import {
 	NumberInput,
 	RadioGroup,
 	Select,
+	SignaturePad,
 	toast,
 } from "@tumbati/umba-ui";
 
@@ -107,6 +109,25 @@ export const formWizard = {
 					},
 				]}
 			/>
+		);
+	},
+};
+
+export const signaturePad = {
+	Default() {
+		return (
+			<form
+				className="grid w-full max-w-lg gap-4"
+				onSubmit={(event) => {
+					event.preventDefault();
+					toast.success("Handover confirmed");
+				}}
+			>
+				<SignaturePad required name="signature" label="Buyer signature" />
+				<Button type="submit" variant="primary" className="justify-self-end">
+					Confirm handover
+				</Button>
+			</form>
 		);
 	},
 };
