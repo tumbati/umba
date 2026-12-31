@@ -51,6 +51,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/permission-table">PermissionTable</Link> sets the permissions of each role.
 				</li>
+				<li>
+					<Link to="/components/change-history">ChangeHistory</Link> shows who changed a record, and what they changed.
+				</li>
 			</ul>
 		),
 	},

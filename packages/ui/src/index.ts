@@ -9,6 +9,7 @@ export * from "./components/breadcrumbs";
 export * from "./components/button";
 export * from "./components/calendar";
 export * from "./components/card";
+export * from "./components/change-history";
 export * from "./components/chart";
 export * from "./components/checkbox";
 export * from "./components/choice-row";
