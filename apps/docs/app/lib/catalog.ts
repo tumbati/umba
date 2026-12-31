@@ -44,6 +44,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("records", "lineItems", "Line items", "Edits rows of items, quantities and prices with a running total."),
 			entry("capture", "formWizard", "Form wizard", "Divides a long form into steps and checks each step before continuing."),
 			entry("capture", "signaturePad", "Signature pad", "Collects a drawn or typed signature."),
+			entry("capture", "sortableList", "Sortable list", "Reorders items by dragging or with the arrow keys."),
 		],
 	},
 	{
