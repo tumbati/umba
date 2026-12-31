@@ -1,63 +1,80 @@
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@tumbati/tola-ui";
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
+import { cn } from "@tumbati/umba-ui";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import type { Page } from "./lib/pages";
 
-import { ThemeToggle } from "./theme-toggle";
-import { navGroups } from "./components/nav-data";
+export const gutter = "px-4 sm:px-8 lg:px-12";
 
-export default function Home() {
+export function PageIntro({ title, description }: { title: string; description: string }) {
 	return (
-		<div className="mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-16 px-6 py-16">
-			<header className="flex items-center justify-between">
-				<div className="flex items-center gap-2 font-semibold tracking-tight">
-					<span className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs">
-						T
-					</span>
-					Tola
-				</div>
-				<ThemeToggle />
-			</header>
+		<header className={cn("grid gap-3 border-b py-10 lg:py-14", gutter)}>
+			<h1 className="text-4xl font-semibold tracking-[-0.05em] text-balance">{title}</h1>
+			<p className="max-w-2xl text-lg text-pretty text-muted-foreground">{description}</p>
+		</header>
+	);
+}
 
-			<div className="flex flex-col gap-4">
-				<Badge variant="secondary" className="w-fit">
-					Component showcase
-				</Badge>
-				<h1 className="max-w-xl font-semibold text-4xl tracking-tight">
-					Tumbati's source-first UI component system.
-				</h1>
-				<p className="max-w-xl text-muted-foreground">
-					Every component in <code className="text-foreground">@tumbati/tola-ui</code>, rendered live so
-					you can see variants, states, and motion before you copy the source into your own project.
-				</p>
-				<div>
-					<Button render={<Link href="/components/button" />}>
-						Browse components
-						<ArrowRightIcon />
-					</Button>
-				</div>
+export function PageSection({
+	id,
+	title,
+	description,
+	children,
+}: {
+	id?: string;
+	title: string;
+	description?: string;
+	children: ReactNode;
+}) {
+	return (
+		<section
+			id={id}
+			className={cn("grid min-w-0 scroll-mt-14 grid-cols-1 gap-6 border-b py-10 last:border-b-0 lg:py-12", gutter)}
+		>
+			<div className="grid gap-1.5">
+				<h2 className="text-xl font-semibold tracking-[-0.035em]">{title}</h2>
+				{description ? <p className="max-w-2xl text-sm text-pretty text-muted-foreground">{description}</p> : null}
 			</div>
+			{children}
+		</section>
+	);
+}
 
-			<div className="grid gap-4 sm:grid-cols-2">
-				{navGroups.map((group) => (
-					<Card key={group.title}>
-						<CardHeader>
-							<CardTitle>{group.title}</CardTitle>
-							<CardDescription>{group.items.length} components</CardDescription>
-						</CardHeader>
-						<CardContent className="flex flex-wrap gap-1.5">
-							{group.items.slice(0, 6).map((item) => (
-								<Link
-									key={item.slug}
-									href={`/components/${item.slug}`}
-									className="rounded-md bg-muted px-2 py-1 text-xs hover:bg-accent hover:text-accent-foreground"
-								>
-									{item.title}
-								</Link>
-							))}
-						</CardContent>
-					</Card>
-				))}
-			</div>
-		</div>
+type Neighbour = Pick<Page, "title" | "href">;
+
+export function PageTurner({ previous, next }: { previous?: Neighbour; next?: Neighbour }) {
+	return (
+		<nav aria-label="Next and previous pages" className="-mt-px grid grid-cols-2 divide-x border-t">
+			{previous ? (
+				<Turn {...previous} label="Previous" icon={<ArrowLeft aria-hidden="true" />} />
+			) : (
+				<span />
+			)}
+			{next ? (
+				<Turn {...next} label="Next" icon={<ArrowRight aria-hidden="true" />} className="justify-items-end text-right [&>:first-child]:flex-row-reverse" />
+			) : (
+				<span />
+			)}
+		</nav>
+	);
+}
+
+function Turn({ title, href, label, icon, className }: Neighbour & { label: string; icon: ReactNode; className?: string }) {
+	return (
+		<Link
+			to={href}
+			prefetch="intent"
+			className={cn(
+				"grid gap-1 py-8 outline-none transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset",
+				gutter,
+				className,
+			)}
+		>
+			<span className="flex items-center gap-1.5 text-ui text-muted-foreground [&_svg]:size-3.5">
+				{icon}
+				{label}
+			</span>
+			<span className="font-medium tracking-tight">{title}</span>
+		</Link>
 	);
 }

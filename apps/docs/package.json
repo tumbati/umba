@@ -4,26 +4,34 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "next dev",
-		"build": "next build",
-		"start": "next start",
-		"lint": "tsc --noEmit"
+		"dev": "react-router dev",
+		"build": "react-router build",
+		"start": "sirv build/client --single __spa-fallback.html",
+		"typecheck": "react-router typegen && tsc --noEmit"
 	},
 	"dependencies": {
 		"@fontsource-variable/geist": "^5.2.9",
-		"@tumbati/tola-ui": "workspace:*",
-		"lucide-react": "^1.21.0",
-		"next": "^15.5.6",
-		"next-themes": "^0.4.6",
-		"react": "^19.2.6",
-		"react-dom": "^19.2.6"
+		"@fontsource-variable/geist-mono": "^5.2.9",
+		"@react-router/node": "^8.0.0",
+		"@tumbati/countries-metadata": "^0.0.6",
+		"@tumbati/umba-ui": "workspace:*",
+		"isbot": "^5.1.0",
+		"libphonenumber-js": "^1.13.18",
+		"lucide-react": "^1.97.0",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"react-router": "^8.0.0",
+		"shiki": "^3.0.0"
 	},
 	"devDependencies": {
-		"@tailwindcss/postcss": "^4.2.0",
+		"@react-router/dev": "^8.0.0",
+		"@tailwindcss/vite": "^4.2.0",
 		"@types/node": "^22",
 		"@types/react": "^19.2.14",
 		"@types/react-dom": "^19.2.3",
+		"sirv-cli": "^3.0.0",
 		"tailwindcss": "^4.2.0",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"vite": "^8.0.0"
 	}
 }

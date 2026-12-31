@@ -1,0 +1,16 @@
+import { DocsPage } from "~/docs-page";
+import { catalog } from "~/lib/catalog";
+import { componentsPage, metaFor } from "~/lib/pages";
+import { LinkGrid } from "~/link-grid";
+
+export const meta = () => metaFor(componentsPage);
+
+const sections = catalog.map(({ label, entries }) => ({
+	id: label.toLowerCase(),
+	title: label,
+	body: <LinkGrid links={entries.map(({ slug, title, description }) => ({ title, description, href: `/components/${slug}` }))} />,
+}));
+
+export default function Components() {
+	return <DocsPage page={componentsPage} sections={sections} />;
+}

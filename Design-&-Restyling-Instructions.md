@@ -1,20 +1,20 @@
-# Tola UI — Design & Restyling Instructions
+# Umba UI — Design & Restyling Instructions
 
-You are working on **Tola**, Tumbati's open-source, source-first UI component system.
+You are working on **Umba**, Tumbati's open-source, source-first UI component system.
 
-Tola is inspired by the philosophy of **shadcn/ui** and the visual polish of **Cloudflare's Kumo UI**, combined with the refined motion and interaction principles commonly found in Apple's interfaces.
+Umba is inspired by the philosophy of **shadcn/ui** and the visual polish of **Cloudflare's Kumo UI**, combined with the refined motion and interaction principles commonly found in Apple's interfaces.
 
-The goal is **not to copy Cloudflare/Kumo or Apple**. Use them only as visual and interaction inspiration. Tola must have its own recognizable design language.
+The goal is **not to copy Cloudflare/Kumo or Apple**. Use them only as visual and interaction inspiration. Umba must have its own recognizable design language.
 
 ---
 
 ## 1. Core Philosophy
 
-Tola follows the shadcn/ui model:
+Umba follows the shadcn/ui model:
 
 - Components are copied into the user's project.
 - Components remain fully editable by the developer.
-- No runtime dependency on a central Tola component package.
+- No runtime dependency on a central Umba component package.
 - Components should be composable and transparent.
 - Prefer small, understandable React components.
 - Avoid unnecessary abstractions.
@@ -49,7 +49,7 @@ Do not blindly replace working shadcn components.
 
 # 3. Visual Direction
 
-Tola should feel:
+Umba should feel:
 
 - Clean
 - Premium
@@ -142,9 +142,9 @@ Do NOT imitate Apple's branding or proprietary visual assets.
 
 ---
 
-# 5. Tola Brand
+# 5. Umba Brand
 
-Tola belongs to **Tumbati**.
+Umba belongs to **Tumbati**.
 
 Primary Tumbati brand color:
 
@@ -270,7 +270,7 @@ heavy gradients
 excessive floating cards
 ```
 
-A Tola interface should remain visually clean even when many components are visible simultaneously.
+An Umba interface should remain visually clean even when many components are visible simultaneously.
 
 ---
 
@@ -298,7 +298,7 @@ The UI should feel **soft but not bubbly**.
 
 # 10. Animation Philosophy
 
-Animation is a major part of Tola.
+Animation is a major part of Umba.
 
 Animations should feel:
 
@@ -483,7 +483,7 @@ Every component should be:
 - Dark-mode compatible
 - TypeScript-safe
 - Composable
-- Consistent with Tola tokens
+- Consistent with Umba tokens
 - Visually polished
 
 Avoid component-specific hacks when a reusable token or primitive would solve the problem.
@@ -516,7 +516,7 @@ Use subtle differences between surfaces.
 
 Avoid pure black everywhere.
 
-Tola dark mode should feel closer to a carefully designed professional application than a developer terminal theme.
+Umba dark mode should feel closer to a carefully designed professional application than a developer terminal theme.
 
 ---
 
@@ -650,7 +650,7 @@ Do not turn every table into a collection of oversized cards.
 
 # 23. Dashboards
 
-Tola should work particularly well for:
+Umba should work particularly well for:
 
 - Healthcare systems
 - Administration systems
@@ -753,7 +753,7 @@ Visual improvements must not accidentally remove:
 
 ---
 
-# 27. Tola Should Feel Like One System
+# 27. Umba Should Feel Like One System
 
 When looking at:
 
@@ -806,7 +806,7 @@ When uncertain:
 
 **Choose the simpler option.**
 
-Tola should look expensive because of **precision**, not because of decoration.
+Umba should look expensive because of **precision**, not because of decoration.
 
 ---
 
@@ -828,7 +828,7 @@ Identify opportunities for visual improvement.
 
 ### Step 4
 
-Apply Tola design tokens.
+Apply Umba design tokens.
 
 ### Step 5
 
@@ -852,7 +852,7 @@ Test responsive behavior.
 
 ### Step 10
 
-Check for consistency with other Tola components.
+Check for consistency with other Umba components.
 
 ---
 
@@ -872,7 +872,7 @@ Every component should have:
 Example:
 
 ```bash
-npx tola add button
+npx umba add button
 ```
 
 Usage:
@@ -885,24 +885,24 @@ Usage:
 
 # 31. CLI Philosophy
 
-Tola is source-first.
+Umba is source-first.
 
 The expected workflow is:
 
 ```bash
-npx tola init
+npx umba init
 ```
 
 then:
 
 ```bash
-npx tola add button
+npx umba add button
 ```
 
 or:
 
 ```bash
-npx tola add button card dialog
+npx umba add button card dialog
 ```
 
 The CLI should copy source code into the user's project.
@@ -927,7 +927,7 @@ Never sacrifice usability for visual effects.
 
 ---
 
-# Tola's Personality
+# Umba's Personality
 
 The final result should feel like:
 
@@ -935,8 +935,8 @@ The final result should feel like:
 
 Not a clone of any of them.
 
-The goal is for someone to see a Tola interface and eventually recognize:
+The goal is for someone to see an Umba interface and eventually recognize:
 
-> "That looks like Tola."
+> "That looks like Umba."
 
 Before implementing major changes, inspect the existing project structure and establish the current styling architecture. Then implement the design system incrementally, starting with tokens and foundational components before moving to complex components.

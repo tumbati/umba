@@ -1,0 +1,39 @@
+import { Button, CommandPalette, Kbd } from "@tumbati/umba-ui";
+import { Search } from "lucide-react";
+import { useNavigate } from "react-router";
+import { catalog } from "./lib/catalog";
+import { componentsPage, guides } from "./lib/pages";
+
+const groups = [
+	{ label: "Guides", items: [...guides, componentsPage] },
+	...catalog.map(({ label, entries }) => ({
+		label,
+		items: entries.map(({ slug, title, description }) => ({ title, description, href: `/components/${slug}` })),
+	})),
+];
+
+export function DocsSearch() {
+	const navigate = useNavigate();
+
+	return (
+		<CommandPalette
+			placeholder="Search the documentation"
+			trigger={
+				<Button size="sm" aria-label="Search" className="font-normal text-muted-foreground sm:w-60 sm:justify-start">
+					<Search aria-hidden="true" />
+					<span className="max-sm:hidden">Search</span>
+					<Kbd className="-mr-1 ml-auto max-sm:hidden">Ctrl K</Kbd>
+				</Button>
+			}
+			groups={groups.map(({ label, items }) => ({
+				label,
+				items: items.map(({ title, description, href }) => ({
+					id: href,
+					label: title,
+					keywords: [description],
+					onSelect: () => navigate(href),
+				})),
+			}))}
+		/>
+	);
+}
