@@ -12,9 +12,9 @@ import { type OptionSearch, useOptionSearch } from "./use-option-search";
 
 interface SharedProps {
 	options?: readonly Option[];
-	/** Fetches matches as the person types. Used in place of `options`. */
+	/** Fetches matches as the user types. Used instead of `options`. */
 	search?: OptionSearch;
-	/** Offers to add what was typed when nothing matches it exactly. */
+	/** Offers to add the typed text when no option matches it exactly. */
 	onCreate?: (label: string) => Option | Promise<Option>;
 	name?: string;
 	placeholder?: string;
@@ -62,9 +62,9 @@ function useItems({ options, search, onCreate }: SharedProps, query: string, ope
 		items: creatable ? [...listed, { value: createValue, label: filter }] : [...listed],
 		busy: loading || creating,
 		problem: failed
-			? "This could not be added. Try again."
+			? "Unable to add the option. Try again."
 			: found.status === "failed"
-				? "The list could not be loaded. Try again."
+				? "Unable to load the options. Try again."
 				: null,
 		resolve,
 	};
@@ -133,7 +133,7 @@ export function Combobox({
 					className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
 				/>
 				{chosen && !required ? (
-					<ComboboxPrimitive.Clear aria-label="Clear" className={affixClass}>
+					<ComboboxPrimitive.Clear aria-label="Clear selection" className={affixClass}>
 						<X aria-hidden="true" className="size-3.5" />
 					</ComboboxPrimitive.Clear>
 				) : null}

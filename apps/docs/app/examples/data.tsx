@@ -99,13 +99,13 @@ export const dataTable = {
 				pageSize={8}
 				selected={selected}
 				onSelectedChange={setSelected}
-				selectionActions={<Button size="sm">Export</Button>}
+				selectionActions={<Button size="sm">Export selected</Button>}
 				rowActions={(row) => [
 					{ label: "Edit" },
 					{
 						label: "Delete",
 						danger: true,
-						confirm: { title: `Delete ${row.car}?`, description: "The buyer is not told." },
+						confirm: { title: `Delete ${row.car}?`, description: "The shipment will be permanently deleted. The buyer will not be notified." },
 						onSelect: () => toast.success(`${row.car} deleted`),
 					},
 				]}
@@ -119,7 +119,7 @@ export const dataTable = {
 						/>
 					</>
 				}
-				empty={<EmptyState icon={<Car />} title="No cars match" description="Change the search or clear the filters." />}
+				empty={<EmptyState icon={<Car />} title="No shipments found" description="Change the search or clear the filters." />}
 			/>
 		);
 	},
@@ -134,7 +134,7 @@ export const dataTable = {
 				columns={shipmentColumns}
 				rows={[]}
 				rowKey={(row) => row.id}
-				error={{ message: "The server did not answer in time.", onRetry: () => toast("Trying again") }}
+				error={{ message: "Unable to load the shipments. The server did not respond in time.", onRetry: () => toast("Reloading shipments") }}
 			/>
 		);
 	},
@@ -175,7 +175,7 @@ export const charts = {
 					{ label: "Cleared", value: 68 },
 					{ label: "At sea", value: 31 },
 					{ label: "At port", value: 18 },
-					{ label: "Not known", value: 7, color: "rest" },
+					{ label: "Unknown", value: 7, color: "rest" },
 				]}
 			/>
 		);
@@ -214,7 +214,7 @@ export const card = {
 	Plain() {
 		return (
 			<Card className="w-full max-w-sm">
-				<p className="text-sm">A plain card is a single panel with a fine edge.</p>
+				<p className="text-sm">A card without a title or footer.</p>
 			</Card>
 		);
 	},
@@ -223,9 +223,9 @@ export const card = {
 			<Card
 				className="w-full max-w-md"
 				title="Billing address"
-				description="Printed on every receipt."
-				actions={<Button size="sm">Edit</Button>}
-				footer="Changed on 12 December 2026"
+				description="Printed on receipts."
+				actions={<Button size="sm">Edit address</Button>}
+				footer="Updated on 12 December 2026"
 			>
 				<p className="text-sm">
 					Area 47, Sector 3

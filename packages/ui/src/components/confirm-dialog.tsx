@@ -15,7 +15,7 @@ export interface Confirmation {
 	confirmLabel?: string;
 	cancelLabel?: string;
 	danger?: boolean;
-	/** Text the person must type before they can confirm. */
+	/** Text the user must type before confirming. */
 	typeToConfirm?: string;
 }
 

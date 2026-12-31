@@ -6,9 +6,11 @@ import {
 	type DateRange,
 	DatePicker,
 	DateRangePicker,
+	DateTimePicker,
 	Field,
 	Fieldset,
 	FileUpload,
+	InlineEdit,
 	Input,
 	MultiCombobox,
 	MultiSelect,
@@ -16,17 +18,20 @@ import {
 	OtpInput,
 	PasswordInput,
 	RadioGroup,
+	SaveBar,
 	SearchInput,
 	Select,
 	Slider,
 	Switch,
 	Textarea,
 	TextLink,
+	TimePicker,
+	toast,
 } from "@tumbati/umba-ui";
 import { CountrySelect } from "@tumbati/umba-ui/country-select";
 import { PhoneInput } from "@tumbati/umba-ui/phone-input";
 import { Mail } from "lucide-react";
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 
 const towns = ["Blantyre", "Kasungu", "Lilongwe", "Mangochi", "Mzuzu", "Salima", "Zomba"].map((label) => ({
 	value: label.toLowerCase(),
@@ -34,29 +39,29 @@ const towns = ["Blantyre", "Kasungu", "Lilongwe", "Mangochi", "Mzuzu", "Salima",
 }));
 
 const roles = [
-	{ value: "viewer", label: "Viewer", description: "Can read everything." },
-	{ value: "editor", label: "Editor", description: "Can change records." },
-	{ value: "owner", label: "Owner", description: "Can manage people and billing." },
+	{ value: "viewer", label: "Viewer", description: "Can view all records." },
+	{ value: "editor", label: "Editor", description: "Can edit records." },
+	{ value: "owner", label: "Owner", description: "Can manage members and billing." },
 ];
 
 export const field = {
 	Default() {
 		return (
-			<Field label="Company name" hint="This appears on every invoice." required className="w-full max-w-sm">
+			<Field label="Company name" hint="Displayed on invoices." required className="w-full max-w-sm">
 				<Input placeholder="Tumbati" required />
 			</Field>
 		);
 	},
 	Error() {
 		return (
-			<Field label="Email" error="Enter an address such as name@example.com." className="w-full max-w-sm">
+			<Field label="Email" error="Enter a valid email address, such as name@example.com." className="w-full max-w-sm">
 				<Input defaultValue="amara@" />
 			</Field>
 		);
 	},
 	Fieldset() {
 		return (
-			<Fieldset title="Contact" description="Who we call about a delivery." columns={2} className="w-full">
+			<Fieldset title="Contact" description="The contact person for deliveries." columns={2} className="w-full">
 				<Field label="First name">
 					<Input />
 				</Field>
@@ -82,7 +87,7 @@ export const input = {
 	},
 	Password() {
 		return (
-			<Field label="Password" aside={<TextLink href="#">Forgotten?</TextLink>} className="w-full max-w-sm">
+			<Field label="Password" aside={<TextLink href="#">Forgotten password</TextLink>} className="w-full max-w-sm">
 				<PasswordInput />
 			</Field>
 		);
@@ -90,7 +95,7 @@ export const input = {
 	Textarea() {
 		return (
 			<Field label="Notes" className="w-full max-w-sm">
-				<Textarea placeholder="Anything the driver should know" />
+				<Textarea placeholder="Delivery instructions for the driver" />
 			</Field>
 		);
 	},
@@ -153,7 +158,7 @@ export const combobox = {
 	},
 	Server() {
 		return (
-			<Field label="Town" hint="Results arrive from a server, and a new town can be added." className="w-full max-w-72">
+			<Field label="Town" hint="Search for a town, or add a new one." className="w-full max-w-72">
 				<Combobox
 					search={async (query) => {
 						await new Promise((resolve) => setTimeout(resolve, 500));
@@ -209,15 +214,15 @@ export const choices = {
 	Checkbox() {
 		return (
 			<div className="grid gap-4">
-				<Checkbox defaultChecked label="Include insurance" description="Adds cover from port to delivery." />
+				<Checkbox defaultChecked label="Include insurance" description="Covers the car from the port to delivery." />
 				<Checkbox indeterminate label="All documents" />
-				<Checkbox disabled label="Express clearing" />
+				<Checkbox disabled label="Express customs clearance" />
 			</div>
 		);
 	},
 	CheckboxGroup() {
 		return (
-			<Field label="Notify me about">
+			<Field label="Notification types">
 				<CheckboxGroup
 					defaultValue={["arrival"]}
 					options={[
@@ -271,7 +276,7 @@ export const specialInputs = {
 	},
 	OneTimeCode() {
 		return (
-			<Field label="Verification code" hint="We sent it to your phone.">
+			<Field label="Verification code" hint="Enter the code sent to your phone.">
 				<OtpInput />
 			</Field>
 		);
@@ -284,9 +289,96 @@ export const fileUpload = {
 			<div className="grid w-full max-w-md gap-4">
 				<FileUpload multiple accept={[".pdf", "image/*"]} hint="PDF files or photos, up to 20 MB each" />
 				<Button variant="primary" className="justify-self-end">
-					Upload
+					Upload files
 				</Button>
 			</div>
+		);
+	},
+};
+
+export const timePicker = {
+	Default() {
+		return (
+			<Field label="Collection time" hint="Enter a time or select one from the list." className="w-full max-w-xs">
+				<TimePicker defaultValue="09:30" min="08:00" max="17:00" />
+			</Field>
+		);
+	},
+	TwelveHours() {
+		return (
+			<Field label="Delivery time" className="w-full max-w-xs">
+				<TimePicker clock="12" defaultValue="14:00" step={15} />
+			</Field>
+		);
+	},
+	DateAndTime() {
+		return (
+			<Field label="Collection date and time" className="w-full max-w-sm">
+				<DateTimePicker name="pickup" defaultValue="2027-01-18T09:30" min="08:00" max="17:00" />
+			</Field>
+		);
+	},
+};
+
+export const inlineEdit = {
+	Default() {
+		const [name, setName] = useState("Toyota Axio");
+
+		return (
+			<div className="w-full max-w-xs">
+				<InlineEdit
+					label="car name"
+					value={name}
+					validate={(next) => (next ? null : "Enter a car name.")}
+					onSave={async (next) => {
+						await new Promise((resolve) => setTimeout(resolve, 600));
+						setName(next);
+					}}
+				/>
+			</div>
+		);
+	},
+	Empty() {
+		const [plate, setPlate] = useState("");
+
+		return (
+			<div className="w-full max-w-xs">
+				<InlineEdit label="number plate" value={plate} placeholder="Add a number plate" onSave={setPlate} />
+			</div>
+		);
+	},
+};
+
+export const saveBar = {
+	Default() {
+		const [saved, setSaved] = useState("Lilongwe yard");
+		const [name, setName] = useState(saved);
+
+		function save(event: FormEvent) {
+			event.preventDefault();
+			setSaved(name);
+			toast.success("Changes saved");
+		}
+
+		return (
+			<form className="grid min-h-56 w-full max-w-xl content-between gap-6" onSubmit={save}>
+				<Field label="Yard name" hint="Edit the name to display the save bar.">
+					<Input value={name} onValueChange={setName} />
+				</Field>
+				<SaveBar open={name !== saved} onDiscard={() => setName(saved)} />
+			</form>
+		);
+	},
+	Problem() {
+		return (
+			<SaveBar
+				open
+				warnOnLeave={false}
+				problem="Unable to save the changes. Check your connection and try again."
+				className="w-full"
+				onSave={() => toast("Saving changes")}
+				onDiscard={() => toast("Changes discarded")}
+			/>
 		);
 	},
 };

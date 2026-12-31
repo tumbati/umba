@@ -22,7 +22,7 @@ export const button = {
 				<Button variant="primary">Save changes</Button>
 				<Button>Preview</Button>
 				<Button variant="ghost">Cancel</Button>
-				<Button variant="danger">Remove</Button>
+				<Button variant="danger">Remove member</Button>
 				<Button variant="danger-solid">Delete project</Button>
 			</>
 		);
@@ -41,7 +41,7 @@ export const button = {
 			<>
 				<Button variant="primary">
 					<Plus aria-hidden="true" />
-					New car
+					Add a car
 				</Button>
 				<IconButton label="Settings">
 					<Settings aria-hidden="true" />
@@ -69,13 +69,13 @@ export const button = {
 		);
 	},
 	Link() {
-		return <Button render={<a href="/components/text-link" />}>Open as a link</Button>;
+		return <Button render={<a href="/components/text-link" />}>View text link</Button>;
 	},
 	Group() {
 		return (
 			<ButtonGroup aria-label="Share">
 				<Button>Copy link</Button>
-				<IconButton label="More ways to share" variant="secondary">
+				<IconButton label="More sharing options" variant="secondary">
 					<ChevronDown aria-hidden="true" />
 				</IconButton>
 			</ButtonGroup>
@@ -108,7 +108,7 @@ export const menu = {
 					</Button>
 				}
 				items={[
-					{ label: "Edit", icon: <Pencil aria-hidden="true" />, shortcut: "E", onSelect: () => toast("Editing") },
+					{ label: "Edit", icon: <Pencil aria-hidden="true" />, shortcut: "E", onSelect: () => toast("Editing project") },
 					{ label: "Duplicate", icon: <Copy aria-hidden="true" />, shortcut: "D" },
 					{
 						label: "Share with",
@@ -120,7 +120,7 @@ export const menu = {
 						label: "Delete",
 						icon: <Trash2 aria-hidden="true" />,
 						danger: true,
-						confirm: { title: "Delete this project?", description: "Its files are removed for everyone." },
+						confirm: { title: "Delete this project?", description: "The project and its files will be deleted for all members." },
 						onSelect: () => toast.success("Project deleted"),
 					},
 				]}
@@ -201,7 +201,7 @@ export const copy = {
 		return (
 			<>
 				<Badge>TMB-2041</Badge>
-				<CopyButton value="TMB-2041" label="Copy the reference" />
+				<CopyButton value="TMB-2041" label="Copy reference" />
 			</>
 		);
 	},

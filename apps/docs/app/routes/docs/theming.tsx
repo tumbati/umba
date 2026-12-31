@@ -50,37 +50,37 @@ export async function loader() {
 const { theme, setTheme } = useTheme();
 setTheme("dark");`,
 			],
-			section: ["tsx", `<section data-theme="dark" className="bg-background text-foreground">\n  This part of the page is always dark.\n</section>`],
+			section: ["tsx", `<section data-theme="dark" className="bg-background text-foreground">\n  This section always uses the dark theme.\n</section>`],
 		}),
 	};
 }
 
 const purposes: Record<string, string> = {
-	background: "The page itself.",
+	background: "Page background.",
 	foreground: "Main text and icons.",
-	surface: "Trays, table toolbars and dialog footers.",
-	"surface-foreground": "Supporting text on a tray.",
+	surface: "Card frames, table toolbars and dialog footers.",
+	"surface-foreground": "Supporting text on a surface.",
 	card: "Panels, and secondary buttons.",
 	popover: "Menus, popovers and toasts.",
-	primary: "The main action.",
-	"primary-hover": "The main action under the pointer.",
-	"primary-foreground": "Text on the main action.",
-	secondary: "Quiet fills.",
-	muted: "Tracks, skeletons and code.",
+	primary: "Primary buttons.",
+	"primary-hover": "Primary buttons on hover.",
+	"primary-foreground": "Text on primary buttons.",
+	secondary: "Subtle backgrounds.",
+	muted: "Progress tracks, skeletons and code.",
 	"muted-foreground": "Hints, captions and placeholders.",
-	accent: "Rows and items under the pointer.",
-	border: "Every hairline.",
-	"border-strong": "Checkboxes, and lines that need more weight.",
-	input: "The edge of a field.",
-	field: "The inside of a field.",
+	accent: "Rows and menu items on hover.",
+	border: "Dividing lines and borders.",
+	"border-strong": "Checkbox borders and stronger lines.",
+	input: "Form field borders.",
+	field: "Form field backgrounds.",
 	selected: "Selection, focus and progress.",
 	"selected-foreground": "The tick on a selected control.",
 	"selected-muted": "Selected rows and cards.",
-	success: "Something went well.",
-	warning: "Something needs care.",
-	destructive: "Something failed, or cannot be undone.",
-	"destructive-solid": "The button that deletes.",
-	info: "Something worth knowing.",
+	success: "Success messages and statuses.",
+	warning: "Warnings.",
+	destructive: "Errors and destructive actions.",
+	"destructive-solid": "Solid destructive buttons.",
+	info: "Informational messages.",
 };
 
 export default function Theming({ loaderData: { tokens, code } }: Route.ComponentProps) {
@@ -90,22 +90,22 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 			sections={[
 				{
 					id: "try-it",
-					title: "Try it",
-					description: "Pick a selection colour and a corner size, then copy the result into your stylesheet. It works in light and dark.",
+					title: "Theme editor",
+					description: "Choose a selection colour and a corner size, then copy the CSS into your stylesheet.",
 					body: <ThemeStudio />,
 				},
 				{
 					id: "how-it-works",
-					title: "How it works",
+					title: "Colour roles",
 					body: (
 						<Typeset className="max-w-2xl">
 							<p>
-								Components never name a colour. They name a role, such as <code>card</code> or <code>primary</code>, and the
-								theme decides what that role looks like. Change the role once and every component follows.
+								Components refer to colours by role, such as <code>card</code> or <code>primary</code>. Changing the value of a
+								role updates every component that uses it.
 							</p>
 							<p>
-								Roles come in pairs. The plain name is the surface, and the name ending in <code>-foreground</code> is the
-								text on top of it. Tests check that the pairs Umba ships stay readable.
+								Many roles have a matching <code>-foreground</code> role for the text displayed on them. Automated tests check
+								the contrast of the default theme.
 							</p>
 							<SnippetBlock snippet={code.pair} />
 						</Typeset>
@@ -113,14 +113,13 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 				},
 				{
 					id: "change",
-					title: "Change a value",
-					description: "Set the variable again after the import. The first colour is for light and the second is for dark. The second selector carries the change into sections with a fixed theme.",
+					title: "Override a value",
+					description: "Redefine the variable after the import. In light-dark(), the first colour applies to the light theme and the second to the dark theme. The data-theme selector applies the change to sections with a fixed theme.",
 					body: <SnippetBlock snippet={code.override} title="app.css" />,
 				},
 				{
 					id: "tokens",
-					title: "Every role",
-					description: "These values are read from the theme itself.",
+					title: "Theme roles",
 					body: <TokenTable tokens={tokens} />,
 				},
 				{
@@ -129,30 +128,31 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 					body: (
 						<Typeset className="max-w-2xl">
 							<p>
-								One variable, <code>--radius</code>, sets them all. Controls use it as it is, small parts such as checkboxes
-								use less of it, and panels use a little more, so nested corners always sit well together.
+								The <code>--radius</code> variable sets the corner size of controls. The smaller corners of checkboxes and the
+								larger corners of panels are calculated from it.
 							</p>
 						</Typeset>
 					),
 				},
 				{
 					id: "dark-mode",
-					title: "Light and dark",
+					title: "Light and dark themes",
 					body: (
 						<Typeset className="max-w-2xl">
-							<p>The theme follows the device until someone chooses. Give people the choice with one component.</p>
+							<p>The theme follows the device setting by default. <code>ThemeSwitch</code> allows users to choose a theme.</p>
 							<div className="not-typeset flex justify-center rounded-xl p-8 shadow-raised">
 								<ThemeSwitch size="md" />
 							</div>
 							<p>
-								Set <code>data-theme</code> on the page to fix it, or read and change it from code.
+								Set <code>data-theme</code> on the <code>html</code> element to fix the theme, or use <code>useTheme</code> to read and
+								change it.
 							</p>
 							<SnippetBlock snippet={code.fixed} />
 							<SnippetBlock snippet={code.hook} />
-							<p>The same attribute works on any element, so one part of a page can stay dark.</p>
+							<p>The attribute can also fix the theme of a single section.</p>
 							<SnippetBlock snippet={code.section} />
 							<div data-theme="dark" className="not-typeset rounded-xl bg-background p-6 text-sm text-foreground shadow-raised">
-								This part of the page is always dark.
+								This section always uses the dark theme.
 							</div>
 						</Typeset>
 					),
@@ -160,13 +160,13 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 				{
 					id: "fonts",
 					title: "Fonts",
-					description: "The theme asks for Geist and Geist Mono. Load your own fonts and name them here to replace both.",
+					description: "The theme uses Geist and Geist Mono. Load other fonts and set these variables to replace them.",
 					body: <SnippetBlock snippet={code.fonts} title="app.css" />,
 				},
 				{
 					id: "add",
 					title: "Add a role",
-					description: "Define the variable, then hand it to Tailwind. It becomes a class like any other colour.",
+					description: "Define the variable, then register it with Tailwind CSS to create the matching utility classes.",
 					body: (
 						<div className="grid min-w-0 grid-cols-1 gap-4">
 							<SnippetBlock snippet={code.add} title="app.css" />

@@ -14,10 +14,10 @@ export const loader = () =>
 	snippets({
 		use: ["tsx", `import { Typeset } from "@tumbati/umba-ui";\n\n<Typeset>{article}</Typeset>`],
 		html: ["tsx", `<Typeset dangerouslySetInnerHTML={{ __html: trustedHtml }} />`],
-		sizes: ["tsx", `<Typeset size="sm">{message}</Typeset>\n<Typeset size="md">{guide}</Typeset>\n<Typeset size="lg">{story}</Typeset>`],
+		sizes: ["tsx", `<Typeset size="sm">{message}</Typeset>\n<Typeset size="md">{guide}</Typeset>\n<Typeset size="lg">{article}</Typeset>`],
 		preset: ["css", `.typeset-article {\n  --typeset-size: 1.0625rem;\n  --typeset-leading: 1.8;\n  --typeset-flow: 1.5;\n}`],
 		presetUse: ["tsx", `<Typeset className="typeset-article max-w-prose">{article}</Typeset>`],
-		optOut: ["tsx", `<Typeset>\n  <p>The estimate below is live.</p>\n  <div className="not-typeset">\n    <Estimate />\n  </div>\n</Typeset>`],
+		optOut: ["tsx", `<Typeset>\n  <p>The estimate is shown below.</p>\n  <div className="not-typeset">\n    <Estimate />\n  </div>\n</Typeset>`],
 	});
 
 export default function TypesetGuide({ loaderData }: Route.ComponentProps) {
@@ -27,36 +27,32 @@ export default function TypesetGuide({ loaderData }: Route.ComponentProps) {
 			sections={[
 				{
 					id: "try-it",
-					title: "Try it",
-					description: "Three values set the whole page. Headings, lists, quotes and tables follow them.",
+					title: "Typeset editor",
+					description: "Adjust the size, leading and flow, then copy the CSS into your stylesheet.",
 					body: <TypesetStudio />,
 				},
 				{
 					id: "why",
-					title: "Why it exists",
+					title: "Overview",
 					body: (
 						<Typeset className="max-w-2xl">
 							<p>
-								Markdown gives you headings, paragraphs and lists with no styles at all. Each project then styles them one by
-								one, and the blog, the help pages and the chat all end up slightly different.
-							</p>
-							<p>
-								Put that content inside <code>Typeset</code> and it is ready to read. It uses the same colours, corners and
-								fonts as the rest of Umba, so dark mode needs no extra work. The guides on this site are set with it.
+								<code>Typeset</code> styles the headings, paragraphs, lists and tables produced by a Markdown renderer. It uses
+								the same theme as the other components, in both light and dark.
 							</p>
 						</Typeset>
 					),
 				},
 				{
 					id: "use",
-					title: "Use it",
+					title: "Usage",
 					body: (
 						<Typeset className="max-w-2xl">
-							<p>Wrap elements, or the output of any markdown renderer that returns React elements.</p>
+							<p>Wrap elements, or the output of any Markdown renderer that returns React elements.</p>
 							<SnippetBlock snippet={loaderData.use} />
 							<p>
-								It also accepts a string of HTML. React does not clean that string, so only pass HTML that you trust or that
-								has already been sanitised.
+								HTML strings are also supported. React does not sanitise them, so only pass HTML that is trusted or already
+								sanitised.
 							</p>
 							<SnippetBlock snippet={loaderData.html} />
 						</Typeset>
@@ -65,23 +61,23 @@ export default function TypesetGuide({ loaderData }: Route.ComponentProps) {
 				{
 					id: "sizes",
 					title: "Sizes",
-					description: "Small suits messages and side panels, medium suits guides, and large suits long stories.",
+					description: "Use small for messages and side panels, medium for guides, and large for long articles.",
 					body: <SnippetBlock snippet={loaderData.sizes} />,
 				},
 				{
 					id: "controls",
-					title: "The three controls",
+					title: "Spacing and size variables",
 					body: (
 						<Typeset className="max-w-2xl">
 							<dl>
 								<dt>Size</dt>
-								<dd>The size of the body text. Headings and code scale from it.</dd>
+								<dd>The size of body text. Headings and code scale with it.</dd>
 								<dt>Leading</dt>
-								<dd>The height of each line. Longer lines need more of it.</dd>
+								<dd>The height of each line.</dd>
 								<dt>Flow</dt>
-								<dd>The space between blocks, as a multiple of the size. Headings take more above and less below.</dd>
+								<dd>The space between blocks, as a multiple of the text size.</dd>
 							</dl>
-							<p>Set them in a class to make a preset for one kind of page. Place the class after the theme import.</p>
+							<p>Set these variables in a class to create a reusable preset. Define the class after the theme import.</p>
 							<SnippetBlock snippet={loaderData.preset} title="app.css" />
 							<SnippetBlock snippet={loaderData.presetUse} />
 						</Typeset>
@@ -89,15 +85,15 @@ export default function TypesetGuide({ loaderData }: Route.ComponentProps) {
 				},
 				{
 					id: "opt-out",
-					title: "Leave something alone",
+					title: "Exclude content",
 					body: (
 						<Typeset className="max-w-2xl">
 							<p>
-								Mark an element with <code>not-typeset</code> and nothing inside it is touched. Links that have their own
-								class are also left alone, so a button works anywhere in the text.
+								Add <code>not-typeset</code> to an element to exclude it and its content. Links with their own class are also
+								excluded.
 							</p>
 							<SnippetBlock snippet={loaderData.optOut} />
-							<Button render={<a href="#try-it" />}>Back to the controls</Button>
+							<Button render={<a href="#try-it" />}>Back to the typeset editor</Button>
 						</Typeset>
 					),
 				},

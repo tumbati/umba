@@ -11,9 +11,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
 	return (
 		<EmptyState
-			title={missing ? "Page not found" : "Something went wrong"}
-			description={missing ? "The address may be wrong, or the page may have moved." : "Reload the page to try again."}
-			action={<Button render={<Link to="/" />}>Go to the overview</Button>}
+			title={missing ? "Page not found" : "Unable to display this page"}
+			description={missing ? "Check the address, or return to the home page." : "An unexpected error occurred. Reload the page to try again."}
+			action={<Button render={<Link to="/" />}>Go to the home page</Button>}
 		/>
 	);
 }

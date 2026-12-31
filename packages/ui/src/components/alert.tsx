@@ -12,6 +12,11 @@ const icons: Record<Tone, LucideIcon> = {
 	danger: CircleAlert,
 };
 
+export function ToneIcon({ tone, className }: { tone: Tone; className?: string }) {
+	const Icon = icons[tone];
+	return <Icon aria-hidden="true" className={cn("mt-px size-4 shrink-0", toneText[tone], className)} />;
+}
+
 export function Alert({
 	tone = "info",
 	title,
@@ -25,14 +30,12 @@ export function Alert({
 	className?: string;
 	children?: ReactNode;
 }) {
-	const Icon = icons[tone];
-
 	return (
 		<div
 			role={tone === "danger" ? "alert" : "status"}
 			className={cn("flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-ui", toneSoft[tone], className)}
 		>
-			<Icon aria-hidden="true" className={cn("mt-px size-4 shrink-0", toneText[tone])} />
+			<ToneIcon tone={tone} />
 			<div className="grid min-w-0 flex-1 gap-0.5">
 				{title ? <p className="font-medium">{title}</p> : null}
 				{children ? <div className="text-foreground">{children}</div> : null}

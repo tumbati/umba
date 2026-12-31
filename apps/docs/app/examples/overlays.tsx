@@ -26,7 +26,7 @@ export const dialog = {
 			<Dialog
 				trigger={<Button variant="primary">Add a car</Button>}
 				title="Add a car"
-				description="Copy the details from the dealer's page."
+				description="Enter the details of the car."
 				form={<form onSubmit={(event) => event.preventDefault()} />}
 				footer={
 					<>
@@ -66,7 +66,7 @@ export const dialog = {
 	Sizes() {
 		return (["sm", "md", "lg", "xl"] as const).map((size) => (
 			<Dialog key={size} size={size} trigger={<Button>{size}</Button>} title={`The ${size} dialog`}>
-				<p className="text-sm text-muted-foreground">The width changes and everything else stays the same.</p>
+				<p className="text-sm text-muted-foreground">The size prop sets the maximum width of the dialog.</p>
 			</Dialog>
 		));
 	},
@@ -76,10 +76,10 @@ export const confirmDialog = {
 	Default() {
 		return (
 			<ConfirmDialog
-				trigger={<Button>Publish</Button>}
+				trigger={<Button>Publish price list</Button>}
 				title="Publish this price list?"
-				description="Dealers see the new prices at once."
-				confirmLabel="Publish"
+				description="The new prices will be visible to dealers immediately."
+				confirmLabel="Publish price list"
 				onConfirm={async () => {
 					await pause();
 					toast.success("Price list published");
@@ -93,7 +93,7 @@ export const confirmDialog = {
 				danger
 				trigger={<Button variant="danger">Delete project</Button>}
 				title="Delete this project?"
-				description="Every record and file in it is removed. This cannot be undone."
+				description="All records and files in the project will be permanently deleted."
 				typeToConfirm="car-imports"
 				confirmLabel="Delete project"
 				onConfirm={pause}
@@ -110,8 +110,8 @@ export const sheet = {
 				side={side}
 				trigger={<Button>Open from the {side}</Button>}
 				title="Shipment details"
-				description="Swipe or press Escape to close."
-				footer={<Button variant="primary">Save</Button>}
+				description="View or change the vessel."
+				footer={<Button variant="primary">Save changes</Button>}
 			>
 				<Field label="Vessel">
 					<Input defaultValue="Morning Lily" />
@@ -124,8 +124,8 @@ export const sheet = {
 export const popover = {
 	Default() {
 		return (
-			<Popover trigger={<Button>Exchange rate</Button>} title="Exchange rate" description="Used for every estimate.">
-				<Field label="Kwacha for one dollar">
+			<Popover trigger={<Button>Exchange rate</Button>} title="Exchange rate" description="Applied to all estimates.">
+				<Field label="Kwacha per US dollar">
 					<NumberInput defaultValue={1734} />
 				</Field>
 			</Popover>
@@ -142,8 +142,8 @@ export const tooltip = {
 						<Bell aria-hidden="true" />
 					</IconButton>
 				</Tooltip>
-				<Tooltip side="right" label="The rate was last checked this morning.">
-					<Button>Hover or focus</Button>
+				<Tooltip side="right" label="Exchange rate updated today">
+					<Button>Exchange rate</Button>
 				</Tooltip>
 			</>
 		);
@@ -155,8 +155,8 @@ export const toasts = {
 		return (
 			<>
 				<Button onClick={() => toast("Draft saved")}>Neutral</Button>
-				<Button onClick={() => toast.success("Car added", { description: "Toyota Axio is in your list." })}>Success</Button>
-				<Button onClick={() => toast.error("The rate could not be loaded", { description: "Check your connection." })}>
+				<Button onClick={() => toast.success("Car added", { description: "Toyota Axio was added to the list." })}>Success</Button>
+				<Button onClick={() => toast.error("Unable to load the exchange rate", { description: "Check your connection and try again." })}>
 					Error
 				</Button>
 			</>
@@ -169,7 +169,7 @@ export const toasts = {
 					toast("Car archived", { action: { label: "Undo", onClick: () => toast.success("Car restored") } })
 				}
 			>
-				Archive
+				Archive car
 			</Button>
 		);
 	},
@@ -178,13 +178,13 @@ export const toasts = {
 			<Button
 				onClick={() =>
 					void toast.promise(pause(), {
-						loading: "Exporting",
-						success: "Export ready",
-						error: "The export failed",
+						loading: "Exporting report",
+						success: "Report exported",
+						error: "Unable to export the report",
 					})
 				}
 			>
-				Export
+				Export report
 			</Button>
 		);
 	},
@@ -216,7 +216,7 @@ export const commandPalette = {
 						],
 					},
 					{
-						label: "Go to",
+						label: "Pages",
 						items: [
 							{ id: "cars", label: "Cars", icon: <Car aria-hidden="true" />, onSelect: () => toast("Cars") },
 							{ id: "settings", label: "Settings", icon: <Settings aria-hidden="true" />, onSelect: () => toast("Settings") },

@@ -3,6 +3,7 @@ import {
 	Alert,
 	AppShell,
 	Badge,
+	Banner,
 	Breadcrumbs,
 	Button,
 	Card,
@@ -12,6 +13,8 @@ import {
 	Kbd,
 	LinkTabs,
 	Meter,
+	type Notification,
+	Notifications,
 	PageHeader,
 	Pagination,
 	Progress,
@@ -24,20 +27,20 @@ import {
 	ThemeSwitch,
 	Typeset,
 } from "@tumbati/umba-ui";
-import { Car, FileText, House, Inbox, Settings } from "lucide-react";
+import { Car, CreditCard, FileText, House, Inbox, Settings } from "lucide-react";
 import { useState } from "react";
 
 export const alert = {
 	Tones() {
 		return (
 			<div className="grid w-full gap-3">
-				<Alert title="Rates change on Monday">Estimates made before then keep the old rate.</Alert>
-				<Alert tone="success">Your details were saved.</Alert>
-				<Alert tone="warning" title="Your licence ends soon" action={<Button size="sm">Renew</Button>}>
-					It covers imports until 31 January.
+				<Alert title="Rate change on Monday">Existing estimates will keep the current rate.</Alert>
+				<Alert tone="success">Your details have been saved.</Alert>
+				<Alert tone="warning" title="Your licence expires soon" action={<Button size="sm">Renew licence</Button>}>
+					The licence expires on 31 January.
 				</Alert>
-				<Alert tone="danger" title="The payment was refused">
-					Check the card number and try again.
+				<Alert tone="danger" title="Payment declined">
+					Check the card details and try again.
 				</Alert>
 			</div>
 		);
@@ -50,8 +53,8 @@ export const emptyState = {
 			<Card flush className="w-full">
 				<EmptyState
 					icon={<Inbox aria-hidden="true" />}
-					title="No cars yet"
-					description="Add the first one to see what it costs to bring home."
+					title="No cars found"
+					description="Add a car to calculate its import cost."
 					action={<Button variant="primary">Add a car</Button>}
 				/>
 			</Card>
@@ -64,7 +67,7 @@ export const progress = {
 		return (
 			<div className="grid w-full max-w-sm gap-6">
 				<Progress label="Uploading" value={64} />
-				<Progress label="Working out the duty" value={null} />
+				<Progress label="Calculating duty" value={null} />
 			</div>
 		);
 	},
@@ -72,7 +75,7 @@ export const progress = {
 		return <Meter label="Storage used" value={86} tone="warning" className="w-full max-w-sm" />;
 	},
 	Spinner() {
-		return <Spinner label="Loading" />;
+		return <Spinner label="Loading records" />;
 	},
 	Skeleton() {
 		return (
@@ -92,9 +95,9 @@ export const tabs = {
 			<Tabs
 				className="w-full"
 				tabs={[
-					{ value: "overview", label: "Overview", content: <p className="text-sm">The cost, the route and the dates.</p> },
+					{ value: "overview", label: "Overview", content: <p className="text-sm">The cost, route and dates of the shipment.</p> },
 					{ value: "documents", label: "Documents", count: 4, content: <p className="text-sm">Four documents are attached.</p> },
-					{ value: "history", label: "History", content: <p className="text-sm">Every change made to this car.</p> },
+					{ value: "history", label: "History", content: <p className="text-sm">Changes made to this record.</p> },
 				]}
 			/>
 		);
@@ -120,8 +123,8 @@ export const accordion = {
 				className="w-full"
 				defaultOpen={["duty"]}
 				items={[
-					{ value: "duty", title: "When is duty paid?", content: "It is paid once the car reaches the border." },
-					{ value: "docs", title: "Which documents are needed?", content: "The bill of lading, the invoice and a tax number." },
+					{ value: "duty", title: "When is duty paid?", content: "Duty is paid when the car reaches the border." },
+					{ value: "docs", title: "Which documents are required?", content: "The bill of lading, the invoice and a tax number are required." },
 				]}
 			/>
 		);
@@ -147,8 +150,8 @@ export const pageHeader = {
 				description="Imported from Japan through Dar es Salaam."
 				actions={
 					<>
-						<Button>Share</Button>
-						<Button variant="primary">Edit</Button>
+						<Button>Share record</Button>
+						<Button variant="primary">Edit record</Button>
 					</>
 				}
 			/>
@@ -204,7 +207,7 @@ export const appShell = {
 					]}
 					header={<Breadcrumbs items={[{ label: "Home" }]} />}
 				>
-					<PageHeader title="Good morning" description="Two cars reached the port overnight." />
+					<PageHeader title="Home" description="Two cars arrived at the port today." />
 				</AppShell>
 			</div>
 		);
@@ -239,10 +242,10 @@ export const theme = {
 };
 
 const report = `
-	<h2>Clearing a car</h2>
-	<p>A car leaves the port once the duty is paid. Most clear in <strong>three working days</strong>.</p>
-	<ol><li>Send the bill of lading.</li><li>Pay the duty.</li><li>Collect the release note.</li></ol>
-	<blockquote>Storage is charged from the fifth day.</blockquote>
+	<h2>Customs clearance</h2>
+	<p>A car can leave the port after the <strong>duty</strong> has been paid.</p>
+	<ol><li>Submit the bill of lading.</li><li>Pay the duty.</li><li>Collect the release note.</li></ol>
+	<blockquote>Storage charges apply from the fifth day.</blockquote>
 `;
 
 export const typeset = {
@@ -255,10 +258,59 @@ export const typeset = {
 				{(["sm", "md", "lg"] as const).map((size) => (
 					<Typeset key={size} size={size}>
 						<h3>Size {size}</h3>
-						<p>Headings, lists and spacing all follow this one size.</p>
+						<p>Headings, lists and spacing scale with the text size.</p>
 					</Typeset>
 				))}
 			</div>
 		);
+	},
+};
+
+export const banner = {
+	Tones() {
+		return (
+			<div className="grid w-full overflow-hidden rounded-xl shadow-raised">
+				<Banner>The new rates start on Monday.</Banner>
+				<Banner tone="warning" title="Payment overdue" action={<Button size="sm">Pay now</Button>}>
+					New shipments are on hold until payment is received.
+				</Banner>
+				<Banner tone="danger" title="No internet connection">
+					Changes will be saved when the connection is restored.
+				</Banner>
+			</div>
+		);
+	},
+	Dismissible() {
+		return (
+			<Banner dismissible tone="success" className="rounded-xl border-b-0">
+				Your account has been activated.
+			</Banner>
+		);
+	},
+};
+
+export const sampleNotifications: Notification[] = [
+	{ id: "1", icon: <Car aria-hidden="true" />, title: "Your Toyota Axio cleared customs", description: "It can be collected from Monday.", time: "5 minutes ago", unread: true },
+	{ id: "2", icon: <CreditCard aria-hidden="true" />, title: "Duty is due on 18 January", description: "The amount due is $3,100.", time: "2 hours ago", unread: true },
+	{ id: "3", icon: <FileText aria-hidden="true" />, title: "The invoice was approved", time: "Yesterday" },
+];
+
+export const notifications = {
+	Default() {
+		const [items, setItems] = useState(sampleNotifications);
+		const read = (id?: string) =>
+			setItems(items.map((item) => (id === undefined || item.id === id ? { ...item, unread: false } : item)));
+
+		return (
+			<Notifications
+				items={items}
+				onSelect={({ id }) => read(id)}
+				onReadAll={() => read()}
+				footer={<a href="#all">View all notifications</a>}
+			/>
+		);
+	},
+	Empty() {
+		return <Notifications items={[]} />;
 	},
 };

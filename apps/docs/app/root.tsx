@@ -7,7 +7,7 @@ import type { Route } from "./+types/root";
 
 export const links: Route.LinksFunction = () => [{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }];
 
-export const meta = () => [{ title: "Umba" }, { name: "description", content: "The Tumbati design system." }];
+export const meta = () => [{ title: "Umba" }, { name: "description", content: "React components, themes and documentation for Tumbati products." }];
 
 export function Layout({ children }: { children: ReactNode }) {
 	return (

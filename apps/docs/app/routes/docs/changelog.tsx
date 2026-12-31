@@ -18,13 +18,44 @@ interface Release {
 
 const releases: Release[] = [
 	{
+		id: "work",
+		title: "Ten components and five example pages",
+		date: "31 December 2026",
+		label: "New",
+		body: (
+			<>
+				<ul>
+					<li>
+						<Link to="/components/gallery">Gallery</Link>, <Link to="/components/document-viewer">DocumentViewer</Link>,{" "}
+						<Link to="/components/scheduler">Scheduler</Link>, <Link to="/components/board">Board</Link> and{" "}
+						<Link to="/components/conversation">Conversation</Link> display records and workflows.
+					</li>
+					<li>
+						<Link to="/components/time-picker">TimePicker</Link> and <code>DateTimePicker</code> accept times that are typed or selected from a list.
+					</li>
+					<li>
+						<Link to="/components/inline-edit">InlineEdit</Link> and <Link to="/components/save-bar">SaveBar</Link> help users
+						edit and save values.
+					</li>
+					<li>
+						<Link to="/components/banner">Banner</Link> and <Link to="/components/notifications">Notifications</Link> display
+						application messages.
+					</li>
+					<li>
+						The <Link to="/examples">example pages</Link> show the components in complete pages.
+					</li>
+				</ul>
+			</>
+		),
+	},
+	{
 		id: "umba",
-		title: "A new name, Umba",
+		title: "Renamed to Umba",
 		date: "31 December 2026",
 		label: "Changed",
 		body: (
 			<>
-				<p>The design system is now called Umba, and its logo has changed to match.</p>
+				<p>The design system and its packages are now called Umba, and the logo has been updated.</p>
 				<ul>
 					<li>
 						Import components from <code>@tumbati/umba-ui</code>.
@@ -38,40 +69,40 @@ const releases: Release[] = [
 	},
 	{
 		id: "guides",
-		title: "Guides, props and Typeset",
+		title: "Documentation guides and Typeset",
 		date: "31 December 2026",
 		label: "New",
 		body: (
 			<>
 				<p>
-					The site now explains how to use Umba as well as showing it. There are guides for{" "}
+					The documentation now includes guides for{" "}
 					<Link to="/docs/installation">installing</Link>, <Link to="/docs/theming">theming</Link> and the{" "}
-					<Link to="/docs/cli">command line tool</Link>, and every component page lists its props.
+					<Link to="/docs/cli">command line tool</Link>, and each component page lists its props.
 				</p>
 				<ul>
 					<li>
-						<Link to="/docs/typeset">Typeset</Link> styles rendered markdown and other plain HTML with three controls.
+						<Link to="/docs/typeset">Typeset</Link> styles rendered Markdown and other plain HTML.
 					</li>
-					<li>The theming guide has a live studio that writes the stylesheet for you.</li>
+					<li>The theming guide includes an editor that generates the CSS for a custom theme.</li>
 				</ul>
 			</>
 		),
 	},
 	{
 		id: "hairlines",
-		title: "A flatter, sharper look",
+		title: "Updated visual design",
 		date: "31 December 2026",
 		label: "Changed",
 		body: (
 			<>
-				<p>Pages now sit on one flat canvas, divided by fine lines that run from edge to edge.</p>
+				<p>Pages now use a single background divided by full-width lines.</p>
 				<ul>
-					<li>Cards, dialogs, sheets and tables share one panel that reaches the edges of its tray.</li>
-					<li>Corners are tighter and shadows are softer.</li>
-					<li>The dark theme starts from true black.</li>
+					<li>Cards, dialogs, sheets and tables use the same panel design.</li>
+					<li>Corners are smaller and shadows are lighter.</li>
+					<li>The dark theme uses a black background.</li>
 					<li>
-						<code>AppShell</code> accepts <code>flush</code> for pages that draw their own lines, and its navigation scrolls
-						to the current page.
+						<code>AppShell</code> accepts <code>flush</code> to remove the content padding, and its navigation scrolls to the
+						current page.
 					</li>
 				</ul>
 			</>
@@ -79,18 +110,17 @@ const releases: Release[] = [
 	},
 	{
 		id: "rewrite",
-		title: "Rewritten as one package",
+		title: "Single-import components",
 		date: "30 December 2026",
 		label: "Changed",
 		body: (
 			<>
 				<p>
-					Umba was rebuilt from the ground up. The parts you had to assemble are gone, and each component now does a whole job
-					in a single import.
+					The component package was rewritten. Each component is now a single import that accepts its content as props.
 				</p>
 				<ul>
-					<li>Behaviour comes from Base UI, and styles from Tailwind CSS 4.</li>
-					<li>Light and dark live in one theme, with green for the brand, focus and selection.</li>
+					<li>Components use Base UI for behaviour and Tailwind CSS 4 for styles.</li>
+					<li>Light and dark colours are defined in one theme.</li>
 					<li>The command line tool copies the source of any component into a project.</li>
 				</ul>
 			</>
@@ -98,10 +128,10 @@ const releases: Release[] = [
 	},
 	{
 		id: "first",
-		title: "The first version",
+		title: "Initial version",
 		date: "31 August 2026",
 		label: "New",
-		body: <p>The design system began with a restyled set of components, a documentation site and a command line tool.</p>,
+		body: <p>The first version included a component package, a documentation site and a command line tool.</p>,
 	},
 ];
 

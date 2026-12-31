@@ -9,7 +9,7 @@ import { trayPanelClass } from "./styles";
 export interface ModalContent {
 	title: ReactNode;
 	description?: ReactNode;
-	/** Buttons that end the task, laid out at the bottom right. */
+	/** Action buttons, aligned to the bottom right. */
 	footer?: ReactNode;
 	/** A form element that wraps the content and footer, such as a router's own form. */
 	form?: ReactElement<{ className?: string; children?: ReactNode }>;
