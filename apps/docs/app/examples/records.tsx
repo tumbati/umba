@@ -2,6 +2,7 @@ import {
 	Button,
 	type LineItem,
 	LineItems,
+	PermissionTable,
 	PrintBreak,
 	PrintGroup,
 	PrintLayout,
@@ -60,6 +61,45 @@ export const printLayout = {
 					<p className="mt-2">All four cars were delivered on time.</p>
 				</PrintGroup>
 			</PrintLayout>
+		);
+	},
+};
+
+export const permissionTable = {
+	Default() {
+		return (
+			<PermissionTable
+				name="permissions"
+				className="w-full"
+				roles={[
+					{ id: "viewer", label: "Viewer" },
+					{ id: "editor", label: "Editor" },
+					{ id: "owner", label: "Owner", locked: true },
+				]}
+				actions={[
+					{ id: "view", label: "View" },
+					{ id: "edit", label: "Edit", requires: ["view"] },
+					{ id: "delete", label: "Delete", requires: ["edit"] },
+				]}
+				resources={[
+					{ id: "cars", label: "Cars", description: "Details, photos and costs" },
+					{ id: "documents", label: "Documents", description: "Invoices and bills of lading" },
+					{ id: "reports", label: "Reports", actions: ["view"] },
+				]}
+				defaultValue={{
+					viewer: ["cars:view", "reports:view"],
+					editor: ["cars:view", "cars:edit", "documents:view", "documents:edit", "reports:view"],
+					owner: [
+						"cars:view",
+						"cars:edit",
+						"cars:delete",
+						"documents:view",
+						"documents:edit",
+						"documents:delete",
+						"reports:view",
+					],
+				}}
+			/>
 		);
 	},
 };

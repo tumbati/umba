@@ -43,6 +43,7 @@ export * from "./components/option";
 export * from "./components/otp-input";
 export * from "./components/page-header";
 export * from "./components/pagination";
+export * from "./components/permission-table";
 export * from "./components/popover";
 export * from "./components/print-layout";
 export * from "./components/progress";
