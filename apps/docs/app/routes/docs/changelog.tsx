@@ -45,6 +45,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/signature-pad">SignaturePad</Link> collects a drawn or typed signature.
 				</li>
+				<li>
+					<Link to="/components/qr-codes">QrCode and QrScanner</Link> display and scan QR codes.
+				</li>
 			</ul>
 		),
 	},

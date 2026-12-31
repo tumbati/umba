@@ -16,7 +16,7 @@ pnpm build:docs
 ## Structure
 
 - `packages/ui/src/components` holds one flat file per component. `src/index.ts` exports them.
-- `phone-input` and `country-select` are separate entry points because they need optional packages. Keep them out of `src/index.ts`.
+- `phone-input`, `country-select`, `qr-code` and `qr-scanner` are separate entry points because they need optional packages. Keep them out of `src/index.ts`.
 - `packages/ui/src/styles.css` holds the whole theme.
 - `packages/cli` copies the ui sources into its own build, so a new component needs no registration there.
 - `apps/docs/app/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/app/examples`, and the site shows both the running example and its source.

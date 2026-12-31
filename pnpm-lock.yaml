@@ -32,6 +32,9 @@ importers:
       isbot:
         specifier: ^5.1.0
         version: 5.2.11
+      jsqr:
+        specifier: ^1.4.0
+        version: 1.4.0
       libphonenumber-js:
         specifier: ^1.13.18
         version: 1.13.19
@@ -50,6 +53,9 @@ importers:
       shiki:
         specifier: ^3.0.0
         version: 3.23.0
+      uqr:
+        specifier: ^0.1.3
+        version: 0.1.3
     devDependencies:
       '@react-router/dev':
         specifier: ^8.0.0
@@ -136,6 +142,9 @@ importers:
       jsdom:
         specifier: ^30.0.1
         version: 30.1.3
+      jsqr:
+        specifier: ^1.4.0
+        version: 1.4.0
       libphonenumber-js:
         specifier: ^1.13.18
         version: 1.13.19
@@ -154,6 +163,9 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
+      uqr:
+        specifier: ^0.1.3
+        version: 0.1.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.1)(jsdom@30.1.3)(vite@8.4.6(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13))
@@ -1133,6 +1145,9 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
+  jsqr@1.4.0:
+    resolution: {integrity: sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==}
+
   kleur@4.1.5:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
@@ -1609,6 +1624,9 @@ packages:
     hasBin: true
     peerDependencies:
       browserslist: '>= 4.21.0'
+
+  uqr@0.1.3:
+    resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
 
   use-sync-external-store@1.7.0:
     resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
@@ -2587,6 +2605,8 @@ snapshots:
 
   json5@2.2.3: {}
 
+  jsqr@1.4.0: {}
+
   kleur@4.1.5: {}
 
   libphonenumber-js@1.13.19: {}
@@ -2998,6 +3018,8 @@ snapshots:
       browserslist: 4.28.8
       escalade: 3.2.0
       picocolors: 1.1.1
+
+  uqr@0.1.3: {}
 
   use-sync-external-store@1.7.0(react@19.2.8):
     dependencies:
