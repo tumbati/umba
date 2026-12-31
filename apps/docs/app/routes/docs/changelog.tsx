@@ -57,6 +57,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/tree-view">TreeView</Link> displays nested items, such as folders or accounts.
 				</li>
+				<li>
+					<Link to="/components/sortable-list">SortableList</Link> reorders items by dragging or with the arrow keys.
+				</li>
 			</ul>
 		),
 	},

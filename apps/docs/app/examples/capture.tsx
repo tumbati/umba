@@ -10,11 +10,13 @@ import {
 	RadioGroup,
 	Select,
 	SignaturePad,
+	SortableList,
 	toast,
 } from "@tumbati/umba-ui";
 
 import { QrCode } from "@tumbati/umba-ui/qr-code";
 import { QrScanner } from "@tumbati/umba-ui/qr-scanner";
+import { useState } from "react";
 export const carFields: ImportField[] = [
 	{ key: "name", label: "Car", required: true, example: "Toyota Axio" },
 	{ key: "buyer", label: "Buyer", required: true, aliases: ["Client", "Customer"], example: "Grace Mbewe" },
@@ -140,5 +142,32 @@ export const qrCodes = {
 	},
 	Scanner() {
 		return <QrScanner onScan={(value) => toast(value)} />;
+	},
+};
+
+export const sortableList = {
+	Default() {
+		const [stops, setStops] = useState([
+			{ id: "dar", name: "Dar es Salaam", detail: "Collect six cars" },
+			{ id: "mbeya", name: "Mbeya", detail: "Overnight stop" },
+			{ id: "songwe", name: "Songwe border", detail: "Customs clearance" },
+			{ id: "lilongwe", name: "Lilongwe", detail: "Deliver to the yard" },
+		]);
+
+		return (
+			<SortableList
+				name="stops"
+				label="Delivery stops"
+				items={stops}
+				onItemsChange={setStops}
+				className="w-full max-w-md"
+				renderItem={({ name, detail }) => (
+					<div className="flex flex-wrap items-baseline justify-between gap-x-4">
+						<span className="font-medium">{name}</span>
+						<span className="text-ui text-muted-foreground">{detail}</span>
+					</div>
+				)}
+			/>
+		);
 	},
 };

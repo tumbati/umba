@@ -58,6 +58,7 @@ export * from "./components/sheet";
 export * from "./components/signature-pad";
 export * from "./components/skeleton";
 export * from "./components/slider";
+export * from "./components/sortable-list";
 export * from "./components/spinner";
 export * from "./components/stat";
 export * from "./components/steps";

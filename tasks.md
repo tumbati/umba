@@ -17,6 +17,6 @@ Each component is built on its own branch from `master`, with documentation, exa
 - [x] PermissionTable. Set what each role can view, edit or delete.
 - [x] ChangeHistory. Show who changed a field, with the old and new values.
 - [x] TreeView. Browse nested items, such as folders, departments or account codes.
-- [ ] SortableList. Reorder items by dragging or from the keyboard.
+- [x] SortableList. Reorder items by dragging or from the keyboard.
 - [ ] TagInput. Enter several free-text values, such as email addresses.
 - [ ] MapView. Show locations and a delivery route.
