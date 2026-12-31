@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { cloneElement, type ComponentType, type ReactElement, type ReactNode } from "react";
 import { IconButton } from "./button";
 import { cn } from "./cn";
-import { panelClass } from "./styles";
+import { trayPanelClass } from "./styles";
 
 export interface ModalContent {
 	title: ReactNode;
@@ -24,7 +24,7 @@ interface ModalParts {
 	Close: ComponentType<{ render?: ReactElement }>;
 }
 
-const columnClass = "flex min-h-0 flex-1 flex-col";
+const columnClass = "flex min-h-0 flex-1 flex-col rounded-[inherit]";
 
 export function ModalLayout({
 	parts: { Title, Description, Close },
@@ -39,16 +39,15 @@ export function ModalLayout({
 		<>
 			<div
 				className={cn(
-					panelClass,
-					"mx-1.5 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl",
-					!footer && "mb-1.5",
-					!flush && "p-4",
+					trayPanelClass,
+					"min-h-0 flex-1 overflow-y-auto overscroll-contain",
+					!flush && "p-5",
 				)}
 			>
 				{children}
 			</div>
 			{footer ? (
-				<div className="flex flex-wrap items-center justify-end gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+				<div className="flex flex-wrap items-center justify-end gap-2 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
 					{footer}
 				</div>
 			) : null}
@@ -57,7 +56,7 @@ export function ModalLayout({
 
 	return (
 		<>
-			<div className="flex items-start justify-between gap-4 px-5 pt-4 pb-3">
+			<div className="flex items-start justify-between gap-4 px-5 py-3.5">
 				<div className="grid min-w-0 gap-0.5">
 					<Title className="text-sm font-semibold tracking-tight">{title}</Title>
 					{description ? (
@@ -66,7 +65,7 @@ export function ModalLayout({
 				</div>
 				<Close
 					render={
-						<IconButton size="sm" label="Close" className="-mt-1 -mr-2">
+						<IconButton size="sm" label="Close" className="-my-1 -mr-2">
 							<X aria-hidden="true" />
 						</IconButton>
 					}

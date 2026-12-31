@@ -1,6 +1,6 @@
-# Tola
+# Umba
 
-Tola is the Tumbati design system. It is a set of React components that share one theme, so every Tumbati project looks and behaves the same.
+Umba is the Tumbati design system. It is a set of React components that share one theme, so every Tumbati project looks and behaves the same.
 
 Each component does a whole job in a single import. A dialog is one `Dialog` that takes its trigger, title and buttons, and a menu is one `Menu` that takes a list of items.
 
@@ -9,16 +9,16 @@ Each component does a whole job in a single import. A dialog is one `Dialog` tha
 The package needs React 19 and Tailwind CSS 4.
 
 ```bash
-pnpm add @tumbati/tola-ui
+pnpm add @tumbati/umba-ui
 ```
 
 ```css
 @import "tailwindcss";
-@import "@tumbati/tola-ui/styles.css";
+@import "@tumbati/umba-ui/styles.css";
 ```
 
 ```tsx
-import { Button, Dialog, DialogClose, Field, Input } from "@tumbati/tola-ui";
+import { Button, Dialog, DialogClose, Field, Input } from "@tumbati/umba-ui";
 
 <Dialog
   trigger={<Button variant="primary">Add a car</Button>}
@@ -39,7 +39,7 @@ import { Button, Dialog, DialogClose, Field, Input } from "@tumbati/tola-ui";
 
 Place `ThemeScript` in the document head to keep the chosen theme between visits, and place `Toaster` once at the end of the body to show toasts.
 
-`PhoneInput` and `CountrySelect` have their own entry points, `@tumbati/tola-ui/phone-input` and `@tumbati/tola-ui/country-select`. They need `@tumbati/countries-metadata`, and the phone input also needs `libphonenumber-js`.
+`PhoneInput` and `CountrySelect` have their own entry points, `@tumbati/umba-ui/phone-input` and `@tumbati/umba-ui/country-select`. They need `@tumbati/countries-metadata`, and the phone input also needs `libphonenumber-js`.
 
 ## Links
 
@@ -54,8 +54,8 @@ Components that navigate accept the link to draw, so they work with any router.
 The package is the default. A project that has to change a component itself can copy its source with the command line tool.
 
 ```bash
-npx @tumbati/tola list
-npx @tumbati/tola add dialog
+npx @tumbati/umba list
+npx @tumbati/umba add dialog
 ```
 
 ## Theme

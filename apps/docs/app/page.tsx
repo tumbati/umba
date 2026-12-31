@@ -1,58 +1,80 @@
-import { Button, CodeBlock } from "@tumbati/tola-ui";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { highlight } from "~/lib/source";
-import { Showcase } from "./showcase";
+import { cn } from "@tumbati/umba-ui";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import type { Page } from "./lib/pages";
 
-const install = "pnpm add @tumbati/tola-ui";
-const styles = `@import "tailwindcss";
-@import "@tumbati/tola-ui/styles.css";`;
-const usage = `<Dialog
-  trigger={<Button variant="primary">Add a car</Button>}
-  title="Add a car"
-  footer={<Button type="submit" variant="primary">Save</Button>}
->
-  <Field label="Name">
-    <Input name="name" />
-  </Field>
-</Dialog>`;
+export const gutter = "px-4 sm:px-8 lg:px-12";
 
-export default async function Home() {
-	const steps = [
-		{ title: "Install the package", code: install, lang: "bash" },
-		{ title: "Add the theme to the main stylesheet", code: styles, lang: "css" },
-		{ title: "Use a component", code: usage, lang: "tsx" },
-	];
-
+export function PageIntro({ title, description }: { title: string; description: string }) {
 	return (
-		<div className="grid min-w-0 grid-cols-1 gap-14">
-			<header className="grid justify-items-start gap-4 pt-4 sm:pt-10">
-				<h1 className="max-w-2xl text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-5xl">
-					One interface for everything Tumbati builds
-				</h1>
-				<p className="max-w-xl text-base text-pretty text-muted-foreground">
-					Tola is a set of React components that share one theme. Each does a whole job in a single import, works from the
-					keyboard and follows light and dark on its own.
-				</p>
-				<Button variant="primary" render={<Link href="/components/button" />}>
-					Browse components
-					<ArrowRight aria-hidden="true" />
-				</Button>
-			</header>
-			<Showcase />
-			<section className="grid min-w-0 grid-cols-1 gap-6">
-				<h2 className="text-xl font-semibold tracking-[-0.03em]">Setup</h2>
-				{await Promise.all(
-					steps.map(async ({ title, code, lang }) => (
-						<div key={title} className="grid min-w-0 grid-cols-1 gap-2.5">
-							<h3 className="text-sm font-medium">{title}</h3>
-							<CodeBlock code={code}>
-								<code dangerouslySetInnerHTML={{ __html: await highlight(code, lang) }} />
-							</CodeBlock>
-						</div>
-					)),
-				)}
-			</section>
-		</div>
+		<header className={cn("grid gap-3 border-b py-10 lg:py-14", gutter)}>
+			<h1 className="text-4xl font-semibold tracking-[-0.05em] text-balance">{title}</h1>
+			<p className="max-w-2xl text-lg text-pretty text-muted-foreground">{description}</p>
+		</header>
+	);
+}
+
+export function PageSection({
+	id,
+	title,
+	description,
+	children,
+}: {
+	id?: string;
+	title: string;
+	description?: string;
+	children: ReactNode;
+}) {
+	return (
+		<section
+			id={id}
+			className={cn("grid min-w-0 scroll-mt-14 grid-cols-1 gap-6 border-b py-10 last:border-b-0 lg:py-12", gutter)}
+		>
+			<div className="grid gap-1.5">
+				<h2 className="text-xl font-semibold tracking-[-0.035em]">{title}</h2>
+				{description ? <p className="max-w-2xl text-sm text-pretty text-muted-foreground">{description}</p> : null}
+			</div>
+			{children}
+		</section>
+	);
+}
+
+type Neighbour = Pick<Page, "title" | "href">;
+
+export function PageTurner({ previous, next }: { previous?: Neighbour; next?: Neighbour }) {
+	return (
+		<nav aria-label="Next and previous pages" className="-mt-px grid grid-cols-2 divide-x border-t">
+			{previous ? (
+				<Turn {...previous} label="Previous" icon={<ArrowLeft aria-hidden="true" />} />
+			) : (
+				<span />
+			)}
+			{next ? (
+				<Turn {...next} label="Next" icon={<ArrowRight aria-hidden="true" />} className="justify-items-end text-right [&>:first-child]:flex-row-reverse" />
+			) : (
+				<span />
+			)}
+		</nav>
+	);
+}
+
+function Turn({ title, href, label, icon, className }: Neighbour & { label: string; icon: ReactNode; className?: string }) {
+	return (
+		<Link
+			to={href}
+			prefetch="intent"
+			className={cn(
+				"grid gap-1 py-8 outline-none transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset",
+				gutter,
+				className,
+			)}
+		>
+			<span className="flex items-center gap-1.5 text-ui text-muted-foreground [&_svg]:size-3.5">
+				{icon}
+				{label}
+			</span>
+			<span className="font-medium tracking-tight">{title}</span>
+		</Link>
 	);
 }

@@ -56,7 +56,7 @@ export function CopyButton({
 export function CopyField({ value, label, className }: { value: string; label: string; className?: string }) {
 	return (
 		<div
-			className={cn("flex h-9 items-center gap-2 rounded-lg bg-surface pr-1 pl-3 font-mono text-ui shadow-raised", className)}
+			className={cn("flex h-9 items-center gap-2 rounded-lg bg-card pr-1 pl-3 font-mono text-ui shadow-raised", className)}
 		>
 			<span className="min-w-0 flex-1 truncate select-all">{value}</span>
 			<CopyButton value={value} label={`Copy ${label}`} />
@@ -83,9 +83,9 @@ export function CodeBlock({
 	className?: string;
 }) {
 	return (
-		<div className={cn("relative min-w-0 rounded-xl bg-surface shadow-raised", className)}>
-			{title ? <div className="border-b px-4 py-2.5 text-ui text-muted-foreground">{title}</div> : null}
-			<CopyButton value={code} label="Copy code" className={cn("absolute right-2 bg-surface", title ? "top-1.5" : "top-2")} />
+		<div className={cn("relative min-w-0 rounded-xl bg-card shadow-raised", className)}>
+			{title ? <div className="rounded-t-[inherit] border-b bg-surface px-4 py-2.5 text-ui text-muted-foreground">{title}</div> : null}
+			<CopyButton value={code} label="Copy code" className={cn("absolute right-2 bg-card", title ? "top-1.5" : "top-2")} />
 			<pre tabIndex={0} className="overflow-x-auto p-4 pr-12 font-mono text-ui leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/30">
 				{children ?? <code>{code}</code>}
 			</pre>

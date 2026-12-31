@@ -7,7 +7,7 @@ import { cn } from "./cn";
 import { dialogPopupClass } from "./dialog";
 import { Field } from "./field";
 import { Input } from "./input";
-import { backdropClass, panelClass } from "./styles";
+import { backdropClass, trayPanelClass } from "./styles";
 
 export interface Confirmation {
 	title: ReactNode;
@@ -75,7 +75,7 @@ export function ConfirmDialog({
 			<AlertDialog.Portal>
 				<AlertDialog.Backdrop className={backdropClass} />
 				<AlertDialog.Popup className={cn(dialogPopupClass, "sm:max-w-md")}>
-					<div className={cn(panelClass, "m-1.5 mb-0 grid gap-4 overflow-y-auto rounded-xl p-5")}>
+					<div className={cn(trayPanelClass, "grid gap-4 overflow-y-auto p-5")}>
 						<div className="grid gap-1.5">
 							<AlertDialog.Title className="text-base font-semibold tracking-tight text-balance">
 								{title}
@@ -103,7 +103,7 @@ export function ConfirmDialog({
 							</div>
 						) : null}
 					</div>
-					<div className="flex flex-wrap justify-end gap-2 px-4 py-3">
+					<div className="flex flex-wrap justify-end gap-2 px-5 py-3">
 						<AlertDialog.Close render={<Button variant="ghost" disabled={busy} />}>{cancelLabel}</AlertDialog.Close>
 						<Button
 							variant={danger ? "danger-solid" : "primary"}

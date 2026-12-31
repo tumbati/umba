@@ -67,6 +67,12 @@ describe.each(["light", "dark"] as const)("the %s theme", (theme) => {
 	});
 });
 
+describe("the stylesheet", () => {
+	it("defines the colours again wherever a theme is fixed, so a section can differ from its page", () => {
+		expect(css).toMatch(/:root,\n\.light,\n\.dark,\n\[data-theme\] \{\s+--background:/);
+	});
+});
+
 describe("components", () => {
 	it.each(components)("$file takes its colours from the theme", ({ text }) => {
 		expect(text).not.toMatch(/#[0-9a-f]{3,8}\b|\bdark:|(?:bg|text|border|ring)-(?:gray|neutral|zinc|red|green|blue)-\d/i);

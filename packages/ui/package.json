@@ -1,12 +1,12 @@
 {
-	"name": "@tumbati/tola-ui",
+	"name": "@tumbati/umba-ui",
 	"version": "0.1.0",
 	"description": "The Tumbati design system. Compact, accessible React components on one theme.",
 	"license": "MIT",
 	"type": "module",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/tumbati/tola.git",
+		"url": "git+https://github.com/tumbati/umba.git",
 		"directory": "packages/ui"
 	},
 	"files": [

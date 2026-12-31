@@ -77,3 +77,7 @@ export const backdropClass = cn(
 export const modalSurface = "bg-surface text-foreground shadow-modal outline-none";
 
 export const panelClass = "bg-card text-card-foreground shadow-raised";
+
+export const trayClass = "bg-surface text-foreground shadow-raised";
+
+export const trayPanelClass = cn(panelClass, "min-w-0 rounded-[inherit]");

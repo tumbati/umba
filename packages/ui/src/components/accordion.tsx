@@ -24,7 +24,7 @@ export function Accordion({
 					<AccordionPrimitive.Header>
 						<AccordionPrimitive.Trigger
 							className={cn(
-								"group flex w-full items-center justify-between gap-4 rounded-md py-3.5 text-left text-sm font-medium data-disabled:opacity-50",
+								"group flex w-full items-center justify-between gap-4 rounded-md py-4 text-left text-sm font-medium data-disabled:opacity-50",
 								focusRing,
 							)}
 						>

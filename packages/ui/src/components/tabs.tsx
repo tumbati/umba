@@ -58,7 +58,7 @@ export function Tabs<Value extends string>({
 			value={value}
 			defaultValue={defaultValue ?? tabs[0]?.value}
 			onValueChange={(next) => onValueChange?.(next as Value)}
-			className={cn("grid min-w-0 grid-cols-1 gap-5", className)}
+			className={cn("grid min-w-0 grid-cols-1 gap-6", className)}
 		>
 			<TabsPrimitive.List className={barClass}>
 				{tabs.map((tab) => (

@@ -25,6 +25,8 @@ import {
 	Switch,
 	Tabs,
 	Textarea,
+	Typeset,
+	cn,
 	readDate,
 } from "../src";
 import { PhoneInput } from "../src/components/phone-input";
@@ -412,5 +414,25 @@ describe("DataTable", () => {
 		expect(sort).toHaveBeenCalledWith({ key: "price", direction: "asc" });
 		expect(names()).toHaveLength(12);
 		expect(names()[0]).toBe("Car 0");
+	});
+});
+
+describe("Typeset", () => {
+	it("marks its content for styling and keeps the caller's own classes", () => {
+		render(
+			<Typeset size="lg" className="max-w-prose" data-testid="article">
+				<h2>Clearing a car</h2>
+			</Typeset>,
+		);
+
+		const article = screen.getByTestId("article");
+		expect(article.className).toBe("typeset max-w-prose");
+		expect(article.dataset.size).toBe("lg");
+	});
+});
+
+describe("cn", () => {
+	it("lets a later shadow replace the one on solid buttons", () => {
+		expect(cn("shadow-solid", "shadow-none")).toBe("shadow-none");
 	});
 });

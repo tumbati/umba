@@ -1,16 +1,16 @@
 {
-	"name": "@tumbati/tola",
+	"name": "@tumbati/umba",
 	"version": "0.1.0",
-	"description": "Copies Tola components into a project that needs to change them.",
+	"description": "Copies Umba components into a project that needs to change them.",
 	"license": "MIT",
 	"type": "module",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/tumbati/tola.git",
+		"url": "git+https://github.com/tumbati/umba.git",
 		"directory": "packages/cli"
 	},
 	"bin": {
-		"tola": "./dist/index.js"
+		"umba": "./dist/index.js"
 	},
 	"files": [
 		"dist"

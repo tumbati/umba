@@ -53,4 +53,5 @@ export * from "./components/theme";
 export * from "./components/timeline";
 export * from "./components/toast";
 export * from "./components/tooltip";
+export * from "./components/typeset";
 export * from "./components/use-option-search";

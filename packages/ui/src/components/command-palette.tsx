@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import { type ReactElement, type ReactNode, useEffect, useMemo, useState } from "react";
 import { cn } from "./cn";
 import { Kbd } from "./kbd";
-import { backdropClass, optionClass, optionGroupLabel, panelClass } from "./styles";
+import { backdropClass, optionClass, optionGroupLabel, trayPanelClass } from "./styles";
 
 export interface Command {
 	id: string;
@@ -86,7 +86,7 @@ export function CommandPalette({
 				<Dialog.Popup
 					aria-label="Command palette"
 					className={cn(
-						"fixed top-[12dvh] left-1/2 z-50 flex max-h-[min(28rem,76dvh)] w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 flex-col rounded-2xl bg-surface p-1 shadow-modal outline-none",
+						"fixed top-[12dvh] left-1/2 z-50 flex max-h-[min(28rem,76dvh)] w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 flex-col rounded-2xl bg-surface shadow-modal outline-none",
 						"transition-[opacity,scale] duration-150 ease-soft data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
 					)}
 				>
@@ -101,7 +101,7 @@ export function CommandPalette({
 						keepHighlight
 						itemToStringValue={(command: Command) => command.label}
 					>
-						<div className="flex items-center gap-2.5 px-3.5 py-2.5">
+						<div className="flex items-center gap-2.5 px-4 py-3">
 							<Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
 							<Autocomplete.Input
 								aria-label={placeholder}
@@ -110,7 +110,7 @@ export function CommandPalette({
 							/>
 							<Kbd>Esc</Kbd>
 						</div>
-						<div className={cn(panelClass, "min-h-0 overflow-y-auto overscroll-contain rounded-xl p-1")}>
+						<div className={cn(trayPanelClass, "min-h-0 overflow-y-auto overscroll-contain p-1.5")}>
 							<Autocomplete.Empty className="px-3 py-10 text-center text-ui text-muted-foreground empty:hidden">
 								No commands match your search.
 							</Autocomplete.Empty>

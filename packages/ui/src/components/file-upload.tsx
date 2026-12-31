@@ -104,7 +104,7 @@ export function FileUpload({
 	}
 
 	return (
-		<div className={cn("grid gap-2 rounded-xl bg-surface p-1.5 shadow-raised", className)}>
+		<div className={cn("grid gap-2 rounded-xl bg-surface p-2 shadow-raised", className)}>
 			<input
 				ref={field}
 				type="file"

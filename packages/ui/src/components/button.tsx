@@ -10,17 +10,17 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "dang
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-	primary: "bg-primary text-primary-foreground hover:bg-primary-hover data-popup-open:bg-primary-hover",
+	primary: "bg-primary text-primary-foreground shadow-solid hover:bg-primary-hover data-popup-open:bg-primary-hover",
 	secondary: "bg-card text-card-foreground shadow-raised hover:bg-accent data-popup-open:bg-accent",
 	ghost: "text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent data-popup-open:text-foreground",
 	danger: "bg-card text-destructive shadow-raised hover:bg-destructive-muted data-popup-open:bg-destructive-muted",
-	"danger-solid": "bg-destructive-solid text-destructive-foreground hover:bg-destructive-solid/90",
+	"danger-solid": "bg-destructive-solid text-destructive-foreground shadow-solid hover:bg-destructive-solid/90",
 };
 
 const sizes: Record<ButtonSize, string> = {
 	sm: "h-7 gap-1.5 rounded-md px-2.5 text-ui pointer-coarse:h-9 [&_svg:not([class*='size-'])]:size-3.5",
-	md: "h-9 gap-2 rounded-lg px-3.5 text-sm pointer-coarse:h-11 [&_svg:not([class*='size-'])]:size-4",
-	lg: "h-11 gap-2 rounded-lg px-5 text-base [&_svg:not([class*='size-'])]:size-4.5",
+	md: "h-9 gap-1.5 rounded-lg px-3 text-sm pointer-coarse:h-11 [&_svg:not([class*='size-'])]:size-4",
+	lg: "h-11 gap-2 rounded-lg px-4.5 text-base [&_svg:not([class*='size-'])]:size-4.5",
 };
 
 const iconSizes: Record<ButtonSize, string> = {

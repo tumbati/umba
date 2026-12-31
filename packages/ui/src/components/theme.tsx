@@ -8,7 +8,7 @@ import { SegmentedControl } from "./segmented-control";
 export type Theme = "system" | "light" | "dark";
 
 const storageKey = "theme";
-const changeEvent = "tola-theme";
+const changeEvent = "umba-theme";
 
 function isTheme(value: unknown): value is Theme {
 	return value === "system" || value === "light" || value === "dark";

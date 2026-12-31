@@ -16,7 +16,7 @@ const dotClass = cn(
 
 const cardClass = cn(
 	"relative cursor-pointer rounded-xl bg-card p-4 shadow-raised transition-[background-color,box-shadow] duration-150 hover:bg-surface",
-	"has-data-checked:bg-selected-muted has-data-checked:ring-2 has-data-checked:ring-selected",
+	"has-data-checked:bg-selected-muted has-data-checked:ring-1 has-data-checked:ring-selected",
 	"has-data-disabled:pointer-events-none has-data-disabled:opacity-55",
 );
 

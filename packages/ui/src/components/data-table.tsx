@@ -10,7 +10,7 @@ import { EmptyState } from "./empty-state";
 import { ActionMenu, type MenuItems } from "./menu";
 import { Pagination, type PaginationProps } from "./pagination";
 import { Skeleton } from "./skeleton";
-import { focusRing, panelClass } from "./styles";
+import { focusRing, trayClass, trayPanelClass } from "./styles";
 
 export interface Column<Row> {
 	key: string;
@@ -172,9 +172,9 @@ export function DataTable<Row>({
 	const selecting = selectable && selected.size > 0;
 
 	return (
-		<div className={cn("min-w-0 rounded-2xl bg-surface p-1 shadow-raised", className)}>
+		<div className={cn(trayClass, "min-w-0 rounded-xl", className)}>
 			{toolbar || selecting ? (
-				<div className="flex min-h-12 flex-wrap items-center gap-2 px-2 pt-1 pb-2">
+				<div className="flex min-h-12 flex-wrap items-center gap-2 px-3 py-2">
 					{selecting ? (
 						<>
 							<span role="status" className="px-1 text-ui font-medium tabular-nums">
@@ -191,7 +191,7 @@ export function DataTable<Row>({
 				</div>
 			) : null}
 
-			<div className={cn(panelClass, "relative overflow-x-auto rounded-xl")}>
+			<div className={cn(trayPanelClass, "relative overflow-x-auto")}>
 				{error ? (
 					<Alert
 						tone="danger"
@@ -295,7 +295,7 @@ export function DataTable<Row>({
 				)}
 			</div>
 
-			{paged && !error ? <Pagination {...pagination} className="px-3 pt-2 pb-1" /> : null}
+			{paged && !error ? <Pagination {...pagination} className="px-4 py-2" /> : null}
 		</div>
 	);
 }

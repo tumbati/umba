@@ -23,7 +23,7 @@ export function PageHeader({
 			<div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
 				<div className="grid min-w-0 gap-1">
 					<div className="flex flex-wrap items-center gap-2.5">
-						<h1 className="text-2xl font-semibold tracking-[-0.03em] text-balance">{title}</h1>
+						<h1 className="text-2xl font-semibold tracking-[-0.04em] text-balance">{title}</h1>
 						{badge}
 					</div>
 					{description ? <p className="max-w-2xl text-sm text-pretty text-muted-foreground">{description}</p> : null}

@@ -6,7 +6,7 @@ const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), "source")
 const importPattern = /(from\s+|import\s+)"([^"]+)"/g;
 const stylesFile = "styles.css";
 
-export const packageName = "@tumbati/tola-ui";
+export const packageName = "@tumbati/umba-ui";
 
 export interface SourceFile {
 	name: string;

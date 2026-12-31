@@ -8,7 +8,7 @@ import { test } from "node:test";
 const cli = path.resolve(import.meta.dirname, "../dist/index.js");
 
 function project(dependencies) {
-	const cwd = mkdtempSync(path.join(tmpdir(), "tola-"));
+	const cwd = mkdtempSync(path.join(tmpdir(), "umba-"));
 	writeFileSync(path.join(cwd, "package.json"), JSON.stringify({ dependencies }));
 	return cwd;
 }
@@ -18,16 +18,16 @@ const filesIn = (cwd) => readdirSync(path.join(cwd, "components/ui"));
 const read = (cwd, file) => readFileSync(path.join(cwd, "components/ui", file), "utf8");
 
 test("a project with the package receives one file that imports the rest from it", () => {
-	const cwd = project({ "@tumbati/tola-ui": "0.1.0" });
+	const cwd = project({ "@tumbati/umba-ui": "0.1.0" });
 	run(cwd, "add", "dialog");
 
 	assert.deepEqual(filesIn(cwd), ["dialog.tsx"]);
-	assert.match(read(cwd, "dialog.tsx"), /from "@tumbati\/tola-ui"/);
+	assert.match(read(cwd, "dialog.tsx"), /from "@tumbati\/umba-ui"/);
 	assert.doesNotMatch(read(cwd, "dialog.tsx"), /from "\.\//);
 });
 
 test("components copied together import each other from their copies", () => {
-	const cwd = project({ "@tumbati/tola-ui": "0.1.0" });
+	const cwd = project({ "@tumbati/umba-ui": "0.1.0" });
 	run(cwd, "add", "dialog", "button");
 
 	assert.match(read(cwd, "dialog.tsx"), /from "\.\/button"/);
@@ -49,7 +49,7 @@ test("a project without the package receives everything the component needs", ()
 });
 
 test("a file the project has changed is kept unless overwriting is asked for", () => {
-	const cwd = project({ "@tumbati/tola-ui": "0.1.0" });
+	const cwd = project({ "@tumbati/umba-ui": "0.1.0" });
 	run(cwd, "add", "badge");
 	writeFileSync(path.join(cwd, "components/ui/badge.tsx"), "changed");
 

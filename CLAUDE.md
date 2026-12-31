@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Tola is the Tumbati design system. It is a pnpm workspace with the component package, a command line tool that copies component source, and a documentation site.
+Umba is the Tumbati design system. It is a pnpm workspace with the component package, a command line tool that copies component source, and a documentation site.
 
 ## Commands
 
@@ -19,7 +19,10 @@ pnpm build:docs
 - `phone-input` and `country-select` are separate entry points because they need optional packages. Keep them out of `src/index.ts`.
 - `packages/ui/src/styles.css` holds the whole theme.
 - `packages/cli` copies the ui sources into its own build, so a new component needs no registration there.
-- `apps/docs/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/examples`, and the site shows both the running example and its source.
+- `apps/docs/app/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/app/examples`, and the site shows both the running example and its source.
+- `apps/docs/app/lib/pages.ts` lists the guides in reading order. Each one is a route in `apps/docs/app/routes/docs` that passes its sections to `DocsPage`. The navigation, search, footer and page turner all read this list.
+- The props tables are read from the component source at build time, so a comment on a prop appears on the site.
+- `apps/docs` uses React Router 8 in framework mode. Every page is rendered to static HTML at build time, so loaders run only during the build.
 
 ## Component rules
 
@@ -29,6 +32,7 @@ pnpm build:docs
 - Every overlay works both on its own and controlled through `open` and `onOpenChange`.
 - Controls work inside and outside a `Field`, and post their value in a native form.
 - Use theme colours only. A test rejects literal colours and `dark:` classes in components, and checks the contrast of the theme in light and dark.
-- Panels with a title or footer use the tray, which is a `bg-surface` frame around a raised `bg-card` panel.
+- Panels with a title or footer use the tray, which is a `bg-surface` frame holding a raised `bg-card` panel that reaches its edges. Build it from `trayClass` and `trayPanelClass`.
+- Pages sit on one flat `bg-background` canvas divided by hairline borders that reach the edges. Do not float the page inside a rounded panel.
 - Green is for the brand, focus and selection. Primary actions stay black or white.
 - Text is written in complete sentences and explains itself without pointing to other documents.

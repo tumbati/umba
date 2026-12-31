@@ -1,7 +1,8 @@
 node_modules
 dist
 .turbo
-.next
+build
+.react-router
 .env
 .idea
 .vscode

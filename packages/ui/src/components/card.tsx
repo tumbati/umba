@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
-import { panelClass } from "./styles";
+import { panelClass, trayClass, trayPanelClass } from "./styles";
 
 /** A plain card is one panel. Giving it a title, actions or a footer sets the panel in a tray. */
 export function Card({
@@ -31,9 +31,9 @@ export function Card({
 	}
 
 	return (
-		<section className={cn("flex min-w-0 flex-col rounded-2xl bg-surface shadow-raised", className)} {...rest}>
+		<section className={cn(trayClass, "flex min-w-0 flex-col rounded-xl", className)} {...rest}>
 			{hasHeader ? (
-				<header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+				<header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
 					<div className="grid min-w-0 gap-0.5">
 						{title ? <h2 className="text-sm font-semibold tracking-tight">{title}</h2> : null}
 						{description ? <p className="text-ui text-muted-foreground">{description}</p> : null}
@@ -43,10 +43,8 @@ export function Card({
 			) : null}
 			<div
 				className={cn(
-					panelClass,
-					"mx-1 min-w-0 flex-1 rounded-xl",
-					!hasHeader && "mt-1",
-					!footer && "mb-1",
+					trayPanelClass,
+					"flex-1",
 					flush ? "overflow-hidden" : "p-4",
 				)}
 			>

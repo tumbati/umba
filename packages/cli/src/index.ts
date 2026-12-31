@@ -5,8 +5,8 @@ import { parseArgs } from "node:util";
 import { componentNames, packageName, packagesOf, readLinked, readStandalone, readStyles, type SourceFile } from "./source";
 
 const help = `Usage
-  tola list                    Show every component.
-  tola add <component...>      Copy components into this project.
+  umba list                    Show every component.
+  umba add <component...>      Copy components into this project.
 
 Options
   --dir <path>    The folder to write to. The default is components/ui, inside src or app when one exists.
