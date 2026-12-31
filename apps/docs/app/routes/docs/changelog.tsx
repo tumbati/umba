@@ -48,6 +48,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/qr-codes">QrCode and QrScanner</Link> display and scan QR codes.
 				</li>
+				<li>
+					<Link to="/components/permission-table">PermissionTable</Link> sets the permissions of each role.
+				</li>
 			</ul>
 		),
 	},
