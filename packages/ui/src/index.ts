@@ -65,6 +65,7 @@ export * from "./components/steps";
 export * from "./components/styles";
 export * from "./components/switch";
 export * from "./components/tabs";
+export * from "./components/tag-input";
 export * from "./components/text-link";
 export * from "./components/textarea";
 export * from "./components/theme";

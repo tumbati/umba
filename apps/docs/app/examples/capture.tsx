@@ -11,6 +11,7 @@ import {
 	Select,
 	SignaturePad,
 	SortableList,
+	TagInput,
 	toast,
 } from "@tumbati/umba-ui";
 
@@ -168,6 +169,27 @@ export const sortableList = {
 					</div>
 				)}
 			/>
+		);
+	},
+};
+
+export const tagInput = {
+	Emails() {
+		return (
+			<Field label="Send the report to" hint="Press Enter or type a comma after each address." className="w-full max-w-md">
+				<TagInput
+					name="recipients"
+					defaultValue={["amara@example.com", "thoko@example.com"]}
+					validate={(value) => (/^\S+@\S+\.\S+$/.test(value) ? null : `${value} is not a valid email address.`)}
+				/>
+			</Field>
+		);
+	},
+	Limit() {
+		return (
+			<Field label="Labels" hint="Up to three labels." className="w-full max-w-md">
+				<TagInput max={3} defaultValue={["hybrid", "low mileage"]} />
+			</Field>
 		);
 	},
 };

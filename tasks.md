@@ -18,5 +18,5 @@ Each component is built on its own branch from `master`, with documentation, exa
 - [x] ChangeHistory. Show who changed a field, with the old and new values.
 - [x] TreeView. Browse nested items, such as folders, departments or account codes.
 - [x] SortableList. Reorder items by dragging or from the keyboard.
-- [ ] TagInput. Enter several free-text values, such as email addresses.
+- [x] TagInput. Enter several free-text values, such as email addresses.
 - [ ] MapView. Show locations and a delivery route.

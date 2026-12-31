@@ -60,6 +60,9 @@ const releases: Release[] = [
 				<li>
 					<Link to="/components/sortable-list">SortableList</Link> reorders items by dragging or with the arrow keys.
 				</li>
+				<li>
+					<Link to="/components/tag-input">TagInput</Link> accepts several free-text values.
+				</li>
 			</ul>
 		),
 	},
