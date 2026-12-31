@@ -41,6 +41,7 @@ export * from "./components/otp-input";
 export * from "./components/page-header";
 export * from "./components/pagination";
 export * from "./components/popover";
+export * from "./components/print-layout";
 export * from "./components/progress";
 export * from "./components/radio-group";
 export * from "./components/save-bar";

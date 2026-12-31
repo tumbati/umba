@@ -1,5 +1,5 @@
 import { AppShell, Avatar, Notifications, ThemeSwitch } from "@tumbati/umba-ui";
-import { Car, CreditCard, LogIn, Settings } from "lucide-react";
+import { Car, CreditCard, FileText, LogIn, Settings } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { sampleNotifications } from "../examples/feedback";
@@ -7,6 +7,7 @@ import { sampleNotifications } from "../examples/feedback";
 const links = [
 	{ label: "Cars", href: "/examples/cars", icon: <Car aria-hidden="true" /> },
 	{ label: "Checkout", href: "/examples/checkout", icon: <CreditCard aria-hidden="true" /> },
+	{ label: "Invoice", href: "/examples/invoice", icon: <FileText aria-hidden="true" /> },
 	{ label: "Settings", href: "/examples/settings", icon: <Settings aria-hidden="true" /> },
 	{ label: "Sign out", href: "/examples/sign-in", icon: <LogIn aria-hidden="true" /> },
 ];

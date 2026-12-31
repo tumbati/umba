@@ -197,6 +197,29 @@
 	}
 }
 
+@layer base {
+	@media print {
+		body:has([data-print-sheet]) {
+			background: none;
+
+			*:not(:has([data-print-sheet]), [data-print-sheet], [data-print-sheet] *) {
+				display: none !important;
+			}
+
+			*:has([data-print-sheet]) {
+				all: unset !important;
+				display: block !important;
+			}
+		}
+
+		[data-print-sheet] {
+			max-width: none !important;
+			box-shadow: none !important;
+			print-color-adjust: exact;
+		}
+	}
+}
+
 @layer components {
 	.typeset {
 		--typeset-size: 1rem;
