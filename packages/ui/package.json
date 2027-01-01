@@ -1,6 +1,6 @@
 {
 	"name": "@tumbati/umba-ui",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Accessible React components for Tailwind CSS, with light and dark themes in every Tailwind CSS colour.",
 	"keywords": [
 		"react",

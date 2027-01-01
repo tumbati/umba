@@ -4,6 +4,8 @@ Changes to Umba, with the most recent first. `@tumbati/umba-ui` and `@tumbati/um
 
 ## Unreleased
 
+## 0.2.0 (1 January 2027)
+
 ### Components
 
 - [HoverCard](https://umba.tumbati.com/components/hover-card) shows a summary beside a link, and can load its content when it opens.

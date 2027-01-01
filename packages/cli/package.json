@@ -1,6 +1,6 @@
 {
 	"name": "@tumbati/umba",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Adds the source code of Umba React components to a project with one command.",
 	"keywords": [
 		"react",
