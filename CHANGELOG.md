@@ -4,6 +4,10 @@ Changes to Umba, with the most recent first. `@tumbati/umba-ui` and `@tumbati/um
 
 ## Unreleased
 
+### Fixes
+
+- [NumberInput](https://umba.tumbati.com/components/number-input) shrinks to fit a narrow space, so the prices in [LineItems](https://umba.tumbati.com/components/line-items) stay on the screen on a phone.
+
 ## 0.1.0 (1 January 2027)
 
 The first public release of the component package and the command line tool.

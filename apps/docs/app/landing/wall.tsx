@@ -36,8 +36,8 @@ import { type ComponentType, useState } from "react";
 import { timeline } from "../examples/data";
 import { firstMessages, photos } from "../examples/work";
 
-const dollars = (value: number) =>
-	value.toLocaleString("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const kwacha = (value: number) =>
+	value.toLocaleString("en", { style: "currency", currency: "MWK", maximumFractionDigits: 0 });
 
 function Controls() {
 	const [view, setView] = useState("week");
@@ -91,12 +91,12 @@ function Controls() {
 function Balance() {
 	return (
 		<Card title="Available for payout" actions={<Badge tone="warning">Pending</Badge>}>
-			<p className="text-4xl font-semibold tracking-[-0.05em]">$12,480</p>
+			<p className="text-4xl font-semibold tracking-[-0.05em]">MWK 21,640,000</p>
 			<Sparkline label="Balance over the year" values={[4, 6, 5, 8, 9, 8, 12, 14, 13, 17]} className="my-4" />
 			<DescriptionList
 				items={[
-					{ label: "Sales", value: "$13,120" },
-					{ label: "Fees", value: "$640" },
+					{ label: "Sales", value: "MWK 22,750,000" },
+					{ label: "Fees", value: "MWK 1,110,000" },
 					{ label: "Paid on", value: "4 January" },
 				]}
 			/>
@@ -134,7 +134,7 @@ function NewShipment() {
 					<DatePicker defaultValue="2027-01-18" />
 				</Field>
 				<Field label="Freight">
-					<NumberInput currency="USD" decimals={0} defaultValue={1450} />
+					<NumberInput currency="MWK" decimals={0} defaultValue={2_500_000} />
 				</Field>
 				<Button type="submit" variant="primary">
 					Add shipment
@@ -203,14 +203,14 @@ function Alerts() {
 function Cost() {
 	return (
 		<Card title="Cost of a car" footer="Rates checked this morning">
-			<p className="mb-4 text-2xl font-semibold tracking-[-0.04em]">$9,750</p>
+			<p className="mb-4 text-2xl font-semibold tracking-[-0.04em]">MWK 16,900,000</p>
 			<ShareBar
 				label="Cost of a car"
-				format={dollars}
+				format={kwacha}
 				slices={[
-					{ label: "Car", value: 5200 },
-					{ label: "Duty", value: 3100 },
-					{ label: "Freight", value: 1450 },
+					{ label: "Car", value: 9_000_000 },
+					{ label: "Duty", value: 5_400_000 },
+					{ label: "Freight", value: 2_500_000 },
 				]}
 			/>
 		</Card>

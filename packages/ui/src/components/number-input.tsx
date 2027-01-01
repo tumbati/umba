@@ -38,7 +38,7 @@ export function NumberInput({
 	};
 
 	return (
-		<NumberField.Root format={options} {...root}>
+		<NumberField.Root format={options} className="min-w-0" {...root}>
 			<NumberField.Group
 				className={cn(fieldFrame, fieldHeight, "flex items-center overflow-hidden", className)}
 			>

@@ -43,11 +43,11 @@ export const shipments: Shipment[] = Array.from({ length: 28 }, (_, index) => ({
 	car: cars[index % cars.length] ?? "",
 	buyer: buyers[(index * 3) % buyers.length] ?? "",
 	status: statuses[(index * 5 + 2) % 4] ?? "Held",
-	cost: 7_400 + ((index * 1_379) % 9_600),
+	cost: 12_800_000 + ((index * 2_400_000) % 16_600_000),
 }));
 
 const money = (value: number) =>
-	value.toLocaleString("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+	value.toLocaleString("en", { style: "currency", currency: "MWK", maximumFractionDigits: 0 });
 
 export const shipmentColumns: Column<Shipment>[] = [
 	{ key: "car", header: "Car", sort: true },
@@ -229,9 +229,9 @@ export const charts = {
 				className="w-full"
 				format={money}
 				slices={[
-					{ label: "Car", value: 5200 },
-					{ label: "Duty", value: 3100 },
-					{ label: "Freight", value: 1450 },
+					{ label: "Car", value: 9_000_000 },
+					{ label: "Duty", value: 5_400_000 },
+					{ label: "Freight", value: 2_500_000 },
 				]}
 			/>
 		);
@@ -245,7 +245,7 @@ export const stat = {
 				<Stat label="Cars imported" value="278" change={0.124} icon={<Car aria-hidden="true" />}>
 					<Sparkline label="Cars imported each month" values={imported} className="mt-3" />
 				</Stat>
-				<Stat label="Average cost" value="$9,840" change={0.031} goodWhen="down" icon={<CreditCard aria-hidden="true" />} note="Compared with last year" />
+				<Stat label="Average cost" value="MWK 17.1m" change={0.031} goodWhen="down" icon={<CreditCard aria-hidden="true" />} note="Compared with last year" />
 				<Stat label="Days at port" value="11.2" change={-0.08} goodWhen="down" icon={<Ship aria-hidden="true" />} note="Compared with last year" />
 			</StatGroup>
 		);

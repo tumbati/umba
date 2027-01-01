@@ -4,7 +4,7 @@ import { Frame } from "./frame";
 
 const firstSettings = {
 	name: "Lilongwe yard",
-	currency: "USD",
+	currency: "MWK",
 	about: "Open every day except Sunday.",
 	opens: "08:00",
 	closes: "17:00",
@@ -52,8 +52,8 @@ export default function Settings() {
 								value={settings.currency}
 								onValueChange={set("currency")}
 								options={[
-									{ value: "USD", label: "US dollar" },
 									{ value: "MWK", label: "Malawian kwacha" },
+									{ value: "USD", label: "US dollar" },
 									{ value: "ZAR", label: "South African rand" },
 								]}
 							/>

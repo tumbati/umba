@@ -19,7 +19,7 @@ import { invoiceItems } from "../examples/records";
 import { Frame } from "./frame";
 
 const taxRate = 0.165;
-const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "USD" });
+const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "MWK", maximumFractionDigits: 0 });
 const longDate = (value: string) =>
 	value ? new Date(`${value}T00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "Not set";
 
@@ -60,7 +60,7 @@ export default function Invoice() {
 							</Field>
 						</div>
 					</Card>
-					<LineItems currency="USD" taxRate={taxRate} taxLabel="VAT" value={items} onValueChange={setItems} />
+					<LineItems currency="MWK" decimals={0} taxRate={taxRate} taxLabel="VAT" value={items} onValueChange={setItems} />
 					<Button variant="primary" className="justify-self-end" onClick={() => setView("preview")}>
 						Preview invoice
 					</Button>

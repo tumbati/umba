@@ -78,17 +78,17 @@ function Article() {
 					<tr>
 						<td>Car</td>
 						<td>Dealer</td>
-						<td>$5,200</td>
+						<td>MWK&nbsp;9,000,000</td>
 					</tr>
 					<tr>
 						<td>Duty</td>
 						<td>Revenue authority</td>
-						<td>$3,100</td>
+						<td>MWK&nbsp;5,400,000</td>
 					</tr>
 					<tr>
 						<td>Freight</td>
 						<td>Shipping line</td>
-						<td>$1,450</td>
+						<td>MWK&nbsp;2,500,000</td>
 					</tr>
 				</tbody>
 			</table>

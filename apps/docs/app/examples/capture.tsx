@@ -25,10 +25,10 @@ export const carFields: ImportField[] = [
 	{
 		key: "price",
 		label: "Price",
-		hint: "In US dollars",
-		aliases: ["Price (USD)", "Cost"],
-		example: "5200",
-		validate: (value) => (Number(value.replaceAll(",", "")) > 0 ? null : "Enter a number, such as 5200."),
+		hint: "In Malawian kwacha",
+		aliases: ["Price (MWK)", "Cost"],
+		example: "9000000",
+		validate: (value) => (Number(value.replaceAll(",", "")) > 0 ? null : "Enter a number, such as 9000000."),
 	},
 	{
 		key: "arrival",
@@ -72,7 +72,7 @@ export const formWizard = {
 									<Input name="name" required placeholder="Toyota Axio" />
 								</Field>
 								<Field label="Price">
-									<NumberInput name="price" currency="USD" decimals={0} />
+									<NumberInput name="price" currency="MWK" decimals={0} />
 								</Field>
 							</div>
 						),

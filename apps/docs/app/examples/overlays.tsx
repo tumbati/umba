@@ -43,7 +43,7 @@ export const dialog = {
 					</Field>
 					<div className="grid gap-4 sm:grid-cols-2">
 						<Field label="Price">
-							<NumberInput currency="USD" decimals={0} />
+							<NumberInput currency="MWK" decimals={0} />
 						</Field>
 						<Field label="Fuel">
 							<Select
