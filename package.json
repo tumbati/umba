@@ -2,6 +2,7 @@
 	"name": "umba",
 	"private": true,
 	"type": "module",
+	"packageManager": "pnpm@11.24.0",
 	"scripts": {
 		"dev": "pnpm --filter docs dev",
 		"build": "pnpm --filter \"./packages/*\" build",
