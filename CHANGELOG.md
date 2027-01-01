@@ -4,6 +4,10 @@ Changes to Umba, with the most recent first. `@tumbati/umba-ui` and `@tumbati/um
 
 ## Unreleased
 
+### Components
+
+- [HoverCard](https://umba.tumbati.com/components/hover-card) shows a summary beside a link, and can load its content when it opens.
+
 ### Changes
 
 - [Code and CodeBlock](https://umba.tumbati.com/components/code) have their own file, so `add code` copies them. They were part of the `copy` file before. Imports from the package stay the same.

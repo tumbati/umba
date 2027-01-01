@@ -1,10 +1,14 @@
 import {
+	Avatar,
+	Badge,
 	Button,
 	CommandPalette,
 	ConfirmDialog,
+	DescriptionList,
 	Dialog,
 	DialogClose,
 	Field,
+	HoverCard,
 	IconButton,
 	Input,
 	Kbd,
@@ -13,6 +17,7 @@ import {
 	Select,
 	Sheet,
 	Textarea,
+	TextLink,
 	toast,
 	Tooltip,
 } from "@tumbati/umba-ui";
@@ -129,6 +134,53 @@ export const popover = {
 					<NumberInput defaultValue={1734} />
 				</Field>
 			</Popover>
+		);
+	},
+};
+
+export const hoverCard = {
+	Default() {
+		return (
+			<p className="text-sm">
+				The car was purchased by{" "}
+				<HoverCard trigger={<TextLink href="#grace-mbewe">Grace Mbewe</TextLink>}>
+					<div className="flex items-start gap-3">
+						<Avatar name="Grace Mbewe" />
+						<div className="grid gap-0.5">
+							<p className="font-medium">Grace Mbewe</p>
+							<p className="text-ui text-muted-foreground">Dealer in Lilongwe. Three cars purchased since 2025.</p>
+						</div>
+					</div>
+				</HoverCard>
+				.
+			</p>
+		);
+	},
+	Record() {
+		return (
+			<HoverCard side="right" trigger={<TextLink href="#TMB-2041" className="text-sm">TMB-2041</TextLink>}>
+				<div className="mb-2 flex items-center justify-between gap-3">
+					<p className="font-medium">Toyota Axio</p>
+					<Badge tone="success">Cleared</Badge>
+				</div>
+				<DescriptionList
+					items={[
+						{ label: "Buyer", value: "Grace Mbewe" },
+						{ label: "Cost", value: "MWK 16,900,000" },
+					]}
+				/>
+			</HoverCard>
+		);
+	},
+	LoadsWhenOpened() {
+		return (
+			<HoverCard
+				trigger={<TextLink href="#morning-lily" className="text-sm">Morning Lily</TextLink>}
+				load={async () => {
+					await pause();
+					return "The vessel left Yokohama on 14 November 2026 and carries 12 cars.";
+				}}
+			/>
 		);
 	},
 };
