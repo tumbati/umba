@@ -1,4 +1,5 @@
 import { Code } from "@tumbati/umba-ui";
+import { TableFrame } from "./table-frame";
 import type { ComponentApi, Prop } from "./lib/api.server";
 
 export function ApiTable({ name, props }: ComponentApi) {
@@ -6,7 +7,7 @@ export function ApiTable({ name, props }: ComponentApi) {
 		<div className="grid min-w-0 gap-3">
 			<h3 className="font-mono text-sm font-medium">{name}</h3>
 			{props.length > 0 ? (
-				<div className="overflow-x-auto rounded-xl bg-card shadow-raised">
+				<TableFrame label={`Props of ${name}`}>
 					<table aria-label={`Props of ${name}`} className="w-full text-left text-ui">
 						<thead className="border-b text-muted-foreground *:*:px-4 *:*:py-2.5 *:*:font-medium">
 							<tr>
@@ -21,7 +22,7 @@ export function ApiTable({ name, props }: ComponentApi) {
 							))}
 						</tbody>
 					</table>
-				</div>
+				</TableFrame>
 			) : (
 				<p className="text-sm text-muted-foreground">Accepts the attributes of the underlying HTML element.</p>
 			)}

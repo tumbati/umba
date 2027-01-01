@@ -86,38 +86,48 @@ export function SideNav({
 export function AppShell({
 	brand,
 	nav,
+	navLabel,
 	sidebarFooter,
 	header,
 	flush = false,
+	embedded = false,
 	children,
 	className,
 }: {
 	brand: ReactNode;
 	nav: readonly NavSection[];
+	navLabel?: string;
 	sidebarFooter?: ReactNode;
 	header?: ReactNode;
 	/** Removes the padding, for a page divided by lines that reach the edges. */
 	flush?: boolean;
+	/** Leaves out the page landmarks, for a preview inside another page. */
+	embedded?: boolean;
 	children: ReactNode;
 	className?: string;
 }) {
 	const [open, setOpen] = useState(false);
+	const Main = embedded ? "div" : "main";
+	const Side = embedded ? "div" : "aside";
+	const Header = embedded ? "div" : "header";
 
 	return (
 		<div className={cn("min-h-dvh bg-background lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]", className)}>
-			<a
-				href="#main"
-				className="sr-only z-70 rounded-lg bg-primary px-3 py-2 text-ui text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-			>
-				Skip to content
-			</a>
-			<aside className="sticky top-0 hidden h-dvh flex-col border-r lg:flex">
+			{embedded ? null : (
+				<a
+					href="#main"
+					className="sr-only z-70 rounded-lg bg-primary px-3 py-2 text-ui text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+				>
+					Skip to content
+				</a>
+			)}
+			<Side className="sticky top-0 hidden h-dvh flex-col border-r lg:flex">
 				<div className="flex h-14 shrink-0 items-center border-b px-5">{brand}</div>
-				<SideNav sections={nav} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-5 [scrollbar-width:thin]" />
+				<SideNav label={navLabel} sections={nav} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-5 [scrollbar-width:thin]" />
 				{sidebarFooter ? <div className="border-t p-3">{sidebarFooter}</div> : null}
-			</aside>
+			</Side>
 			<div className="flex min-w-0 flex-col">
-				<header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b bg-background px-4 sm:px-6">
+				<Header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b bg-background px-4 sm:px-6">
 					<Sheet
 						side="left"
 						title={brand}
@@ -130,13 +140,13 @@ export function AppShell({
 							</IconButton>
 						}
 					>
-						<SideNav sections={nav} onNavigate={() => setOpen(false)} />
+						<SideNav label={navLabel} sections={nav} onNavigate={() => setOpen(false)} />
 					</Sheet>
 					<div className="flex min-w-0 flex-1 items-center justify-between gap-3">{header}</div>
-				</header>
-				<main id="main" className={cn("min-w-0 flex-1", !flush && "p-4 sm:p-6 lg:p-8")}>
+				</Header>
+				<Main id={embedded ? undefined : "main"} className={cn("min-w-0 flex-1", !flush && "p-4 sm:p-6 lg:p-8")}>
 					{children}
-				</main>
+				</Main>
 			</div>
 		</div>
 	);

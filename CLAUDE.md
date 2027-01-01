@@ -41,6 +41,7 @@ pnpm release      # publishes both packages and creates the GitHub release
 - Components do not import a router. Accept the link through a `render` prop.
 - Every overlay works both on its own and controlled through `open` and `onOpenChange`.
 - Controls work inside and outside a `Field`, and post their value in a native form.
+- `packages/ui/test/accessibility.test.tsx` checks every documentation example against the WCAG 2.2 AA rules. Show focus with `focusRing`, and add `forced-color-adjust-none` where a background colour is the only sign of a state.
 - Use theme colours only. A test rejects literal colours and `dark:` classes in components, and checks the contrast of the theme in light and dark.
 - Panels with a title or footer use the tray, which is a `bg-surface` frame holding a raised `bg-card` panel that reaches its edges. Build it from `trayClass` and `trayPanelClass`.
 - Pages sit on one flat `bg-background` canvas divided by hairline borders that reach the edges. Do not float the page inside a rounded panel.

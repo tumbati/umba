@@ -29,7 +29,7 @@ export const toneSoft: Record<Tone, string> = {
 	info: "bg-info-muted text-info",
 };
 
-export const focusRing = "outline-none focus-visible:ring-3 focus-visible:ring-ring/30";
+export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export const fieldFrame = cn(
 	"w-full rounded-lg border border-input bg-field text-sm text-foreground outline-none pointer-coarse:text-base",

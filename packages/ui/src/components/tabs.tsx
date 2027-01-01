@@ -9,8 +9,9 @@ const barClass = "relative flex max-w-full gap-1 overflow-x-auto border-b [scrol
 const tabClass = cn(
 	"relative inline-flex h-10 shrink-0 items-center gap-2 rounded-t-md px-3 text-ui font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground",
 	"data-active:text-foreground aria-[current=page]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
-	"[&_svg:not([class*='size-'])]:size-4 focus-visible:ring-inset",
+	"[&_svg:not([class*='size-'])]:size-4",
 	focusRing,
+	"focus-visible:-outline-offset-2",
 );
 
 interface TabFace {
@@ -66,7 +67,7 @@ export function Tabs<Value extends string>({
 						<Face {...tab} />
 					</TabsPrimitive.Tab>
 				))}
-				<TabsPrimitive.Indicator className="absolute bottom-0 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) rounded-full bg-selected transition-[translate,width] duration-250 ease-soft" />
+				<TabsPrimitive.Indicator className="absolute bottom-0 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) rounded-full bg-selected forced-color-adjust-none transition-[translate,width] duration-250 ease-soft" />
 			</TabsPrimitive.List>
 			{tabs.map((tab) => (
 				<TabsPrimitive.Panel

@@ -84,7 +84,7 @@ function Turn({ title, href, label, icon, className }: Neighbour & { label: stri
 			to={href}
 			prefetch="intent"
 			className={cn(
-				"grid gap-1 py-8 outline-none transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset",
+				"grid gap-1 py-8 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 				gutter,
 				className,
 			)}

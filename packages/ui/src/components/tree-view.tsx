@@ -132,7 +132,6 @@ export function TreeView({
 						aria-level={level}
 						aria-posinset={position}
 						aria-setsize={siblings}
-						aria-label={item.label}
 						aria-expanded={branch ? open.has(item.id) : undefined}
 						aria-selected={onSelect ? item.id === selected : undefined}
 						tabIndex={item.id === active ? 0 : -1}
@@ -141,8 +140,8 @@ export function TreeView({
 						onClick={() => choose(item)}
 						style={{ paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem` }}
 						className={cn(
-							"flex h-8 cursor-default items-center gap-1.5 rounded-lg pr-2.5 transition-colors outline-none select-none hover:bg-accent pointer-coarse:h-11",
-							"focus-visible:ring-3 focus-visible:ring-ring/30 aria-selected:bg-selected-muted aria-selected:font-medium",
+							"flex h-8 cursor-default items-center gap-1.5 rounded-lg pr-2.5 transition-colors select-none hover:bg-accent pointer-coarse:h-11",
+							"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-selected:bg-selected-muted aria-selected:font-medium",
 						)}
 					>
 						<span

@@ -16,7 +16,7 @@ interface BarProps {
 	className?: string;
 }
 
-const trackClass = "col-span-2 h-1.5 overflow-hidden rounded-full bg-muted";
+const trackClass = "col-span-2 h-1.5 overflow-hidden rounded-full bg-muted forced-color-adjust-none forced-colors:bg-border-strong";
 const labelClass = (hidden: boolean) => (hidden ? "sr-only" : "text-ui font-medium");
 const valueClass = (hidden: boolean) =>
 	hidden ? "sr-only" : "text-right text-ui text-muted-foreground tabular-nums";

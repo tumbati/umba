@@ -195,6 +195,7 @@ export const appShell = {
 		return (
 			<div className="h-120 w-full overflow-auto rounded-xl shadow-raised">
 				<AppShell
+					embedded
 					className="min-h-full"
 					brand={<span className="text-sm font-semibold tracking-tight">Car Imports</span>}
 					nav={[

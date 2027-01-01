@@ -1,5 +1,6 @@
 import { accents, ThemeSwitch, Typeset } from "@tumbati/umba-ui";
 import { Link } from "react-router";
+import { TableFrame } from "~/table-frame";
 import { DocsPage } from "~/docs-page";
 import { guideAt } from "~/lib/pages";
 import { metaFor } from "~/lib/site";
@@ -265,7 +266,7 @@ const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
 function ColourChart() {
 	return (
-		<div className="relative overflow-x-auto rounded-xl bg-card p-4 shadow-raised">
+		<TableFrame label="Accent colours" className="p-4">
 			<table aria-label="Accent colours" className="w-full border-separate border-spacing-1 text-xs">
 				<thead className="text-muted-foreground">
 					<tr>
@@ -292,13 +293,13 @@ function ColourChart() {
 					))}
 				</tbody>
 			</table>
-		</div>
+		</TableFrame>
 	);
 }
 
 function TokenTable({ tokens }: { tokens: Token[] }) {
 	return (
-		<div className="overflow-x-auto rounded-xl bg-card shadow-raised">
+		<TableFrame label="Theme roles">
 			<table aria-label="Theme roles" className="w-full text-left text-ui">
 				<thead className="border-b text-muted-foreground *:*:px-4 *:*:py-2.5 *:*:font-medium">
 					<tr>
@@ -321,7 +322,7 @@ function TokenTable({ tokens }: { tokens: Token[] }) {
 						))}
 				</tbody>
 			</table>
-		</div>
+		</TableFrame>
 	);
 }
 

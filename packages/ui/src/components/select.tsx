@@ -129,7 +129,7 @@ function SelectView<Value extends string>({
 					className="z-50 outline-none"
 				>
 					<SelectPrimitive.Popup className={listSurface}>
-						<SelectPrimitive.List>
+						<SelectPrimitive.List aria-label="Options">
 							{isGrouped(options)
 								? options.map((group) => (
 										<SelectPrimitive.Group key={group.label}>

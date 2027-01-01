@@ -186,7 +186,7 @@ function Stage({
 								data-open-photo=""
 								aria-label={`View photo ${at + 1} in full screen`}
 								onClick={() => !swiped.current && onOpen()}
-								className={cn("absolute inset-0 cursor-zoom-in rounded-[inherit]", focusRing, "focus-visible:ring-inset")}
+								className={cn("absolute inset-0 cursor-zoom-in rounded-[inherit]", focusRing, "focus-visible:-outline-offset-2")}
 							/>
 						) : null}
 					</div>

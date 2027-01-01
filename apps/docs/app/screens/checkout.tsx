@@ -72,7 +72,7 @@ export default function Checkout() {
 								<RadioGroup variant="cards" name="way" value={way} onValueChange={setWay} options={ways} />
 								{way === "home" ? (
 									<Field label="Address" required>
-										<Input name="address" autoComplete="street-address" defaultValue="Area 47, Lilongwe" required />
+										<Input name="address" autoComplete="address-line1" defaultValue="Area 47, Lilongwe" required />
 									</Field>
 								) : null}
 								<Field label="Date and time" hint="Available from 08:00 to 17:00.">

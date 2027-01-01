@@ -2,7 +2,7 @@
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Check, ChevronsUpDown, Plus, X } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { cn } from "./cn";
 import type { Option } from "./option";
 import { OptionBody } from "./select";
@@ -88,6 +88,7 @@ export function Combobox({
 	defaultValue?: Option | null;
 	onValueChange?: (value: Option | null) => void;
 }) {
+	const triggerId = useId();
 	const [own, setOwn] = useState(defaultValue);
 	const chosen = value === undefined ? own : value;
 	const [query, setQuery] = useState(chosen?.label ?? "");
@@ -137,7 +138,7 @@ export function Combobox({
 						<X aria-hidden="true" className="size-3.5" />
 					</ComboboxPrimitive.Clear>
 				) : null}
-				<ComboboxPrimitive.Trigger aria-label="Show options" aria-labelledby={undefined} className={affixClass}>
+				<ComboboxPrimitive.Trigger id={triggerId} aria-label="Show options" aria-labelledby={undefined} className={affixClass}>
 					{busy ? <Spinner className="size-3.5" /> : <ChevronsUpDown aria-hidden="true" className="size-3.5" />}
 				</ComboboxPrimitive.Trigger>
 			</ComboboxPrimitive.InputGroup>
@@ -206,7 +207,7 @@ export function MultiCombobox({
 							<span className="truncate">{option.label}</span>
 							<ComboboxPrimitive.ChipRemove
 								aria-label={`Remove ${option.label}`}
-								className="flex size-5 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
+								className="flex size-6 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
 							>
 								<X aria-hidden="true" className="size-3" />
 							</ComboboxPrimitive.ChipRemove>
@@ -247,7 +248,7 @@ function ComboboxPopup({
 					<ComboboxPrimitive.Empty className="px-2.5 py-1.5 text-ui text-muted-foreground empty:hidden">
 						{problem ? null : busy ? "Loading" : emptyText}
 					</ComboboxPrimitive.Empty>
-					<ComboboxPrimitive.List>
+					<ComboboxPrimitive.List aria-label="Options">
 						{(option: Option) => (
 							<ComboboxPrimitive.Item
 								key={option.value}

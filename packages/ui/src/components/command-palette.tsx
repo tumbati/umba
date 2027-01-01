@@ -114,7 +114,7 @@ export function CommandPalette({
 							<Autocomplete.Empty className="px-3 py-10 text-center text-ui text-muted-foreground empty:hidden">
 								No commands match your search.
 							</Autocomplete.Empty>
-							<Autocomplete.List>
+							<Autocomplete.List aria-label="Commands">
 								{(group: CommandGroup) => (
 									<Autocomplete.Group key={group.label} items={group.items}>
 										<Autocomplete.GroupLabel className={optionGroupLabel}>{group.label}</Autocomplete.GroupLabel>

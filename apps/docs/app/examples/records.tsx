@@ -22,11 +22,12 @@ export const invoiceItems: LineItem[] = [
 
 export const lineItems = {
 	Default() {
-		return <LineItems name="items" currency="MWK" decimals={0} defaultValue={invoiceItems} className="w-full" />;
+		return <LineItems label="Invoice items" name="items" currency="MWK" decimals={0} defaultValue={invoiceItems} className="w-full" />;
 	},
 	WithTax() {
 		return (
 			<LineItems
+				label="Items with tax"
 				currency="MWK"
 				decimals={0}
 				taxRate={0.165}
@@ -37,7 +38,7 @@ export const lineItems = {
 		);
 	},
 	Empty() {
-		return <LineItems currency="MWK" decimals={0} className="w-full" />;
+		return <LineItems label="New items" currency="MWK" decimals={0} className="w-full" />;
 	},
 };
 

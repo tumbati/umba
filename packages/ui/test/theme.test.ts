@@ -62,6 +62,10 @@ describe.each(["light", "dark"] as const)("the %s theme", (theme) => {
 		expect(contrast(colour(ink, theme), colour(ground, theme))).toBeGreaterThanOrEqual(4.5);
 	});
 
+	it.each(["background", "card", "surface"])("keeps the focus outline visible on %s", (ground) => {
+		expect(contrast(colour("ring", theme), colour(ground, theme))).toBeGreaterThanOrEqual(3);
+	});
+
 	it.each([1, 2, 3, 4, 5, 6])("keeps chart colour %i visible on a card", (index) => {
 		expect(contrast(colour(`chart-${index}`, theme), colour("card", theme))).toBeGreaterThanOrEqual(3);
 	});

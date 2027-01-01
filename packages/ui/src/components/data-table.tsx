@@ -446,7 +446,7 @@ function Heading<Row>({
 					type="button"
 					onClick={() => onSort(column.key)}
 					className={cn(
-						"inline-flex items-center gap-1 rounded-sm transition-colors hover:text-foreground",
+						"-my-1 inline-flex items-center gap-1 rounded-sm py-1 transition-colors hover:text-foreground",
 						active && "text-foreground",
 						focusRing,
 					)}

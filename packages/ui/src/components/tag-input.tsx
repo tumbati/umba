@@ -122,7 +122,7 @@ export function TagInput({
 							disabled={disabled}
 							aria-label={`Remove ${entry}`}
 							onClick={() => remove(index)}
-							className={cn("flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground pointer-coarse:size-8", focusRing)}
+							className={cn("flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground pointer-coarse:size-8", focusRing)}
 						>
 							<X aria-hidden="true" className="size-3" />
 						</button>

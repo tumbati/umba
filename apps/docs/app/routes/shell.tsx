@@ -17,6 +17,7 @@ export default function Shell() {
 	return (
 		<AppShell
 			flush
+			navLabel="Documentation"
 			className="mx-auto max-w-[96rem] min-[96rem]:border-x"
 			brand={
 				<Link to="/" aria-label="Umba home">

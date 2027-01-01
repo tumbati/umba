@@ -23,11 +23,12 @@ type Leaflet = typeof import("leaflet");
 const markerSize = 28;
 
 const leafletTheme = cn(
+	"[&_:focus-visible]:outline-2! [&_:focus-visible]:-outline-offset-2! [&_:focus-visible]:outline-ring!",
 	"[&_.leaflet-container]:bg-muted! [&_.leaflet-container]:font-sans!",
 	"[&_.leaflet-bar]:border-border! [&_.leaflet-bar_a]:border-border! [&_.leaflet-bar_a]:bg-card! [&_.leaflet-bar_a]:text-foreground!",
 	"[&_.leaflet-popup-content-wrapper]:rounded-lg! [&_.leaflet-popup-content-wrapper]:bg-popover! [&_.leaflet-popup-content-wrapper]:text-popover-foreground! [&_.leaflet-popup-content-wrapper]:shadow-floating!",
 	"[&_.leaflet-popup-tip]:bg-popover! [&_.leaflet-popup-close-button]:text-muted-foreground!",
-	"[&_.leaflet-control-attribution]:bg-card! [&_.leaflet-control-attribution]:text-muted-foreground! [&_.leaflet-control-attribution_a]:text-foreground!",
+	"[&_.leaflet-control-attribution]:bg-card! [&_.leaflet-control-attribution]:text-muted-foreground! [&_.leaflet-control-attribution_a]:text-foreground! [&_.leaflet-control-attribution_a]:underline!",
 );
 
 async function loadLeaflet(): Promise<Leaflet> {

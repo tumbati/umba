@@ -1,7 +1,7 @@
 "use client";
 
 import { Printer } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Button } from "./button";
 import { cn } from "./cn";
 import { trayClass } from "./styles";
@@ -51,9 +51,15 @@ export function PrintLayout({
 	className?: string;
 	children: ReactNode;
 }) {
+	useEffect(() => {
+		const rule = document.createElement("style");
+		rule.textContent = `@page { size: ${size} ${orientation}; margin: 0; }`;
+		document.head.append(rule);
+		return () => rule.remove();
+	}, [size, orientation]);
+
 	return (
 		<section aria-label={title} className={cn(trayClass, "min-w-0 rounded-xl", className)}>
-			<style>{`@page { size: ${size} ${orientation}; margin: 0; }`}</style>
 			<div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
 				<h2 className="text-sm font-semibold tracking-tight">{title}</h2>
 				<div className="flex flex-wrap items-center gap-2">

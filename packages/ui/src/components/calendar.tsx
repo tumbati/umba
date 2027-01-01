@@ -1,7 +1,8 @@
 "use client";
 
+import { format } from "date-fns";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { DayPicker, type DayPickerProps } from "react-day-picker";
+import { DayPicker, type DayPickerProps, type Labels } from "react-day-picker";
 import { buttonClass } from "./button";
 import { cn } from "./cn";
 import { focusRing } from "./styles";
@@ -13,9 +14,12 @@ function Chevron({ orientation = "down" }: { orientation?: keyof typeof chevrons
 	return <Icon aria-hidden="true" className="size-4" />;
 }
 
+const nameDay: Labels["labelDayButton"] = (date, { today, selected }) =>
+	[today && "Today", format(date, "EEEE d MMMM yyyy"), selected && "selected"].filter(Boolean).join(", ");
+
 const stepClass = cn(buttonClass({ variant: "ghost", size: "sm", iconOnly: true }), "z-10");
 
-export function Calendar({ className, classNames, ...props }: DayPickerProps) {
+export function Calendar({ className, classNames, labels, ...props }: DayPickerProps) {
 	return (
 		<DayPicker
 			showOutsideDays
@@ -31,7 +35,7 @@ export function Calendar({ className, classNames, ...props }: DayPickerProps) {
 				caption_label: "inline-flex items-center gap-1 [&_svg]:size-3 [&_svg]:text-muted-foreground",
 				dropdowns: "flex items-center gap-1",
 				dropdown_root:
-					"relative rounded-md px-1.5 py-0.5 hover:bg-accent has-focus-visible:ring-3 has-focus-visible:ring-ring/30",
+					"relative rounded-md px-1.5 py-0.5 hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
 				dropdown: "absolute inset-0 cursor-pointer opacity-0",
 				month_grid: "border-collapse",
 				weekday: "size-9 text-xs font-medium text-muted-foreground",
@@ -50,6 +54,7 @@ export function Calendar({ className, classNames, ...props }: DayPickerProps) {
 				...classNames,
 			}}
 			components={{ Chevron }}
+			labels={{ labelDayButton: nameDay, ...labels }}
 			{...props}
 		/>
 	);

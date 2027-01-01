@@ -8,8 +8,17 @@ Changes to Umba, with the most recent first. `@tumbati/umba-ui` and `@tumbati/um
 
 - [Code and CodeBlock](https://umba.tumbati.com/components/code) have their own file, so `add code` copies them. They were part of the `copy` file before. Imports from the package stay the same.
 
+### Accessibility
+
+- The focus outline is solid and meets the contrast rule in every theme.
+- Windows high contrast mode shows every control. Switches, sliders, radio buttons, progress bars, selected tabs and the edges of buttons and panels were not visible before.
+- [OtpInput](https://umba.tumbati.com/components/otp-input) gives the `aria-label` to the first box, [DateRangePicker](https://umba.tumbati.com/components/date-picker) reads the selected range, and [TreeView](https://umba.tumbati.com/components/tree-view) reads the detail of each row.
+- Calendars, filters and lists of options have accessible names. `Popover` accepts a `label` for a popover without a title.
+- `AppShell` accepts a `navLabel`, and `embedded` for a preview inside another page.
+
 ### Fixes
 
+- [PrintLayout](https://umba.tumbati.com/components/print-layout) places its page size in the head of the document.
 - [NumberInput](https://umba.tumbati.com/components/number-input) shrinks to fit a narrow space, so the prices in [LineItems](https://umba.tumbati.com/components/line-items) stay on the screen on a phone.
 
 ## 0.1.0 (1 January 2027)

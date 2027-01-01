@@ -19,9 +19,9 @@ export function DocsSearch() {
 		<CommandPalette
 			placeholder="Search the documentation"
 			trigger={
-				<Button size="sm" aria-label="Search" className="font-normal text-muted-foreground sm:w-60 sm:justify-start">
+				<Button size="sm" aria-keyshortcuts="Control+K Meta+K" className="font-normal text-muted-foreground sm:w-60 sm:justify-start">
 					<Search aria-hidden="true" />
-					<span className="max-sm:hidden">Search</span>
+					<span className="max-sm:sr-only">Search</span>
 					<Kbd className="-mr-1 ml-auto max-sm:hidden">Ctrl K</Kbd>
 				</Button>
 			}

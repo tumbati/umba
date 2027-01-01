@@ -9,7 +9,7 @@ export function LinkGrid({ links }: { links: Page[] }) {
 					<Link
 						to={href}
 						prefetch="intent"
-						className="text-sm font-semibold tracking-tight outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring/30"
+						className="text-sm font-semibold tracking-tight after:absolute after:inset-0 after:rounded-xl outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
 					>
 						{title}
 					</Link>

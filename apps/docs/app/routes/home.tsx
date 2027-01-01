@@ -78,7 +78,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 				<div className={cn("grid justify-items-start gap-6 py-14 lg:py-24", gutter)}>
 					<Link
 						to="/docs/changelog"
-						className="inline-flex items-center gap-2 rounded-full bg-card py-1 pr-3 pl-1 text-ui shadow-raised outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/30"
+						className="inline-flex items-center gap-2 rounded-full bg-card py-1 pr-3 pl-1 text-ui shadow-raised transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>
 						<Badge tone="brand">New</Badge>
 						New components and example pages

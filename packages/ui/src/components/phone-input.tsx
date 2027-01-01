@@ -76,6 +76,7 @@ export function PhoneInput({
 				onValueChange={(next) => change(next, country)}
 				prefix={
 					<Popover
+						label="Countries"
 						open={open}
 						onOpenChange={(next) => {
 							setQuery("");
@@ -87,8 +88,8 @@ export function PhoneInput({
 							<button
 								type="button"
 								disabled={disabled}
-								aria-label={country ? `Country is ${country.name}` : "Choose a country"}
-								className="-ml-1.5 flex h-7 items-center gap-1.5 rounded-md px-1.5 text-foreground outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/30"
+								aria-label={country ? `Country is ${country.name}, ${country.dial_code}` : "Choose a country"}
+								className="-ml-1.5 flex h-7 items-center gap-1.5 rounded-md px-1.5 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 							>
 								<span aria-hidden="true">{country?.flag}</span>
 								{country?.dial_code}
