@@ -182,14 +182,18 @@ Every version is listed on the [releases page](https://github.com/tumbati/umba/r
 
 After version 1.0.0, changes that need an update to your code will increase the first number instead.
 
-Maintainers publish a version from the `master` branch.
+Every release is started by a maintainer. Merging a change does not publish it.
+
+On GitHub, open **Actions**, choose **Release**, then **Run workflow**, and select the kind of release. Select the practice option to run every check without publishing.
+
+The same release can be started from a computer, on the `master` branch.
 
 ```bash
 pnpm release minor --dry-run
 pnpm release minor
 ```
 
-The command runs every check, updates both packages and the changelog, publishes to npm and creates the GitHub release. If it stops before the end, run `pnpm release` to finish.
+Both run every check, update both packages and the changelog, publish to npm and create the GitHub release. If a release stops before the end, choose **finish a stopped release** on GitHub, or run `pnpm release`.
 
 ## About the project
 
