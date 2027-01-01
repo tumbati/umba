@@ -5,6 +5,7 @@
 	"buildCommand": "pnpm build && VITE_SITE_URL=https://umba.tumbati.com pnpm build:docs",
 	"outputDirectory": "apps/docs/build/client",
 	"trailingSlash": false,
+	"redirects": [{ "source": "/social.png", "destination": "/social/home.png", "permanent": true }],
 	"headers": [
 		{
 			"source": "/assets/(.*)",
