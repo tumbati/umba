@@ -1,107 +1,172 @@
-<img src="apps/docs/public/brand/umba-logo-light.svg#gh-light-mode-only" alt="Umba" height="40">
-<img src="apps/docs/public/brand/umba-logo-dark.svg#gh-dark-mode-only" alt="Umba" height="40">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/docs/public/brand/umba-logo-dark.svg">
+    <img src="apps/docs/public/brand/umba-logo-light.svg" alt="Umba" height="56">
+  </picture>
+</p>
 
-# Umba
+<p align="center">
+  Accessible React components for Tailwind CSS.<br>
+  Copy one into your project, or install them all.
+</p>
 
-Umba is an open source set of accessible React components for Tailwind CSS. Copy one component into an existing project, or install them all.
+<p align="center">
+  <a href="LICENSE">MIT licence</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#theming">Theming</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
-Each component is a single import. For example, `Dialog` accepts its trigger, title and buttons, and `Menu` accepts a list of items.
+Umba is an open source design system for building web applications with React. It covers the everyday controls, such as buttons, forms and dialogs, and the larger parts that business applications need, such as data tables, invoices, file imports, permissions and change history.
 
-## Setup
+You own the code you copy. Use the components as they are, adjust them through the theme, or edit their source.
 
-The package needs React 19 and Tailwind CSS 4.2 or later.
+## Features
 
-```bash
-pnpm add @tumbati/umba-ui
-```
+- **Install only what you need.** One command adds a single component to an existing project, with the files and packages it uses.
+- **Every Tailwind CSS colour.** Choose from 26 colours in 11 shades, nine sets of greys and five corner sizes, for a whole page or a single component.
+- **Light and dark themes.** Both are included, and automated tests check the contrast of text.
+- **Accessible behaviour.** Keyboard interaction and focus are built on [Base UI](https://base-ui.com).
+- **Simple imports.** `Dialog` accepts its trigger, title and buttons, and `Menu` accepts a list of items. There are few parts to assemble.
+- **Native forms.** Form controls submit their values with a standard HTML form.
+- **Any router.** Components that navigate accept a link element from the router you use.
 
-```css
-@import "tailwindcss";
-@import "@tumbati/umba-ui/styles.css";
-```
+## Quick start
 
-```tsx
-import { Button, Dialog, DialogClose, Field, Input } from "@tumbati/umba-ui";
+Umba needs React 19 and Tailwind CSS 4.2 or later.
 
-<Dialog
-  trigger={<Button variant="primary">Add a car</Button>}
-  title="Add a car"
-  form={<form action={addCar} />}
-  footer={
-    <>
-      <DialogClose />
-      <Button type="submit" variant="primary">Add car</Button>
-    </>
-  }
->
-  <Field label="Name" required>
-    <Input name="name" required />
-  </Field>
-</Dialog>;
-```
+> [!NOTE]
+> The packages are not on npm yet. Until the first release, [run Umba from source](#run-from-source).
 
-Place `ThemeScript` in the document head to keep the chosen theme between visits, and place `Toaster` once at the end of the body to show toasts.
+### Add a component to a project
 
-`PhoneInput` and `CountrySelect` have their own entry points, `@tumbati/umba-ui/phone-input` and `@tumbati/umba-ui/country-select`. They need `@tumbati/countries-metadata`, and the phone input also needs `libphonenumber-js`.
-
-`QrCode` and `QrScanner` also have their own entry points. `@tumbati/umba-ui/qr-code` needs `uqr`, and `@tumbati/umba-ui/qr-scanner` needs `jsqr`.
-
-`MapView` is at `@tumbati/umba-ui/map-view`. It needs `leaflet`, its stylesheet `leaflet/dist/leaflet.css`, and the address of a map tile provider.
-
-## Links
-
-Components that navigate accept a link element from any router.
-
-```tsx
-<Button render={<Link href="/cars" />}>Cars</Button>
-```
-
-## Copied components
-
-A project can install only the components it needs instead of the whole package. The command line tool copies their source code, where it can be changed freely, and installs the packages they require.
+Run this command from the folder that contains `package.json`.
 
 ```bash
 npx @tumbati/umba add button
 ```
 
-The command works in an existing project. It copies the button and the files it uses, imports the theme in the stylesheet that imports Tailwind CSS, installs the required packages and records the locations in `umba.json`. Add `--dry-run` to see the changes first.
+The command copies the button and the files it uses, imports the theme in your main stylesheet and installs the required packages. Existing files are kept. Add `--dry-run` to see the changes first.
 
-## Theme
+```tsx
+import { Button } from "./components/ui/button";
 
-Colours, corners and shadows are CSS variables in `packages/ui/src/styles.css`. Primary actions are black in light mode and white in dark mode. Tumbati green identifies the focused element and selected items. A project can override any variable in its own stylesheet.
-
-Import `@tumbati/umba-ui/themes.css` to use any Tailwind CSS colour. The attributes work on the `html` element or on a single component.
-
-```html
-<html data-accent="violet" data-shade="600" data-neutral="slate" data-primary="accent" data-radius="large">
+<Button variant="primary">Save changes</Button>;
 ```
 
-`ThemePicker` lets users choose these options themselves.
+Run `npx @tumbati/umba list` to see every component.
 
-The theme follows the device by default. Setting `data-theme` to `light` or `dark` on the `html` element fixes it.
+### Install the whole package
 
-## Publishing the documentation
-
-Set the public address of the site when building it. Canonical addresses, share images and the sitemap need it, and are left out without it.
+Use the package when a project needs most of the components and should receive updates.
 
 ```bash
-VITE_SITE_URL=https://your-domain.example pnpm build:docs
+npm install @tumbati/umba-ui
 ```
 
-## Development
+```css
+@import "tailwindcss";
+@import "@tumbati/umba-ui/styles.css";
+@import "@tumbati/umba-ui/themes.css";
+```
+
+```tsx
+import { Button } from "@tumbati/umba-ui";
+```
+
+Some components need an additional package, so they have their own entry points.
+
+| Import from `@tumbati/umba-ui` | Also install |
+| --- | --- |
+| `/phone-input` | `@tumbati/countries-metadata` and `libphonenumber-js` |
+| `/country-select` | `@tumbati/countries-metadata` |
+| `/qr-code` | `uqr` |
+| `/qr-scanner` | `jsqr` |
+| `/map-view` | `leaflet` |
+
+### Run from source
+
+```bash
+git clone https://github.com/tumbati/umba.git
+cd umba
+pnpm install
+pnpm build
+node packages/cli/dist/index.js add button --cwd ../my-app
+```
+
+Replace `../my-app` with the path to your project.
+
+## Components
+
+| Group | Examples |
+| --- | --- |
+| Actions | Button, menu, segmented control, copy |
+| Forms | Field, select, combobox, date picker, file upload, form wizard, signature pad |
+| Overlays | Dialog, sheet, popover, tooltip, toast, command palette |
+| Data | Data table, charts, stat, card, timeline, tree view |
+| Records and workflows | Scheduler, board, print layout, import wizard, QR codes, permission table, map view |
+| Navigation | App shell, tabs, breadcrumbs, steps, pagination |
+| Feedback | Alert, banner, notifications, progress, empty state |
+
+The documentation has a page for each component, with live examples, source code and props. It also includes complete example pages. Run `pnpm dev` to open it on your computer.
+
+## Theming
+
+Set attributes on the `html` element to change the whole application, or on one component to change only that component.
+
+```html
+<html data-accent="violet" data-neutral="slate" data-radius="large">
+```
+
+```tsx
+<Button variant="primary" data-primary="accent" data-accent="rose">
+  Book a delivery
+</Button>
+```
+
+Every colour, corner and shadow is a CSS variable that you can override. `ThemePicker` lets the users of your application choose their own theme.
+
+## Contributing
+
+Contributions are welcome, from corrections to new components.
+
+- **Report a problem or suggest a component** by opening an [issue](https://github.com/tumbati/umba/issues). For a problem, include the steps that cause it.
+- **Propose a change** with a pull request. For a new component or a large change, open an issue first so that the approach can be agreed.
+
+To work on Umba, install [pnpm](https://pnpm.io) and run these commands.
 
 ```bash
 pnpm install
 pnpm build
 pnpm dev
-pnpm typecheck
-pnpm test
 ```
 
-The documentation reads the built package, so run `pnpm build` after changing a component.
+The documentation reads the built package, so run `pnpm build` again after changing a component. Before opening a pull request, check that these commands pass.
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm build:docs
+```
 
 | Folder | Contents |
 | --- | --- |
 | `packages/ui` | The components and the theme |
 | `packages/cli` | The command line tool |
-| `apps/docs` | The documentation, with interactive component examples |
+| `apps/docs` | The documentation and example pages |
+
+To publish the documentation, set its public address at build time. Canonical addresses, the sitemap and share images need it.
+
+```bash
+VITE_SITE_URL=https://your-domain.example pnpm build:docs
+```
+
+## About the project
+
+Umba is created and maintained by [Tumbati](https://github.com/tumbati). We build several products that need the same custom components, so we brought them together in one design system and use it across our own projects. We share it so that other teams can use it, adapt it and help to improve it.
+
+The name comes from the Swahili word *umba*, which means to create or to shape.
+
+## Licence
+
+Umba is available under the [MIT licence](LICENSE). You can use it in personal and commercial projects.
