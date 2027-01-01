@@ -164,7 +164,7 @@ VITE_SITE_URL=https://your-domain.example pnpm build:docs
 
 Umba is created and maintained by [Tumbati](https://github.com/tumbati). We build several products that need the same custom components, so we brought them together in one design system and use it across our own projects. We share it so that other teams can use it, adapt it and help to improve it.
 
-The name comes from the Swahili word *umba*, which means to create or to shape.
+The name comes from the Swahili/Tumbuka/Chewa word *umba*, which means to create or to shape.
 
 ## Licence
 
