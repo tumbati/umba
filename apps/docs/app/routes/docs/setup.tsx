@@ -1,9 +1,10 @@
 import { Link, data } from "react-router";
 import { DocsPage } from "~/docs-page";
+import type { Code } from "~/lib/example-source";
 import { exampleFor, type Framework, frameworks } from "~/lib/frameworks";
 import { guideAt } from "~/lib/pages";
 import { metaFor } from "~/lib/site";
-import { type Code, snippets } from "~/lib/source.server";
+import { snippets } from "~/lib/source.server";
 import { StepList } from "~/page";
 import { PackageCommand, SnippetBlock } from "~/snippet";
 import type { Route } from "./+types/setup";

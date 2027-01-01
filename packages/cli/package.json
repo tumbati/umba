@@ -2,7 +2,16 @@
 	"name": "@tumbati/umba",
 	"version": "0.1.0",
 	"description": "Adds the source code of Umba React components to a project with one command.",
-	"keywords": ["react", "react-components", "cli", "tailwindcss", "design-system", "component-library", "umba"],
+	"keywords": [
+		"react",
+		"react-components",
+		"cli",
+		"mcp",
+		"tailwindcss",
+		"design-system",
+		"component-library",
+		"umba"
+	],
 	"homepage": "https://umba.tumbati.com/docs/cli",
 	"bugs": "https://github.com/tumbati/umba/issues",
 	"license": "MIT",
@@ -19,14 +28,21 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "tsdown",
+		"build": "tsdown --config-loader unrun",
 		"typecheck": "tsc --noEmit",
-		"test": "tsdown && node --test"
+		"test": "pnpm build && node --test"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/server": "^2.6.0",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
+		"@modelcontextprotocol/client": "^2.6.0",
+		"@tumbati/umba-ui": "workspace:*",
 		"@types/node": "^22",
 		"tsdown": "^0.23.13",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"unrun": "^0.3.1"
 	},
 	"engines": {
 		"node": ">=20"

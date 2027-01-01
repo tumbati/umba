@@ -26,6 +26,7 @@ pnpm release      # publishes both packages and creates the GitHub release
 - `apps/docs/app/lib/site.ts` holds the metadata for search engines. Pages set `searchTitle` and `summary` in `pages.ts`. `VITE_SITE_URL` gives the public address at build time.
 - `apps/docs/share-images.ts` draws the picture that social networks show for each page, from the title and description of the page, when the site is built with `VITE_SITE_URL`.
 - The Manual tab on component pages follows imports with `packages/cli/src/modules.ts`, the same code that the command line tool uses.
+- `apps/docs/app/lib/reference.ts` describes the components, frameworks and theme as text. The command line tool saves it at build time for its MCP server, and `apps/docs/text-pages.ts` writes it as the `.md` version of each page.
 - `apps/docs/app/screens` holds whole example pages. `apps/docs/app/lib/screens.ts` lists them, and each is served on its own at `/examples/<slug>` and previewed with its source at `/examples`.
 - `apps/docs/public/samples` holds the drawings and sample documents the examples use.
 - The props tables are read from the component source at build time, so a comment on a prop appears on the site.

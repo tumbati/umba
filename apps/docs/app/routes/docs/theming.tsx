@@ -111,7 +111,11 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 					id: "try-it",
 					title: "Theme editor",
 					description: "Choose the options to change this site, then copy the attributes into your project.",
-					body: <ThemeStudio />,
+					body: (
+						<div data-visual>
+							<ThemeStudio />
+						</div>
+					),
 				},
 				{
 					id: "colours",
@@ -122,7 +126,9 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 							<SnippetBlock snippet={code.install} title="app.css" />
 							<SnippetBlock snippet={code.choose} title="index.html" />
 							<OptionTable />
-							<ColourChart />
+							<div data-visual className="min-w-0">
+								<ColourChart />
+							</div>
 						</div>
 					),
 				},

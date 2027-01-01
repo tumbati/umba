@@ -18,6 +18,7 @@ export default [
 				route("theming", "routes/docs/theming.tsx"),
 				route("foundations", "routes/docs/foundations.tsx"),
 				route("cli", "routes/docs/cli.tsx"),
+				route("ai", "routes/docs/ai.tsx"),
 				route("typeset", "routes/docs/typeset.tsx"),
 				route("changelog", "routes/docs/changelog.tsx"),
 			]),
