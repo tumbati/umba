@@ -69,6 +69,7 @@ export * from "./components/tag-input";
 export * from "./components/text-link";
 export * from "./components/textarea";
 export * from "./components/theme";
+export * from "./components/theme-picker";
 export * from "./components/time-picker";
 export * from "./components/timeline";
 export * from "./components/toast";

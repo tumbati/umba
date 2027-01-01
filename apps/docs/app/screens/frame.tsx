@@ -1,4 +1,4 @@
-import { AppShell, Avatar, Notifications, ThemeSwitch } from "@tumbati/umba-ui";
+import { AppShell, Avatar, Notifications, ThemePicker, ThemeSwitch } from "@tumbati/umba-ui";
 import { Car, CreditCard, FileText, LogIn, Settings } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link, useLocation } from "react-router";
@@ -38,6 +38,7 @@ export function Frame({ children }: { children: ReactNode }) {
 			header={
 				<div className="ml-auto flex items-center gap-3">
 					<Notifications items={items} onReadAll={() => setItems(items.map((item) => ({ ...item, unread: false })))} />
+					<ThemePicker />
 					<ThemeSwitch />
 				</div>
 			}

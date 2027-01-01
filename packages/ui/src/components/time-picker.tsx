@@ -139,7 +139,7 @@ export function TimePicker({
 									<Autocomplete.Item
 										key={time}
 										value={time}
-										className={cn(optionClass, "tabular-nums", readTime(time) === current && "font-medium text-selected")}
+										className={cn(optionClass, "tabular-nums", readTime(time) === current && "font-medium text-selected-strong")}
 									>
 										{time}
 									</Autocomplete.Item>

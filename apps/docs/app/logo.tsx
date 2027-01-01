@@ -1,16 +1,16 @@
 function Mark() {
 	return (
 		<>
-			<rect width="20" height="20" rx="6" className="fill-brand" />
-			<path d="M6 6v4a4 4 0 0 0 8 0V6" fill="none" strokeWidth="2.25" strokeLinecap="round" className="stroke-brand-foreground" />
+			<path d="M0 0h6.5v9a2.5 2.5 0 0 0 5 0H18a9 9 0 0 1-18 0z" fill="currentColor" />
+			<path d="M11.5 0H18v6.5h-6.5z" className="fill-brand" />
 		</>
 	);
 }
 
 export function Logo() {
 	return (
-		<span className="flex items-center gap-2 text-sm font-semibold tracking-tight">
-			<svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+		<span className="flex items-center gap-2 text-base font-semibold tracking-[-0.04em]">
+			<svg viewBox="0 0 18 18" aria-hidden="true" className="size-4.5">
 				<Mark />
 			</svg>
 			Umba
@@ -18,27 +18,25 @@ export function Logo() {
 	);
 }
 
-const guides = [0, 6, 10, 14, 20];
+const columns = [0, 6.5, 11.5, 18];
+const rows = [0, 6.5, 9, 18];
 
 export function LogoDrawing({ className }: { className?: string }) {
 	return (
-		<svg viewBox="-14 -9 48 38" aria-hidden="true" className={className}>
+		<svg viewBox="-15 -10 48 38" aria-hidden="true" className={className}>
 			<defs>
 				<radialGradient id="drawing-fade">
 					<stop offset="45%" stopColor="white" />
 					<stop offset="100%" stopColor="black" />
 				</radialGradient>
 				<mask id="drawing-mask">
-					<rect x="-14" y="-9" width="48" height="38" fill="url(#drawing-fade)" />
+					<rect x="-15" y="-10" width="48" height="38" fill="url(#drawing-fade)" />
 				</mask>
 			</defs>
 			<g mask="url(#drawing-mask)" fill="none" strokeWidth="0.1" strokeDasharray="0.5 0.4" className="stroke-border-strong">
-				{guides.map((at) => (
-					<path key={at} d={`M${at} -9v38M-14 ${at}h48`} />
-				))}
-				<path d="M-9 -9l38 38M29 -9l-38 38" />
-				<circle cx="10" cy="10" r="10" />
-				<circle cx="10" cy="10" r="14.14" />
+				<path d={columns.map((x) => `M${x} -10v38`).join("") + rows.map((y) => `M-15 ${y}h48`).join("")} />
+				<circle cx="9" cy="9" r="9" />
+				<circle cx="9" cy="9" r="12.73" />
 			</g>
 			<Mark />
 		</svg>

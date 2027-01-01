@@ -161,7 +161,7 @@ function SelectItem({ option }: { option: Option }) {
 			<OptionBody option={option}>
 				<SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
 			</OptionBody>
-			<SelectPrimitive.ItemIndicator className="absolute right-2.5 text-selected">
+			<SelectPrimitive.ItemIndicator className="absolute right-2.5 text-selected-strong">
 				<Check aria-hidden="true" className="size-3.5" />
 			</SelectPrimitive.ItemIndicator>
 		</SelectPrimitive.Item>

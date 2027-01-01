@@ -1,6 +1,8 @@
-import { ThemeSwitch, Typeset } from "@tumbati/umba-ui";
+import { accents, ThemeSwitch, Typeset } from "@tumbati/umba-ui";
+import { Link } from "react-router";
 import { DocsPage } from "~/docs-page";
-import { guideAt, metaFor } from "~/lib/pages";
+import { guideAt } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 import { snippets } from "~/lib/source.server";
 import { readTokens, type Token } from "~/lib/theme.server";
 import { SnippetBlock } from "~/snippet";
@@ -15,6 +17,21 @@ export async function loader() {
 	return {
 		tokens: readTokens(),
 		code: await snippets({
+			install: ["css", `@import "tailwindcss";\n@import "@tumbati/umba-ui/styles.css";\n@import "@tumbati/umba-ui/themes.css";`],
+			choose: ["html", `<html data-accent="violet" data-neutral="slate" data-radius="large">`],
+			single: [
+				"tsx",
+				`<Button variant="primary" data-primary="accent" data-accent="violet">
+  Save changes
+</Button>
+
+<Card data-accent="amber" data-shade="500" title="Delivery">
+  <Progress label="Customs clearance" value={72} />
+</Card>`,
+			],
+			own: ["css", `:root {\n  --tint-light: #1d3557;\n  --tint-dark: #a8c5e6;\n}`],
+			picker: ["tsx", `import { ThemePicker } from "@tumbati/umba-ui";\n\n<ThemePicker />`],
+			style: ["tsx", `<Button className="rounded-full px-6 font-semibold">Save changes</Button>`],
 			pair: ["tsx", `<div className="bg-primary text-primary-foreground">Saved</div>`],
 			override: [
 				"css",
@@ -75,6 +92,7 @@ const purposes: Record<string, string> = {
 	field: "Form field backgrounds.",
 	selected: "Selection, focus and progress.",
 	"selected-foreground": "The tick on a selected control.",
+	"selected-strong": "Coloured text, icons and the focus ring.",
 	"selected-muted": "Selected rows and cards.",
 	success: "Success messages and statuses.",
 	warning: "Warnings.",
@@ -91,8 +109,51 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 				{
 					id: "try-it",
 					title: "Theme editor",
-					description: "Choose a selection colour and a corner size, then copy the CSS into your stylesheet.",
+					description: "Choose the options to change this site, then copy the attributes into your project.",
 					body: <ThemeStudio />,
+				},
+				{
+					id: "colours",
+					title: "Colours and shades",
+					description: "The themes.css stylesheet contains every Tailwind CSS colour. Import it after the theme, then set attributes on the html element.",
+					body: (
+						<div className="grid min-w-0 grid-cols-1 gap-4">
+							<SnippetBlock snippet={code.install} title="app.css" />
+							<SnippetBlock snippet={code.choose} title="index.html" />
+							<OptionTable />
+							<ColourChart />
+						</div>
+					),
+				},
+				{
+					id: "single-component",
+					title: "Change a single component",
+					body: (
+						<Typeset className="max-w-2xl">
+							<p>The same attributes can be set on any component or section, and apply to everything inside it.</p>
+							<SnippetBlock snippet={code.single} />
+							<p>
+								Every component also accepts a <code>className</code>, and its classes replace the default ones. Menus and dialogs
+								open at the end of the page, so they use the colours of the page.
+							</p>
+							<SnippetBlock snippet={code.style} />
+							<p>
+								To change the structure or behaviour of a component, <Link to="/docs/cli">copy its source code</Link> into the project.
+							</p>
+						</Typeset>
+					),
+				},
+				{
+					id: "picker",
+					title: "Let users choose",
+					description: "ThemePicker displays the options in a menu. The choice is saved and applied on the next visit by the theme script.",
+					body: <SnippetBlock snippet={code.picker} />,
+				},
+				{
+					id: "own-colour",
+					title: "Use your own colour",
+					description: "Set one colour for the light theme and one for the dark theme, after importing themes.css. Text on the colour becomes black or white automatically.",
+					body: <SnippetBlock snippet={code.own} title="app.css" />,
 				},
 				{
 					id: "how-it-works",
@@ -176,6 +237,62 @@ export default function Theming({ loaderData: { tokens, code } }: Route.Componen
 				},
 			]}
 		/>
+	);
+}
+
+const attributes = [
+	{ name: "data-accent", text: "The colour of selected items and focus, such as violet or rose." },
+	{ name: "data-shade", text: "The shade of solid colour, from 50 to 950. A readable shade is chosen when it is omitted." },
+	{ name: "data-neutral", text: "The greys of pages, panels and text, such as slate, stone or mist." },
+	{ name: "data-primary", text: "Set it to accent to display primary buttons in the accent colour." },
+	{ name: "data-radius", text: "The corner size. Use none, small, medium, large or full." },
+];
+
+function OptionTable() {
+	return (
+		<dl className="divide-y border-y text-sm">
+			{attributes.map(({ name, text }) => (
+				<div key={name} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[12rem_minmax(0,1fr)]">
+					<dt className="font-mono text-ui font-medium">{name}</dt>
+					<dd className="text-muted-foreground">{text}</dd>
+				</div>
+			))}
+		</dl>
+	);
+}
+
+const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+function ColourChart() {
+	return (
+		<div className="relative overflow-x-auto rounded-xl bg-card p-4 shadow-raised">
+			<table aria-label="Accent colours" className="w-full border-separate border-spacing-1 text-xs">
+				<thead className="text-muted-foreground">
+					<tr>
+						<th scope="col" className="text-left font-medium">
+							Name
+						</th>
+						{steps.map((step) => (
+							<th key={step} scope="col" className="min-w-9 font-medium tabular-nums">
+								{step}
+							</th>
+						))}
+					</tr>
+				</thead>
+				<tbody>
+					{accents.map((accent) => (
+						<tr key={accent} data-accent={accent}>
+							<th scope="row" className="pr-3 text-left font-mono font-normal">
+								{accent}
+							</th>
+							{steps.map((step) => (
+								<td key={step} className="h-7 rounded-sm" style={{ background: `var(--tint-${step})` }} />
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 	);
 }
 

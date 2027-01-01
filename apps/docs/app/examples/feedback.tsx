@@ -24,6 +24,8 @@ import {
 	Spinner,
 	Steps,
 	Tabs,
+	ThemeControls,
+	ThemePicker,
 	ThemeSwitch,
 	Typeset,
 } from "@tumbati/umba-ui";
@@ -238,6 +240,27 @@ export const typography = {
 export const theme = {
 	Switch() {
 		return <ThemeSwitch size="md" />;
+	},
+	Picker() {
+		return <ThemePicker />;
+	},
+	Controls() {
+		return <ThemeControls className="w-full max-w-sm" />;
+	},
+	SingleComponent() {
+		return (
+			<>
+				<Button variant="primary" data-primary="accent" data-accent="violet">
+					Save changes
+				</Button>
+				<Button variant="primary" data-primary="accent" data-accent="amber" data-shade="400">
+					Add to favourites
+				</Button>
+				<Button variant="primary" data-primary="accent" data-accent="rose" data-radius="full">
+					Book a delivery
+				</Button>
+			</>
+		);
 	},
 };
 

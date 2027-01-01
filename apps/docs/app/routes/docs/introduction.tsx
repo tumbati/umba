@@ -2,7 +2,8 @@ import { Accordion, Typeset } from "@tumbati/umba-ui";
 import { Blocks, Keyboard, Link2, MoonStar, PackageOpen, TextCursorInput } from "lucide-react";
 import { DocsPage } from "~/docs-page";
 import { dialog } from "~/examples/overlays";
-import { componentsPage, guideAt, metaFor } from "~/lib/pages";
+import { componentsPage, guideAt } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 import { snippets } from "~/lib/source.server";
 import { LinkGrid } from "~/link-grid";
 import { SnippetBlock } from "~/snippet";
@@ -79,8 +80,8 @@ export default function Introduction({ loaderData }: Route.ComponentProps) {
 					body: (
 						<Typeset className="max-w-2xl">
 							<p>
-								Umba is the Tumbati design system. It provides React components that share one theme, so that Tumbati
-								products look and behave consistently.
+								Umba is an open source design system by Tumbati. It provides React components that share one theme, so
+								that every part of an application looks and behaves consistently.
 							</p>
 							<p>
 								Each component is a single import. For example, <code>Dialog</code> accepts its trigger, title, content and

@@ -1,4 +1,4 @@
-import { Badge, Button, CopyField, cn } from "@tumbati/umba-ui";
+import { accents, Badge, Button, CopyField, cn } from "@tumbati/umba-ui";
 import { ArrowRight, Contrast, Database, Hand, Keyboard, Link2, TextCursorInput } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -9,6 +9,7 @@ import { SiteFrame } from "~/landing/site-frame";
 import { Wall } from "~/landing/wall";
 import { entries } from "~/lib/catalog";
 import { screens } from "~/lib/screens";
+import { homeMeta } from "~/lib/site";
 import { snippets } from "~/lib/source.server";
 import { LogoDrawing } from "~/logo";
 import { gutter } from "~/page";
@@ -17,6 +18,8 @@ import { ThemeStudio } from "~/theme-studio";
 import type { Route } from "./+types/home";
 
 const install = "pnpm add @tumbati/umba-ui";
+
+export const meta = homeMeta;
 
 export const loader = () =>
 	snippets({
@@ -49,7 +52,7 @@ export const loader = () =>
 const facts = [
 	{ figure: String(entries.length), text: "component pages with code and props" },
 	{ figure: String(screens.length), text: "example pages with source code" },
-	{ figure: "2", text: "colour themes, light and dark" },
+	{ figure: String(accents.length - 1), text: "Tailwind CSS colours, each with 11 shades" },
 	{ figure: "4.5:1", text: "minimum text contrast, checked by automated tests" },
 ];
 
@@ -82,10 +85,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 						<ArrowRight aria-hidden="true" className="size-3.5 text-muted-foreground" />
 					</Link>
 					<h1 className="text-5xl leading-[1.02] font-medium tracking-[-0.06em] text-balance sm:text-6xl xl:text-7xl">
-						The design system for Tumbati products
+						React components for Tailwind CSS
 					</h1>
 					<p className="max-w-lg text-lg text-pretty text-muted-foreground">
-						React components that share one theme, with keyboard support and light and dark colours.
+						Umba is an open source design system. Copy a single component into an existing project, or install them all, and use any Tailwind CSS colour.
 					</p>
 					<div className="flex w-full flex-wrap items-center gap-3">
 						<Button variant="primary" render={<Link to="/docs/installation" prefetch="intent" />}>
@@ -131,7 +134,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
 			<Band
 				title="Theme editor"
-				text="Choose a selection colour and a corner size, then copy the generated CSS."
+				text="Choose a colour, shade, greys and corner size. The whole site changes, and the attributes can be copied into a project."
 				link={{ label: "Read the theming guide", href: "/docs/theming" }}
 			>
 				<ThemeStudio />

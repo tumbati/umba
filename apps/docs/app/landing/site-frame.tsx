@@ -1,9 +1,10 @@
-import { cn, IconButton, SideNav, Sheet, ThemeSwitch } from "@tumbati/umba-ui";
+import { cn, IconButton, SideNav, Sheet, ThemePicker, ThemeSwitch } from "@tumbati/umba-ui";
 import { Menu } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 import { catalog } from "../lib/catalog";
 import { componentsPage, examplesPage, guideAt, guides } from "../lib/pages";
+import { GitHubLink } from "../github-link";
 import { Logo } from "../logo";
 import { gutter } from "../page";
 import { DocsSearch } from "../search";
@@ -53,8 +54,12 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 				</nav>
 				<div className="ml-auto flex items-center gap-3">
 					<DocsSearch />
-					<div className="max-sm:hidden">
-						<ThemeSwitch />
+					<div className="flex items-center gap-1.5">
+						<GitHubLink />
+						<ThemePicker />
+						<div className="max-sm:hidden">
+							<ThemeSwitch />
+						</div>
 					</div>
 				</div>
 			</header>
@@ -96,7 +101,7 @@ function Footer() {
 				<div className="sm:hidden">
 					<ThemeSwitch />
 				</div>
-				<p>The Tumbati design system</p>
+				<p>An open source design system by Tumbati</p>
 			</div>
 		</footer>
 	);

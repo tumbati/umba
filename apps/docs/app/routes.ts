@@ -1,13 +1,20 @@
 import { index, layout, prefix, type RouteConfig, route } from "@react-router/dev/routes";
+import { siteAddress } from "./lib/site";
 
 export default [
 	index("routes/home.tsx"),
+	route("robots.txt", "routes/files/robots.ts"),
+	...(siteAddress ? [route("sitemap.xml", "routes/files/sitemap.ts")] : []),
+	route("llms.txt", "routes/files/llms.ts"),
+	route("site.webmanifest", "routes/files/manifest.ts"),
 	layout("routes/boundary.tsx", { id: "screen" }, [route("examples/:slug", "routes/screen.tsx")]),
 	layout("routes/shell.tsx", [
 		layout("routes/boundary.tsx", [
 			...prefix("docs", [
 				index("routes/docs/introduction.tsx"),
 				route("installation", "routes/docs/installation.tsx"),
+				route("installation/manual", "routes/docs/manual.tsx"),
+				route("installation/:framework", "routes/docs/setup.tsx"),
 				route("theming", "routes/docs/theming.tsx"),
 				route("foundations", "routes/docs/foundations.tsx"),
 				route("cli", "routes/docs/cli.tsx"),

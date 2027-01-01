@@ -1,4 +1,5 @@
 @import "tailwindcss";
 @import "@tumbati/umba-ui/styles.css";
+@import "@tumbati/umba-ui/themes.css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";

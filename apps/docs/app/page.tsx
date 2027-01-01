@@ -1,4 +1,4 @@
-import { cn } from "@tumbati/umba-ui";
+import { cn, Typeset } from "@tumbati/umba-ui";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -37,6 +37,25 @@ export function PageSection({
 			</div>
 			{children}
 		</section>
+	);
+}
+
+export function StepList({ steps }: { steps: { title: string; body: ReactNode }[] }) {
+	return (
+		<ol className="grid min-w-0 max-w-3xl grid-cols-1">
+			{steps.map(({ title, body }, index) => (
+				<li key={title} className="group/step grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4">
+					<div aria-hidden="true" className="flex flex-col items-center gap-2">
+						<span className="flex size-7 items-center justify-center rounded-full bg-card text-xs font-medium shadow-raised">{index + 1}</span>
+						<span className="w-px flex-1 bg-border group-last/step:hidden" />
+					</div>
+					<div className="grid min-w-0 grid-cols-1 gap-4 pb-10 group-last/step:pb-0">
+						<h3 className="pt-0.5 font-semibold tracking-tight">{title}</h3>
+						<Typeset size="sm">{body}</Typeset>
+					</div>
+				</li>
+			))}
+		</ol>
 	);
 }
 

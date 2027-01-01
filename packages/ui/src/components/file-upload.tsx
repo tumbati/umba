@@ -143,7 +143,7 @@ export function FileUpload({
 					focusRing,
 				)}
 			>
-				<Upload aria-hidden="true" className={cn("mb-1.5 size-5 text-muted-foreground", dragging && "text-selected")} />
+				<Upload aria-hidden="true" className={cn("mb-1.5 size-5 text-muted-foreground", dragging && "text-selected-strong")} />
 				<span className="text-sm font-medium">
 					{dragging ? `Release to add ${multiple ? "the files" : "the file"}` : `Drop ${multiple ? "files" : "a file"} here or click to browse`}
 				</span>

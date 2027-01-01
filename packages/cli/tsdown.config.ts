@@ -8,6 +8,7 @@ export default defineConfig({
 	outExtensions: () => ({ js: ".js" }),
 	copy: [
 		{ from: "../ui/src/components/*", to: "dist/source" },
-		{ from: "../ui/src/styles.css", to: "dist/source" },
+		{ from: "../ui/src/*.css", to: "dist/source" },
+		{ from: "../ui/package.json", to: "dist/source" },
 	],
 });

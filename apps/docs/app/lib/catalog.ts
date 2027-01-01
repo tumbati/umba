@@ -112,7 +112,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("feedback", "progress", "Progress and loading", "Shows that a task or page is loading, or how much has been completed.", "progress", "spinner", "skeleton"),
 			entry("feedback", "typography", "Keys, code and separators", "Displays keyboard shortcuts, code and dividing lines.", "kbd", "copy", "separator"),
 			entry("feedback", "typeset", "Typeset", "Styles rendered Markdown and other plain HTML."),
-			entry("feedback", "theme", "Theme", "Switches between the light, dark and system themes."),
+			entry("feedback", "theme", "Theme", "Switches between light and dark, and changes the colours, greys and corners.", "theme", "theme-picker"),
 		],
 	},
 ];

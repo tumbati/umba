@@ -2,10 +2,10 @@ import { Button, CommandPalette, Kbd } from "@tumbati/umba-ui";
 import { Search } from "lucide-react";
 import { useNavigate } from "react-router";
 import { catalog } from "./lib/catalog";
-import { componentsPage, examplesPage, guides } from "./lib/pages";
+import { componentsPage, examplesPage, guides, setupGuides } from "./lib/pages";
 
 const groups = [
-	{ label: "Guides", items: [...guides, examplesPage, componentsPage] },
+	{ label: "Guides", items: [...guides, ...setupGuides, examplesPage, componentsPage] },
 	...catalog.map(({ label, entries }) => ({
 		label,
 		items: entries.map(({ slug, title, description }) => ({ title, description, href: `/components/${slug}` })),

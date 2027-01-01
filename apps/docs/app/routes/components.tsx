@@ -1,6 +1,7 @@
 import { DocsPage } from "~/docs-page";
 import { catalog } from "~/lib/catalog";
-import { componentsPage, metaFor } from "~/lib/pages";
+import { componentsPage } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 import { LinkGrid } from "~/link-grid";
 
 export const meta = () => metaFor(componentsPage);

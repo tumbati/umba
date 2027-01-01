@@ -1,7 +1,8 @@
 {
 	"name": "@tumbati/umba",
 	"version": "0.1.0",
-	"description": "Copies the source code of Umba components into a project.",
+	"description": "Adds the source code of Umba React components to a project with one command.",
+	"keywords": ["react", "react-components", "cli", "tailwindcss", "design-system", "component-library", "umba"],
 	"license": "MIT",
 	"type": "module",
 	"repository": {

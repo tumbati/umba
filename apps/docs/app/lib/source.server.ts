@@ -14,7 +14,7 @@ export interface ExampleSource extends Snippet {
 	name: string;
 }
 
-function highlight(code: string, lang = "tsx"): Promise<string> {
+export function highlight(code: string, lang = "tsx"): Promise<string> {
 	return codeToHtml(code, {
 		lang,
 		structure: "inline",
@@ -23,7 +23,7 @@ function highlight(code: string, lang = "tsx"): Promise<string> {
 	});
 }
 
-type Code = [lang: "bash" | "css" | "html" | "tsx", code: string];
+export type Code = [lang: "bash" | "css" | "html" | "tsx", code: string];
 
 export async function snippets<Name extends string>(codes: Record<Name, Code>): Promise<Record<Name, Snippet>> {
 	const pairs = Object.entries<Code>(codes).map(async ([name, [lang, code]]) => [name, { code, html: await highlight(code, lang) }]);

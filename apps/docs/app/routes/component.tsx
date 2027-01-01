@@ -3,11 +3,14 @@ import { data } from "react-router";
 import { ApiTable } from "~/api-table";
 import { DocsPage, type DocsSection } from "~/docs-page";
 import { Example } from "~/example";
-import { readApi, readImports } from "~/lib/api.server";
+import { packageAddress, readApi, readImports } from "~/lib/api.server";
 import { entries } from "~/lib/catalog";
-import { metaFor } from "~/lib/pages";
+import { readInstallGuide } from "~/lib/install.server";
+import { pageOfEntry } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 import { readExamples, snippets } from "~/lib/source.server";
-import { PackageCommand, SnippetBlock } from "~/snippet";
+import { InstallPanel } from "~/install-panel";
+import { SnippetBlock } from "~/snippet";
 import { SourcePanel } from "~/source-panel";
 import type { Route } from "./+types/component";
 
@@ -23,12 +26,16 @@ function findEntry(slug: string) {
 
 export async function loader({ params }: Route.LoaderArgs) {
 	const entry = findEntry(params.slug);
-	const [examples, { usage }] = await Promise.all([
+	const [examples, usage, install] = await Promise.all([
 		readExamples(entry),
-		snippets({ usage: ["tsx", readImports(entry.sources)] }),
+		snippets({
+			copied: ["tsx", readImports(entry.sources, (source) => `@/components/ui/${source}`)],
+			whole: ["tsx", readImports(entry.sources, packageAddress)],
+		}),
+		readInstallGuide(entry),
 	]);
 
-	return { entry, examples, usage, api: readApi(entry.sources) };
+	return { entry, examples, usage, install, api: readApi(entry.sources) };
 }
 
 export async function clientLoader({ params, serverLoader }: Route.ClientLoaderArgs) {
@@ -36,26 +43,44 @@ export async function clientLoader({ params, serverLoader }: Route.ClientLoaderA
 	return serverLoader();
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? metaFor(loaderData.entry) : []);
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? metaFor(pageOfEntry(loaderData.entry)) : []);
 
 const headingOf = (name: string) => name.replace(/(?<=[a-z])[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
 
-export default function ComponentPage({ loaderData: { entry, examples, usage, api } }: Route.ComponentProps) {
-	const sections = useMemo<DocsSection[]>(
-		() => [
-			{ id: "usage", title: "Usage", body: <SnippetBlock snippet={usage} /> },
-			...examples.map(({ name, code, html }) => ({
-				id: name,
-				title: headingOf(name),
+export default function ComponentPage({ loaderData: { entry, examples, usage, install, api } }: Route.ComponentProps) {
+	const sections = useMemo<DocsSection[]>(() => {
+		const [first, ...others] = examples.map(({ name, code, html }) => ({
+			id: name,
+			title: headingOf(name),
+			body: (
+				<div className="min-w-0 rounded-xl shadow-raised">
+					<div className="flex min-h-40 min-w-0 flex-wrap content-center items-center justify-center gap-3 p-4 sm:p-8">
+						<Example file={entry.file} group={entry.name} name={name} />
+					</div>
+					<SourcePanel code={code} html={html} />
+				</div>
+			),
+		}));
+
+		return [
+			...(first ? [{ ...first, title: "Preview" }] : []),
+			{
+				id: "installation",
+				title: "Installation",
+				body: <InstallPanel sources={entry.sources} guide={install} />,
+			},
+			{
+				id: "usage",
+				title: "Usage",
+				description: "The address depends on how the component was installed. Change @/components/ui to match the folder of the project.",
 				body: (
-					<div className="min-w-0 rounded-xl shadow-raised">
-						<div className="flex min-h-40 min-w-0 flex-wrap content-center items-center justify-center gap-3 p-4 sm:p-8">
-							<Example file={entry.file} group={entry.name} name={name} />
-						</div>
-						<SourcePanel code={code} html={html} />
+					<div className="grid min-w-0 grid-cols-1 gap-4">
+						<SnippetBlock snippet={usage.copied} title="Copied component" />
+						<SnippetBlock snippet={usage.whole} title="Whole package" />
 					</div>
 				),
-			})),
+			},
+			...others,
 			{
 				id: "props",
 				title: "Props",
@@ -68,15 +93,8 @@ export default function ComponentPage({ loaderData: { entry, examples, usage, ap
 					</div>
 				),
 			},
-			{
-				id: "source",
-				title: "Source",
-				description: "Copy the source only when a project needs to change the component itself.",
-				body: <PackageCommand kind="run">{`@tumbati/umba add ${entry.sources.join(" ")}`}</PackageCommand>,
-			},
-		],
-		[entry, examples, usage, api],
-	);
+		];
+	}, [entry, examples, usage, install, api]);
 
-	return <DocsPage key={entry.slug} page={{ ...entry, href: `/components/${entry.slug}` }} sections={sections} />;
+	return <DocsPage key={entry.slug} page={pageOfEntry(entry)} sections={sections} />;
 }

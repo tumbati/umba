@@ -50,7 +50,7 @@ function Row({ action, submenu = false }: { action: MenuAction; submenu?: boolea
 			{action.shortcut ? (
 				<span className="pl-4 text-xs tracking-wide text-muted-foreground">{action.shortcut}</span>
 			) : null}
-			{action.checked ? <Check aria-hidden="true" className="ml-2 text-selected" /> : null}
+			{action.checked ? <Check aria-hidden="true" className="ml-2 text-selected-strong" /> : null}
 			{submenu ? <ChevronRight aria-hidden="true" className="ml-2 text-muted-foreground" /> : null}
 		</>
 	);

@@ -201,7 +201,7 @@ export function MultiCombobox({
 						<ComboboxPrimitive.Chip
 							key={option.value}
 							aria-label={option.label}
-							className="flex h-6.5 max-w-full items-center gap-0.5 rounded-md bg-muted pr-0.5 pl-2 text-ui outline-none data-highlighted:bg-selected-muted data-highlighted:text-selected"
+							className="flex h-6.5 max-w-full items-center gap-0.5 rounded-md bg-muted pr-0.5 pl-2 text-ui outline-none data-highlighted:bg-selected-muted data-highlighted:text-selected-strong"
 						>
 							<span className="truncate">{option.label}</span>
 							<ComboboxPrimitive.ChipRemove
@@ -262,7 +262,7 @@ function ComboboxPopup({
 								) : (
 									<OptionBody option={option} />
 								)}
-								<ComboboxPrimitive.ItemIndicator className="absolute right-2.5 text-selected">
+								<ComboboxPrimitive.ItemIndicator className="absolute right-2.5 text-selected-strong">
 									<Check aria-hidden="true" className="size-3.5" />
 								</ComboboxPrimitive.ItemIndicator>
 							</ComboboxPrimitive.Item>

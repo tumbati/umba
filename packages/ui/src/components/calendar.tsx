@@ -38,7 +38,7 @@ export function Calendar({ className, classNames, ...props }: DayPickerProps) {
 				week: "",
 				day: "p-0 py-px text-center text-ui",
 				day_button: cn("size-9 rounded-lg tabular-nums transition-colors hover:bg-accent", focusRing),
-				today: "[&>button]:font-semibold [&>button]:text-selected",
+				today: "[&>button]:font-semibold [&>button]:text-selected-strong",
 				selected: "[&>button]:bg-selected [&>button]:text-selected-foreground [&>button]:hover:bg-selected",
 				range_start: "rounded-l-lg bg-selected-muted",
 				range_end: "rounded-r-lg bg-selected-muted",

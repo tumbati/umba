@@ -15,6 +15,7 @@ export interface ComponentApi {
 }
 
 const root = path.resolve(process.cwd(), "../../packages/ui");
+export const componentsRoot = path.join(root, "src/components");
 const separateEntries = new Set(["phone-input", "country-select", "map-view", "qr-code", "qr-scanner"]);
 const internal = new Set(["OptionBody", "RequiredMark", "ToneIcon"]);
 const drawing = new Set(["className", "style", "render"]);
@@ -22,7 +23,7 @@ const drawing = new Set(["className", "style", "render"]);
 function createProgram(): ts.Program {
 	const { config } = ts.readConfigFile(path.join(root, "tsconfig.json"), ts.sys.readFile);
 	const { options } = ts.parseJsonConfigFileContent(config, ts.sys, root);
-	const files = ts.sys.readDirectory(path.join(root, "src/components"), [".ts", ".tsx"]);
+	const files = ts.sys.readDirectory(componentsRoot, [".ts", ".tsx"]);
 	return ts.createProgram(files, options);
 }
 
@@ -101,16 +102,18 @@ export function readApi(sources: string[]): ComponentApi[] {
 	});
 }
 
-export function readImports(sources: string[]): string {
+export const packageAddress = (source: string) => (separateEntries.has(source) ? `@tumbati/umba-ui/${source}` : "@tumbati/umba-ui");
+
+export function readImports(sources: string[], addressOf: (source: string) => string): string {
 	const names = new Map<string, string[]>();
 
 	for (const source of sources) {
-		const entry = separateEntries.has(source) ? `@tumbati/umba-ui/${source}` : "@tumbati/umba-ui";
+		const entry = addressOf(source);
 		const found = functionsIn(source)
 			.filter((declaration) => isComponent(declaration) || declaration.name?.text.startsWith("use"))
 			.map((declaration) => declaration.name?.text ?? "");
 		names.set(entry, [...(names.get(entry) ?? []), ...found, ...(source === "toast" ? ["toast"] : [])]);
 	}
 
-	return [...names].map(([entry, found]) => `import { ${found.join(", ")} } from "${entry}";`).join("\n");
+	return [...names].filter(([, found]) => found.length > 0).map(([entry, found]) => `import { ${found.join(", ")} } from "${entry}";`).join("\n");
 }

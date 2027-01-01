@@ -1,6 +1,7 @@
 import { Button, Typeset } from "@tumbati/umba-ui";
 import { DocsPage } from "~/docs-page";
-import { guideAt, metaFor } from "~/lib/pages";
+import { guideAt } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 import { snippets } from "~/lib/source.server";
 import { SnippetBlock } from "~/snippet";
 import { TypesetStudio } from "~/typeset-studio";
