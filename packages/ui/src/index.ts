@@ -14,6 +14,7 @@ export * from "./components/chart";
 export * from "./components/checkbox";
 export * from "./components/choice-row";
 export * from "./components/cn";
+export * from "./components/code";
 export * from "./components/combobox";
 export * from "./components/command-palette";
 export * from "./components/confirm-dialog";

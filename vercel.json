@@ -8,7 +8,8 @@
 	"redirects": [
 		{ "source": "/social.png", "destination": "/social/home.png", "permanent": true },
 		{ "source": "/components/choices", "destination": "/components/checkbox", "permanent": true },
-		{ "source": "/components/special-inputs", "destination": "/components/phone-input", "permanent": true }
+		{ "source": "/components/special-inputs", "destination": "/components/phone-input", "permanent": true },
+		{ "source": "/components/typography", "destination": "/components/kbd", "permanent": true }
 	],
 	"headers": [
 		{

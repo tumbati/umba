@@ -216,22 +216,59 @@ export const appShell = {
 	},
 };
 
-export const typography = {
-	Keys() {
+export const kbd = {
+	Default() {
+		return <Kbd>Esc</Kbd>;
+	},
+	Shortcut() {
+		return (
+			<span className="flex items-center gap-1">
+				<Kbd>Ctrl</Kbd>
+				<Kbd>Shift</Kbd>
+				<Kbd>P</Kbd>
+			</span>
+		);
+	},
+	InText() {
 		return (
 			<p className="text-sm">
-				Press <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> to search, or run <Code>pnpm dev</Code>.
+				Press <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> to search, or <Kbd>Esc</Kbd> to close.
 			</p>
 		);
 	},
-	CodeBlock() {
+};
+
+export const code = {
+	Default() {
+		return (
+			<p className="text-sm">
+				Run <Code>pnpm dev</Code> to start the site.
+			</p>
+		);
+	},
+	Block() {
 		return <CodeBlock title="Terminal" className="w-full" code="pnpm add @tumbati/umba-ui" />;
 	},
-	Separator() {
+	WithoutTitle() {
+		return <CodeBlock className="w-full" code={'import { Button } from "@tumbati/umba-ui";\n\n<Button variant="primary">Save</Button>'} />;
+	},
+};
+
+export const separator = {
+	Default() {
+		return <Separator className="max-w-sm" />;
+	},
+	Label() {
+		return <Separator label="or" className="w-full max-w-sm" />;
+	},
+	Vertical() {
 		return (
-			<div className="grid w-full max-w-sm gap-6">
-				<Separator />
-				<Separator label="or" />
+			<div className="flex h-5 items-center gap-4 text-sm">
+				<span>Cars</span>
+				<Separator orientation="vertical" />
+				<span>Documents</span>
+				<Separator orientation="vertical" />
+				<span>Payments</span>
 			</div>
 		);
 	},
