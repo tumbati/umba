@@ -1,7 +1,8 @@
-import { AppShell, ThemeSwitch } from "@tumbati/umba-ui";
+import { AppShell, ThemePicker, ThemeSwitch } from "@tumbati/umba-ui";
 import { Link, matchPath, Outlet, useLocation } from "react-router";
 import { catalog } from "~/lib/catalog";
-import { componentsPage, examplesPage, guides } from "~/lib/pages";
+import { componentsPage, examplesPage, guides, setupGuides } from "~/lib/pages";
+import { GitHubLink } from "~/github-link";
 import { Logo } from "~/logo";
 import { DocsSearch } from "~/search";
 
@@ -27,6 +28,7 @@ export default function Shell() {
 					label: "Guides",
 					items: [...guides, examplesPage, componentsPage].map(({ title, href }) => item(title, href)),
 				},
+				{ label: "Installation guides", items: setupGuides.map(({ title, href }) => item(title, href)) },
 				...catalog.map(({ label, entries }) => ({
 					label,
 					items: entries.map(({ slug, title }) => item(title, `/components/${slug}`)),
@@ -37,7 +39,11 @@ export default function Shell() {
 					<DocsSearch />
 					<div className="flex shrink-0 items-center gap-4">
 						<code className="font-mono text-xs text-muted-foreground max-md:hidden">@tumbati/umba-ui</code>
-						<ThemeSwitch />
+						<div className="flex items-center gap-1.5">
+							<GitHubLink />
+							<ThemePicker />
+							<ThemeSwitch />
+						</div>
 					</div>
 				</>
 			}

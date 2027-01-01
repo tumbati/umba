@@ -1,6 +1,7 @@
-import { cn } from "@tumbati/umba-ui";
+import { cn, TextLink } from "@tumbati/umba-ui";
 import { DocsPage, type DocsSection } from "~/docs-page";
-import { guideAt, metaFor } from "~/lib/pages";
+import { guideAt } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 
 const page = guideAt("/docs/foundations");
 
@@ -19,8 +20,8 @@ const colours = [
 	},
 	{
 		title: "Brand and selection",
-		description: "Green identifies the brand, the focused element and selected items.",
-		names: ["brand", "selected", "selected-muted", "ring"],
+		description: "The accent colour identifies the focused element and selected items. It is green unless the project chooses another colour.",
+		names: ["brand", "selected", "selected-strong", "selected-muted"],
 	},
 	{
 		title: "Statuses",
@@ -57,7 +58,31 @@ const swatches = (names: string[]) => (
 	</ul>
 );
 
+const logos = [
+	{ name: "Logo", file: "umba-logo" },
+	{ name: "Symbol", file: "umba-mark" },
+];
+
 const sections: DocsSection[] = [
+	{
+		id: "logo",
+		title: "Logo",
+		description: "The symbol is the letter U with a component being added to it. Keep a space around it of at least the width of the green square.",
+		body: (
+			<ul className="grid gap-4 sm:grid-cols-2">
+				{logos.flatMap(({ name, file }) =>
+					(["light", "dark"] as const).map((theme) => (
+						<li key={`${file}-${theme}`} data-theme={theme} className="grid gap-6 rounded-xl bg-background p-5 text-foreground shadow-raised">
+							<img src={`/brand/${file}-${theme}.svg`} alt={`Umba ${name.toLowerCase()} for the ${theme} theme`} className="mx-auto my-8 h-12" />
+							<TextLink href={`/brand/${file}-${theme}.svg`} download className="justify-self-start text-ui">
+								Download {name.toLowerCase()} for the {theme} theme
+							</TextLink>
+						</li>
+					)),
+				)}
+			</ul>
+		),
+	},
 	...colours.map(({ title, description, names }) => ({
 		id: title.toLowerCase().replaceAll(" ", "-"),
 		title,

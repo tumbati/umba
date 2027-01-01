@@ -1,12 +1,15 @@
+<img src="apps/docs/public/brand/umba-logo-light.svg#gh-light-mode-only" alt="Umba" height="40">
+<img src="apps/docs/public/brand/umba-logo-dark.svg#gh-dark-mode-only" alt="Umba" height="40">
+
 # Umba
 
-Umba is the Tumbati design system. It provides React components that share one theme, so that Tumbati products look and behave consistently.
+Umba is an open source set of accessible React components for Tailwind CSS. Copy one component into an existing project, or install them all.
 
 Each component is a single import. For example, `Dialog` accepts its trigger, title and buttons, and `Menu` accepts a list of items.
 
 ## Setup
 
-The package needs React 19 and Tailwind CSS 4.
+The package needs React 19 and Tailwind CSS 4.2 or later.
 
 ```bash
 pnpm add @tumbati/umba-ui
@@ -55,18 +58,35 @@ Components that navigate accept a link element from any router.
 
 ## Copied components
 
-Use the package by default. A project that needs to change a component can copy its source with the command line tool.
+A project can install only the components it needs instead of the whole package. The command line tool copies their source code, where it can be changed freely, and installs the packages they require.
 
 ```bash
-npx @tumbati/umba list
-npx @tumbati/umba add dialog
+npx @tumbati/umba add button
 ```
+
+The command works in an existing project. It copies the button and the files it uses, imports the theme in the stylesheet that imports Tailwind CSS, installs the required packages and records the locations in `umba.json`. Add `--dry-run` to see the changes first.
 
 ## Theme
 
-Colours, corners and shadows are CSS variables in `packages/ui/src/styles.css`. Primary actions are black in light mode and white in dark mode. Tumbati green identifies the brand, the focused element and selected items. A project can override any variable in its own stylesheet.
+Colours, corners and shadows are CSS variables in `packages/ui/src/styles.css`. Primary actions are black in light mode and white in dark mode. Tumbati green identifies the focused element and selected items. A project can override any variable in its own stylesheet.
+
+Import `@tumbati/umba-ui/themes.css` to use any Tailwind CSS colour. The attributes work on the `html` element or on a single component.
+
+```html
+<html data-accent="violet" data-shade="600" data-neutral="slate" data-primary="accent" data-radius="large">
+```
+
+`ThemePicker` lets users choose these options themselves.
 
 The theme follows the device by default. Setting `data-theme` to `light` or `dark` on the `html` element fixes it.
+
+## Publishing the documentation
+
+Set the public address of the site when building it. Canonical addresses, share images and the sitemap need it, and are left out without it.
+
+```bash
+VITE_SITE_URL=https://your-domain.example pnpm build:docs
+```
 
 ## Development
 

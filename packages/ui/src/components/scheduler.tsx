@@ -211,7 +211,7 @@ function Day({
 					<span aria-hidden="true">{format(day, "d")}</span>
 					<span className="sr-only">{format(day, "EEEE d MMMM")}</span>
 				</span>
-				<span className={cn("font-medium md:hidden", today && "text-selected")}>{format(day, "EEEE d MMMM")}</span>
+				<span className={cn("font-medium md:hidden", today && "text-selected-strong")}>{format(day, "EEEE d MMMM")}</span>
 			</p>
 			<div className="grid gap-1.5 md:hidden">{chips(events, false)}</div>
 			<div className="grid min-w-0 gap-1 max-md:hidden">

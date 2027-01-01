@@ -4,7 +4,7 @@ export type Tone = "neutral" | "brand" | "success" | "warning" | "danger" | "inf
 
 export const toneText: Record<Tone, string> = {
 	neutral: "text-muted-foreground",
-	brand: "text-selected",
+	brand: "text-selected-strong",
 	success: "text-success",
 	warning: "text-warning",
 	danger: "text-destructive",
@@ -22,7 +22,7 @@ export const toneFill: Record<Tone, string> = {
 
 export const toneSoft: Record<Tone, string> = {
 	neutral: "bg-muted text-surface-foreground",
-	brand: "bg-selected-muted text-selected",
+	brand: "bg-selected-muted text-selected-strong",
 	success: "bg-success-muted text-success",
 	warning: "bg-warning-muted text-warning",
 	danger: "bg-destructive-muted text-destructive",

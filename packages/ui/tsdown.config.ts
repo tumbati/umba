@@ -6,6 +6,6 @@ export default defineConfig({
 	platform: "neutral",
 	unbundle: true,
 	dts: true,
-	copy: ["src/styles.css"],
+	copy: ["src/styles.css", "src/themes.css"],
 	outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
 });

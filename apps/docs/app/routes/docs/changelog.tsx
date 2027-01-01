@@ -2,7 +2,8 @@ import { Badge, Typeset } from "@tumbati/umba-ui";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { DocsPage } from "~/docs-page";
-import { guideAt, metaFor } from "~/lib/pages";
+import { guideAt } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 
 const page = guideAt("/docs/changelog");
 
@@ -17,6 +18,35 @@ interface Release {
 }
 
 const releases: Release[] = [
+	{
+		id: "colours",
+		title: "Every Tailwind CSS colour",
+		date: "1 January 2027",
+		label: "New",
+		body: (
+			<ul>
+				<li>
+					The <Link to="/docs/theming">theme</Link> includes every Tailwind CSS colour and shade, nine sets of greys and five corner
+					sizes. They can be set for a page or for a single component.
+				</li>
+				<li>
+					<Link to="/components/theme">ThemePicker</Link> lets users choose and save their own colours.
+				</li>
+				<li>
+					The <Link to="/docs/cli">command line tool</Link> adds a single component to an existing project with one command. It
+					imports the theme and installs the required packages.
+				</li>
+				<li>
+					The <Link to="/docs/installation">installation guide</Link> has separate pages for Vite, Next.js, React Router and manual
+					installation.
+				</li>
+				<li>
+					Umba has a new <Link to="/docs/foundations">logo</Link>, which can be downloaded for the light and dark themes.
+				</li>
+				<li>Umba requires Tailwind CSS 4.2 or later.</li>
+			</ul>
+		),
+	},
 	{
 		id: "records",
 		title: "Tools for records and documents",

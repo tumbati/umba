@@ -51,7 +51,7 @@ export function Steps({
 										: done
 											? "bg-selected text-selected-foreground"
 											: active
-												? "bg-selected-muted text-selected"
+												? "bg-selected-muted text-selected-strong"
 												: "bg-muted text-muted-foreground",
 								)}
 							>

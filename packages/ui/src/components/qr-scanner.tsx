@@ -155,7 +155,7 @@ export function QrScanner({
 					className={cn("size-full object-cover", !active && "invisible")}
 				/>
 				{active ? (
-					<span aria-hidden="true" className="absolute inset-[18%] rounded-2xl border-2 border-brand" />
+					<span aria-hidden="true" className="absolute inset-[18%] rounded-2xl border-2 border-selected" />
 				) : (
 					<div className="absolute inset-0 grid content-center justify-items-center gap-4 p-6 text-center">
 						{problem ? (

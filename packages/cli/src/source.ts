@@ -1,17 +1,18 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { importPattern, type SourceFile, withImports } from "./modules";
 
 const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), "source");
-const importPattern = /(from\s+|import\s+)"([^"]+)"/g;
-const stylesFile = "styles.css";
 
-export const packageName = "@tumbati/umba-ui";
+export const styleFiles = ["styles.css", "themes.css"];
 
-export interface SourceFile {
-	name: string;
-	content: string;
-}
+const { name, exports, dependencies, peerDependencies } = JSON.parse(readFileSync(path.join(folder, "package.json"), "utf8"));
+const versions: Record<string, string> = { ...peerDependencies, ...dependencies };
+
+export const packageName: string = name;
+
+export const withVersion = (dependency: string) => (versions[dependency] ? `${dependency}@${versions[dependency]}` : dependency);
 
 export function componentNames(): string[] {
 	return readdirSync(folder)
@@ -20,69 +21,38 @@ export function componentNames(): string[] {
 		.sort();
 }
 
-function readModule(name: string): SourceFile {
-	const file = [`${name}.tsx`, `${name}.ts`].find((candidate) => existsSync(path.join(folder, candidate)));
+function readModule(module: string): SourceFile {
+	const file = [`${module}.tsx`, `${module}.ts`].find((candidate) => existsSync(path.join(folder, candidate)));
 
 	if (!file) {
-		throw new Error(`There is no component called ${name}.`);
+		throw new Error(`There is no component called ${module}. Run umba list to display the available components.`);
 	}
 
 	return { name: file, content: readFileSync(path.join(folder, file), "utf8") };
 }
 
-function importsOf({ content }: SourceFile): string[] {
-	return [...content.matchAll(importPattern)].map((match) => match[2] ?? "");
+export function readStyles(): SourceFile[] {
+	return styleFiles.map((file) => ({
+		name: file,
+		content: readFileSync(path.join(folder, file), "utf8").replace('@source "./components"', '@source "."'),
+	}));
 }
 
-export function readStyles(): SourceFile {
-	const content = readFileSync(path.join(folder, stylesFile), "utf8");
-	return { name: stylesFile, content: content.replace('@source "./components"', '@source "."') };
+function entryOf(target: string): string {
+	return target in exports ? `${packageName}/${target.slice(2)}` : packageName;
 }
 
 export function readLinked(names: readonly string[]): SourceFile[] {
 	const copied = new Set(names);
 
-	return names.map((name) => {
-		const file = readModule(name);
+	return names.map((module) => {
+		const file = readModule(module);
 		const content = file.content.replace(importPattern, (statement, keyword: string, target: string) =>
-			target.startsWith("./") && !copied.has(target.slice(2)) ? `${keyword}"${packageName}"` : statement,
+			target.startsWith("./") && !copied.has(target.slice(2)) ? `${keyword}"${entryOf(target)}"` : statement,
 		);
 
 		return { ...file, content };
 	});
 }
 
-export function readStandalone(names: readonly string[]): SourceFile[] {
-	const files = new Map<string, SourceFile>();
-	const waiting = [...names];
-
-	for (let name = waiting.pop(); name !== undefined; name = waiting.pop()) {
-		if (files.has(name)) {
-			continue;
-		}
-
-		const file = readModule(name);
-		files.set(name, file);
-		waiting.push(
-			...importsOf(file)
-				.filter((target) => target.startsWith("./"))
-				.map((target) => target.slice(2)),
-		);
-	}
-
-	return [...files.values()].sort((a, b) => a.name.localeCompare(b.name));
-}
-
-export function packagesOf(files: readonly SourceFile[]): string[] {
-	const packages = files
-		.flatMap(importsOf)
-		.filter((target) => !target.startsWith("."))
-		.map((target) =>
-			target
-				.split("/")
-				.slice(0, target.startsWith("@") ? 2 : 1)
-				.join("/"),
-		);
-
-	return [...new Set(packages)].sort();
-}
+export const readStandalone = (names: readonly string[]) => withImports(names, readModule);

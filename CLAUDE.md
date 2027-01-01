@@ -17,10 +17,13 @@ pnpm build:docs
 
 - `packages/ui/src/components` holds one flat file per component. `src/index.ts` exports them.
 - `phone-input`, `country-select`, `map-view`, `qr-code` and `qr-scanner` are separate entry points because they need optional packages. Keep them out of `src/index.ts`.
-- `packages/ui/src/styles.css` holds the whole theme.
+- `packages/ui/src/styles.css` holds the default theme. `themes.css` holds the optional colours, greys and corner sizes, which are chosen with `data-` attributes.
 - `packages/cli` copies the ui sources into its own build, so a new component needs no registration there.
 - `apps/docs/app/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/app/examples`, and the site shows both the running example and its source.
 - `apps/docs/app/lib/pages.ts` lists the guides in reading order. Each one is a route in `apps/docs/app/routes/docs` that passes its sections to `DocsPage`. The navigation, search, footer and page turner all read this list.
+- `apps/docs/app/lib/frameworks.ts` holds the framework installation guides. `routes/docs/setup.tsx` displays them.
+- `apps/docs/app/lib/site.ts` holds the metadata for search engines. Pages set `searchTitle` and `summary` in `pages.ts`. `VITE_SITE_URL` gives the public address at build time.
+- The Manual tab on component pages follows imports with `packages/cli/src/modules.ts`, the same code that the command line tool uses.
 - `apps/docs/app/screens` holds whole example pages. `apps/docs/app/lib/screens.ts` lists them, and each is served on its own at `/examples/<slug>` and previewed with its source at `/examples`.
 - `apps/docs/public/samples` holds the drawings and sample documents the examples use.
 - The props tables are read from the component source at build time, so a comment on a prop appears on the site.
@@ -36,5 +39,6 @@ pnpm build:docs
 - Use theme colours only. A test rejects literal colours and `dark:` classes in components, and checks the contrast of the theme in light and dark.
 - Panels with a title or footer use the tray, which is a `bg-surface` frame holding a raised `bg-card` panel that reaches its edges. Build it from `trayClass` and `trayPanelClass`.
 - Pages sit on one flat `bg-background` canvas divided by hairline borders that reach the edges. Do not float the page inside a rounded panel.
-- Green is for the brand, focus and selection. Primary actions stay black or white.
+- The accent colour is for focus and selection, and is green by default. Primary actions stay black or white unless the project sets `data-primary="accent"`.
+- Use `selected` for solid fills and `selected-strong` for coloured text and icons, because a chosen shade may be too light to read.
 - Text is written in complete sentences and explains itself without pointing to other documents.

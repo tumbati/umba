@@ -1,7 +1,8 @@
 import { Button } from "@tumbati/umba-ui";
 import { ExternalLink } from "lucide-react";
 import { DocsPage } from "~/docs-page";
-import { examplesPage, metaFor } from "~/lib/pages";
+import { examplesPage } from "~/lib/pages";
+import { metaFor } from "~/lib/site";
 import { screens } from "~/lib/screens";
 import { readScreen } from "~/lib/source.server";
 import { SourcePanel } from "~/source-panel";

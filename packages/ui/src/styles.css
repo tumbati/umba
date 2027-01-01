@@ -4,6 +4,7 @@
 
 :root {
 	color-scheme: light dark;
+	--radius: 0.5rem;
 }
 
 :root,
@@ -34,12 +35,13 @@
 	--border-strong: light-dark(#cfcfcf, #454545);
 	--input: light-dark(#dedede, #303030);
 	--field: light-dark(#ffffff, #121212);
-	--ring: var(--selected);
+	--ring: var(--selected-strong);
 
 	--brand: #42c26a;
 	--brand-foreground: #06210f;
 	--selected: light-dark(#15803d, #42c26a);
 	--selected-foreground: light-dark(#ffffff, #06210f);
+	--selected-strong: light-dark(#15803d, #42c26a);
 	--selected-muted: light-dark(#ecf9f0, #10281a);
 
 	--success: light-dark(#19723a, #62c073);
@@ -60,8 +62,6 @@
 	--chart-5: light-dark(#d6336c, #dd4f7c);
 	--chart-6: light-dark(#0a94ad, #1a97ab);
 	--chart-rest: light-dark(#a3a3a3, #6b6b6b);
-
-	--radius: 0.5rem;
 
 	--shadow-color: light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.3));
 	--shadow-color-strong: light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.6));
@@ -108,6 +108,7 @@
 	--color-brand-foreground: var(--brand-foreground);
 	--color-selected: var(--selected);
 	--color-selected-foreground: var(--selected-foreground);
+	--color-selected-strong: var(--selected-strong);
 	--color-selected-muted: var(--selected-muted);
 	--color-success: var(--success);
 	--color-success-muted: var(--success-muted);
