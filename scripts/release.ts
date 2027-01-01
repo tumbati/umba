@@ -60,7 +60,8 @@ function checkRepository() {
 }
 
 function checkAccounts() {
-	ensure(succeeds("npm", ["whoami"]), "Sign in to npm with npm login first.");
+	const trusted = process.env.ACTIONS_ID_TOKEN_REQUEST_URL !== undefined;
+	ensure(trusted || succeeds("npm", ["whoami"]), "Sign in to npm with npm login first.");
 	ensure(succeeds("gh", ["auth", "status"]), "Sign in to GitHub with gh auth login first.");
 }
 

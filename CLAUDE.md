@@ -33,7 +33,7 @@ pnpm release      # publishes both packages and creates the GitHub release
 - `apps/docs` uses React Router 8 in framework mode. Every page is rendered to static HTML at build time, so loaders run only during the build.
 
 - `CHANGELOG.md` is the only source for the changelog page and the notes of each GitHub release. Describe changes that affect users under `Unreleased`.
-- `scripts/release.ts` publishes both packages with one version. Run it with `pnpm release`, on a computer and not in GitHub Actions.
+- `scripts/release.ts` publishes both packages with one version. Start it with the Release workflow on GitHub or with `pnpm release`, and only by hand. Run all other checks on a computer and not in GitHub Actions.
 
 ## Component rules
 
