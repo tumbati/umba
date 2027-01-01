@@ -11,10 +11,12 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE">MIT licence</a> ·
+  <a href="https://umba.tumbati.com">Documentation</a> ·
+  <a href="https://umba.tumbati.com/components">Components</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#theming">Theming</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#contributing">Contributing</a> ·
+  <a href="LICENSE">MIT licence</a>
 </p>
 
 Umba is an open source design system for building web applications with React. It covers the everyday controls, such as buttons, forms and dialogs, and the larger parts that business applications need, such as data tables, invoices, file imports, permissions and change history.
@@ -108,7 +110,7 @@ Replace `../my-app` with the path to your project.
 | Navigation | App shell, tabs, breadcrumbs, steps, pagination |
 | Feedback | Alert, banner, notifications, progress, empty state |
 
-The documentation has a page for each component, with live examples, source code and props. It also includes complete example pages. Run `pnpm dev` to open it on your computer.
+The [documentation](https://umba.tumbati.com/components) has a page for each component, with live examples, source code and props. It also includes complete [example pages](https://umba.tumbati.com/examples).
 
 ## Theming
 
