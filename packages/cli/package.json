@@ -3,6 +3,8 @@
 	"version": "0.1.0",
 	"description": "Adds the source code of Umba React components to a project with one command.",
 	"keywords": ["react", "react-components", "cli", "tailwindcss", "design-system", "component-library", "umba"],
+	"homepage": "https://umba.tumbati.com/docs/cli",
+	"bugs": "https://github.com/tumbati/umba/issues",
 	"license": "MIT",
 	"type": "module",
 	"repository": {
