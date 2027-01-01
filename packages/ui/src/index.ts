@@ -32,6 +32,7 @@ export * from "./components/file-upload";
 export * from "./components/filter-menu";
 export * from "./components/form-wizard";
 export * from "./components/gallery";
+export * from "./components/hover-card";
 export * from "./components/import-wizard";
 export * from "./components/inline-edit";
 export * from "./components/input";

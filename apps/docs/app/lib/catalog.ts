@@ -58,6 +58,7 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("overlays", "confirmDialog", "Confirm dialog", "Asks for confirmation before an action and shows its progress."),
 			entry("overlays", "sheet", "Sheet", "Opens a panel from the edge of the screen."),
 			entry("overlays", "popover", "Popover", "Opens a small panel beside its trigger."),
+			entry("overlays", "hoverCard", "Hover card", "Shows a summary of a person or a record beside its link."),
 			entry("overlays", "tooltip", "Tooltip", "Describes a control on hover or focus."),
 			entry("overlays", "toasts", "Toast", "Reports the result of an action in a temporary message.", "toast"),
 			entry("overlays", "commandPalette", "Command palette", "Searches pages and actions from the keyboard."),
