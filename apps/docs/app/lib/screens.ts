@@ -8,4 +8,5 @@ export const screens = [
 	{ slug: "import", title: "CSV import", description: "A guided import that matches columns and lists the errors to correct." },
 ] as const;
 
-export type ScreenSlug = (typeof screens)[number]["slug"];
+export type Screen = (typeof screens)[number];
+export type ScreenSlug = Screen["slug"];

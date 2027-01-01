@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { data } from "react-router";
-import { hiddenMeta } from "~/lib/site";
+import { screenMeta } from "~/lib/site";
 import { type ScreenSlug, screens } from "~/lib/screens";
 import CarScreen from "~/screens/car";
 import CarsScreen from "~/screens/cars";
@@ -38,7 +38,7 @@ export async function clientLoader({ params, serverLoader }: Route.ClientLoaderA
 	return serverLoader();
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? hiddenMeta(loaderData.title) : []);
+export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? screenMeta(loaderData) : []);
 
 export default function Screen({ loaderData }: Route.ComponentProps) {
 	const View = views[loaderData.slug];

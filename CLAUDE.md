@@ -23,6 +23,7 @@ pnpm build:docs
 - `apps/docs/app/lib/pages.ts` lists the guides in reading order. Each one is a route in `apps/docs/app/routes/docs` that passes its sections to `DocsPage`. The navigation, search, footer and page turner all read this list.
 - `apps/docs/app/lib/frameworks.ts` holds the framework installation guides. `routes/docs/setup.tsx` displays them.
 - `apps/docs/app/lib/site.ts` holds the metadata for search engines. Pages set `searchTitle` and `summary` in `pages.ts`. `VITE_SITE_URL` gives the public address at build time.
+- `apps/docs/share-images.ts` draws the picture that social networks show for each page, from the title and description of the page, when the site is built with `VITE_SITE_URL`.
 - The Manual tab on component pages follows imports with `packages/cli/src/modules.ts`, the same code that the command line tool uses.
 - `apps/docs/app/screens` holds whole example pages. `apps/docs/app/lib/screens.ts` lists them, and each is served on its own at `/examples/<slug>` and previewed with its source at `/examples`.
 - `apps/docs/public/samples` holds the drawings and sample documents the examples use.

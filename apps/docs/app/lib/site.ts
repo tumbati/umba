@@ -1,5 +1,6 @@
 import type { MetaDescriptor } from "react-router";
 import type { Page } from "./pages";
+import type { Screen } from "./screens";
 
 export const siteName = "Umba";
 export const siteAddress = (import.meta.env.VITE_SITE_URL ?? "").replace(/\/+$/, "");
@@ -7,15 +8,17 @@ export const repository = "tumbati/umba";
 export const repositoryAddress = `https://github.com/${repository}`;
 
 const publisher = { "@type": "Organization", name: "Tumbati", url: "https://github.com/tumbati" };
-const imageDescription = "The Umba logo beside the words React components for Tailwind CSS";
 
 export const addressOf = (href: string) => `${siteAddress}${href}`;
+const shareImageOf = (href: string) => addressOf(`/social${href === "/" ? "/home" : href}.png`);
 
 const isPartOf = { "@type": "WebSite", name: siteName, ...(siteAddress && { url: addressOf("/") }) };
 
 const structured = (data: Record<string, unknown>): MetaDescriptor => ({ "script:ld+json": { "@context": "https://schema.org", ...data } });
 
-export const hiddenMeta = (title: string): MetaDescriptor[] => [{ title: `${title} | ${siteName}` }, { name: "robots", content: "noindex" }];
+const hidden: MetaDescriptor = { name: "robots", content: "noindex" };
+
+export const hiddenMeta = (title: string): MetaDescriptor[] => [{ title: `${title} | ${siteName}` }, hidden];
 
 function sharedMeta(title: string, description: string, href: string, type: "website" | "article"): MetaDescriptor[] {
 	return [
@@ -27,18 +30,29 @@ function sharedMeta(title: string, description: string, href: string, type: "web
 		{ property: "og:title", content: title },
 		{ property: "og:description", content: description },
 		{ name: "twitter:card", content: "summary_large_image" },
+		{ name: "twitter:site", content: "@tumbatiHQ" },
+		{ name: "twitter:title", content: title },
+		{ name: "twitter:description", content: description },
 		...(siteAddress
 			? [
 					{ tagName: "link" as const, rel: "canonical", href: addressOf(href) },
 					{ property: "og:url", content: addressOf(href) },
-					{ property: "og:image", content: addressOf("/social.png") },
+					{ property: "og:image", content: shareImageOf(href) },
+					{ property: "og:image:type", content: "image/png" },
 					{ property: "og:image:width", content: "1200" },
 					{ property: "og:image:height", content: "630" },
-					{ property: "og:image:alt", content: imageDescription },
+					{ property: "og:image:alt", content: title },
+					{ name: "twitter:image", content: shareImageOf(href) },
+					{ name: "twitter:image:alt", content: title },
 				]
 			: []),
 	];
 }
+
+export const screenMeta = ({ slug, title, description }: Screen): MetaDescriptor[] => [
+	...sharedMeta(`${title} page example | ${siteName}`, description, `/examples/${slug}`, "website"),
+	hidden,
+];
 
 export function homeMeta(): MetaDescriptor[] {
 	const description =
@@ -56,7 +70,7 @@ export function homeMeta(): MetaDescriptor[] {
 			runtimePlatform: "React",
 			license: "https://opensource.org/license/mit",
 			author: publisher,
-			...(siteAddress && { url: addressOf("/"), image: addressOf("/social.png") }),
+			...(siteAddress && { url: addressOf("/"), image: shareImageOf("/") }),
 		}),
 	];
 }
@@ -81,7 +95,7 @@ export function metaFor(page: Page): MetaDescriptor[] {
 			inLanguage: "en-GB",
 			isPartOf,
 			publisher,
-			...(siteAddress && { url: addressOf(page.href), image: addressOf("/social.png") }),
+			...(siteAddress && { url: addressOf(page.href), image: shareImageOf(page.href) }),
 		}),
 		...(siteAddress
 			? [

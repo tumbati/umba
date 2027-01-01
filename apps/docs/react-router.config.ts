@@ -4,6 +4,7 @@ import type { Config } from "@react-router/dev/config";
 import { pages } from "./app/lib/pages";
 import { siteAddress } from "./app/lib/site";
 import { screens } from "./app/lib/screens";
+import { drawShareImages } from "./share-images";
 
 const files = ["/robots.txt", "/llms.txt", "/site.webmanifest"];
 
@@ -12,6 +13,10 @@ export default {
 	async buildEnd({ reactRouterConfig }) {
 		const folder = path.join(reactRouterConfig.buildDirectory, "client");
 		await copyFile(path.join(folder, "__spa-fallback.html"), path.join(folder, "404.html"));
+
+		if (siteAddress) {
+			await drawShareImages(folder);
+		}
 	},
 	prerender: ["/", ...pages.map(({ href }) => href), ...screens.map(({ slug }) => `/examples/${slug}`), ...files, ...(siteAddress ? ["/sitemap.xml"] : [])],
 } satisfies Config;
