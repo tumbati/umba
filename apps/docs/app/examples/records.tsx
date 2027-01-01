@@ -15,14 +15,14 @@ import {
 import { FileText, Folder } from "lucide-react";
 import { useState } from "react";
 export const invoiceItems: LineItem[] = [
-	{ id: "car", description: "Toyota Axio, 2019", quantity: 1, price: 5200 },
-	{ id: "freight", description: "Freight, Yokohama to Dar es Salaam", quantity: 1, price: 1450 },
-	{ id: "storage", description: "Port storage, per day", quantity: 3, price: 42.5 },
+	{ id: "car", description: "Toyota Axio, 2019", quantity: 1, price: 9_000_000 },
+	{ id: "freight", description: "Freight, Yokohama to Dar es Salaam", quantity: 1, price: 2_500_000 },
+	{ id: "storage", description: "Port storage, per day", quantity: 3, price: 75_000 },
 ];
 
 export const lineItems = {
 	Default() {
-		return <LineItems name="items" currency="USD" defaultValue={invoiceItems} className="w-full" />;
+		return <LineItems name="items" currency="MWK" decimals={0} defaultValue={invoiceItems} className="w-full" />;
 	},
 	WithTax() {
 		return (
@@ -37,7 +37,7 @@ export const lineItems = {
 		);
 	},
 	Empty() {
-		return <LineItems currency="USD" className="w-full" />;
+		return <LineItems currency="MWK" decimals={0} className="w-full" />;
 	},
 };
 
@@ -134,7 +134,7 @@ export const changeHistory = {
 						time: "16:05",
 						day: "Yesterday",
 						changes: [
-							{ field: "Price", from: "$5,400", to: "$5,200" },
+							{ field: "Price", from: "MWK 9,400,000", to: "MWK 9,000,000" },
 							{ field: "Mileage", from: "42,800 km", to: "48,200 km" },
 							{ field: "Colour", from: "Grey", to: "Silver" },
 							{ field: "Keys", from: "1 key", to: "2 keys" },

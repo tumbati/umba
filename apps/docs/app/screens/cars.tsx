@@ -28,16 +28,16 @@ interface Car {
 }
 
 const firstCars: Car[] = [
-	{ id: "2041", name: "Toyota Axio", column: "cleared", photo: "axio-side", buyer: "Grace Mbewe", cost: 9750 },
-	{ id: "2042", name: "Mazda Demio", column: "port", photo: "demio", buyer: "Thoko Phiri", cost: 8779 },
-	{ id: "2043", name: "Honda Fit", column: "sea", photo: "fit", buyer: "Chikondi Banda", cost: 10158 },
-	{ id: "2044", name: "Subaru Forester", column: "sea", photo: "forester", buyer: "Amara Chen", cost: 14295 },
-	{ id: "2045", name: "Nissan Note", column: "bought", photo: "note", buyer: "Grace Mbewe", cost: 11537 },
-	{ id: "2046", name: "Suzuki Swift", column: "bought", photo: "swift", buyer: "Thoko Phiri", cost: 9120 },
+	{ id: "2041", name: "Toyota Axio", column: "cleared", photo: "axio-side", buyer: "Grace Mbewe", cost: 16_900_000 },
+	{ id: "2042", name: "Mazda Demio", column: "port", photo: "demio", buyer: "Thoko Phiri", cost: 15_200_000 },
+	{ id: "2043", name: "Honda Fit", column: "sea", photo: "fit", buyer: "Chikondi Banda", cost: 17_600_000 },
+	{ id: "2044", name: "Subaru Forester", column: "sea", photo: "forester", buyer: "Amara Chen", cost: 24_800_000 },
+	{ id: "2045", name: "Nissan Note", column: "bought", photo: "note", buyer: "Grace Mbewe", cost: 20_000_000 },
+	{ id: "2046", name: "Suzuki Swift", column: "bought", photo: "swift", buyer: "Thoko Phiri", cost: 15_800_000 },
 ];
 
 const stageOf = (id: string) => stages.find((stage) => stage.id === id) ?? stages[0];
-const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "MWK", maximumFractionDigits: 0 });
 const photoOf = ({ photo }: Car) => `/samples/${photo}.svg`;
 
 const columns: Column<Car>[] = [

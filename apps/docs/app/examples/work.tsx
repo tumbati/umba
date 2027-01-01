@@ -65,11 +65,11 @@ interface StagedCar extends BoardItem {
 }
 
 const stagedCars: StagedCar[] = [
-	{ id: "2041", column: "bought", name: "Toyota Axio", buyer: "Grace Mbewe", cost: "$7,400" },
-	{ id: "2042", column: "bought", name: "Mazda Demio", buyer: "Thoko Phiri", cost: "$8,779" },
-	{ id: "2043", column: "sea", name: "Honda Fit", buyer: "Amara Chen", cost: "$10,158" },
-	{ id: "2044", column: "port", name: "Nissan Note", buyer: "Chikondi Banda", cost: "$11,537" },
-	{ id: "2045", column: "port", name: "Suzuki Swift", buyer: "Grace Mbewe", cost: "$9,120" },
+	{ id: "2041", column: "bought", name: "Toyota Axio", buyer: "Grace Mbewe", cost: "MWK 12,800,000" },
+	{ id: "2042", column: "bought", name: "Mazda Demio", buyer: "Thoko Phiri", cost: "MWK 15,200,000" },
+	{ id: "2043", column: "sea", name: "Honda Fit", buyer: "Amara Chen", cost: "MWK 17,600,000" },
+	{ id: "2044", column: "port", name: "Nissan Note", buyer: "Chikondi Banda", cost: "MWK 20,000,000" },
+	{ id: "2045", column: "port", name: "Suzuki Swift", buyer: "Grace Mbewe", cost: "MWK 15,800,000" },
 ];
 
 export const gallery = {

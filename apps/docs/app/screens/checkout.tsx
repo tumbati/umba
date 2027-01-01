@@ -16,7 +16,7 @@ import { Link } from "react-router";
 import { Frame } from "./frame";
 
 const ways = [
-	{ value: "home", label: "Home delivery", description: "A driver delivers the car to your address.", price: 180 },
+	{ value: "home", label: "Home delivery", description: "A driver delivers the car to your address.", price: 300_000 },
 	{ value: "yard", label: "Yard collection", description: "Collect the car from the Lilongwe yard.", price: 0 },
 ] as const;
 
@@ -27,8 +27,8 @@ const payments = [
 	{ value: "mobile", label: "Mobile money", description: "Confirm the payment on your phone." },
 ];
 
-const balance = 3550;
-const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const balance = 6_150_000;
+const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "MWK", maximumFractionDigits: 0 });
 
 export default function Checkout() {
 	const [way, setWay] = useState<Way>("home");
@@ -88,8 +88,8 @@ export default function Checkout() {
 						<img src="/samples/axio-side.svg" alt="A silver Toyota Axio" className="mb-4 aspect-video w-full rounded-lg object-cover" />
 						<DescriptionList
 							items={[
-								{ label: "Toyota Axio", value: money(9750) },
-								{ label: "Amount paid", value: `−${money(9750 - balance)}` },
+								{ label: "Toyota Axio", value: money(16_900_000) },
+								{ label: "Amount paid", value: `−${money(16_900_000 - balance)}` },
 								{ label: "Delivery charge", value: delivery === 0 ? "Free" : money(delivery) },
 							]}
 						/>

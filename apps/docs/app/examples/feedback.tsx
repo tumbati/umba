@@ -314,7 +314,7 @@ export const banner = {
 
 export const sampleNotifications: Notification[] = [
 	{ id: "1", icon: <Car aria-hidden="true" />, title: "Your Toyota Axio cleared customs", description: "It can be collected from Monday.", time: "5 minutes ago", unread: true },
-	{ id: "2", icon: <CreditCard aria-hidden="true" />, title: "Duty is due on 18 January", description: "The amount due is $3,100.", time: "2 hours ago", unread: true },
+	{ id: "2", icon: <CreditCard aria-hidden="true" />, title: "Duty is due on 18 January", description: "The amount due is MWK 5,400,000.", time: "2 hours ago", unread: true },
 	{ id: "3", icon: <FileText aria-hidden="true" />, title: "The invoice was approved", time: "Yesterday" },
 ];
 

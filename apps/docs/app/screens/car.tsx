@@ -18,7 +18,7 @@ import { Link } from "react-router";
 import { firstMessages, photos } from "../examples/work";
 import { Frame } from "./frame";
 
-const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const money = (value: number) => value.toLocaleString("en", { style: "currency", currency: "MWK", maximumFractionDigits: 0 });
 
 const history = [
 	{ id: "cleared", title: "Cleared by customs", meta: "Today at 09:40", tone: "success" as const },
@@ -64,14 +64,14 @@ export default function Car() {
 				<Gallery label="Photos of the Toyota Axio" images={photos} aspect="3 / 2" />
 				<div className="grid min-w-0 gap-4">
 					<Card title="Total cost" footer="Freight and duty have been paid.">
-						<p className="mb-4 text-3xl font-semibold tracking-[-0.045em]">{money(9750)}</p>
+						<p className="mb-4 text-3xl font-semibold tracking-[-0.045em]">{money(16_900_000)}</p>
 						<ShareBar
 							label="Total cost"
 							format={money}
 							slices={[
-								{ label: "Car", value: 5200 },
-								{ label: "Duty", value: 3100 },
-								{ label: "Freight", value: 1450 },
+								{ label: "Car", value: 9_000_000 },
+								{ label: "Duty", value: 5_400_000 },
+								{ label: "Freight", value: 2_500_000 },
 							]}
 						/>
 					</Card>
