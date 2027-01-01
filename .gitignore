@@ -3,8 +3,9 @@ dist
 .turbo
 build
 .react-router
-.env
 .idea
 .vscode
 .DS_Store
 *.tsbuildinfo
+.vercel
+.env*
