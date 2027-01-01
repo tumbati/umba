@@ -1,5 +1,5 @@
 import type { MetaDescriptor } from "react-router";
-import type { Page } from "./pages";
+import { type Page, textAddressOf } from "./pages";
 import type { Screen } from "./screens";
 
 export const siteName = "Umba";
@@ -88,6 +88,7 @@ export function metaFor(page: Page): MetaDescriptor[] {
 
 	return [
 		...sharedMeta(title, description, page.href, "article"),
+		{ tagName: "link", rel: "alternate", type: "text/markdown", href: textAddressOf(page.href) },
 		structured({
 			"@type": "TechArticle",
 			headline: page.searchTitle ?? page.title,

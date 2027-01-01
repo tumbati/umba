@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { SourceFile } from "./modules";
 import { packageName, readStyles, styleFiles, withVersion } from "./source";
@@ -16,6 +16,9 @@ export interface Options {
 	overwrite: boolean;
 	dryRun: boolean;
 	skipInstall: boolean;
+	/** The folder that every change must stay inside. */
+	within?: string;
+	log: (line: string) => void;
 }
 
 interface Settings {
@@ -84,15 +87,33 @@ export function openProject(options: Options): Project {
 	};
 }
 
+function realPath(target: string): string {
+	return lstatSync(target, { throwIfNoEntry: false })
+		? realpathSync(target)
+		: path.join(realPath(path.dirname(target)), path.basename(target));
+}
+
+function ensureInside(folder: string, target: string) {
+	const relative = path.relative(realPath(folder), realPath(target));
+
+	if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+		throw new Error(`${target} is outside the project folder. Nothing was changed.`);
+	}
+}
+
 function save({ options }: Project, file: string, content: string, verb: "Create" | "Update") {
 	const target = path.resolve(options.cwd, file);
+
+	if (options.within) {
+		ensureInside(options.within, target);
+	}
 
 	if (!options.dryRun) {
 		mkdirSync(path.dirname(target), { recursive: true });
 		writeFileSync(target, content);
 	}
 
-	console.log(`${options.dryRun ? `Would ${verb.toLowerCase()}` : `${verb}d`.padEnd(8)} ${file}`);
+	options.log(`${options.dryRun ? `Would ${verb.toLowerCase()}` : `${verb}d`.padEnd(8)} ${file}`);
 }
 
 export function copy(project: Project, files: readonly SourceFile[]) {
@@ -110,14 +131,14 @@ export function copy(project: Project, files: readonly SourceFile[]) {
 
 		if (exists && !options.overwrite) {
 			changed.push(file);
-			console.log(`Kept     ${file}`);
+			options.log(`Kept     ${file}`);
 		} else {
 			save(project, file, content, exists ? "Update" : "Create");
 		}
 	}
 
 	if (changed.length > 0) {
-		console.log(
+		options.log(
 			"\nThe files marked as kept already exist with different content. Use --overwrite to replace them, or --dir to choose another folder.",
 		);
 	}
@@ -140,7 +161,7 @@ function connectTheme(project: Project) {
 	const tailwind = css && css.match(tailwindImport)?.[0];
 
 	if (!settings.stylesheet || !css || !tailwind) {
-		console.log(
+		options.log(
 			`\nNo stylesheet that imports Tailwind CSS was found. Set up Tailwind CSS 4.2 or later, then add these lines after its import.\n  ${lines.join("\n  ")}`,
 		);
 		return;
@@ -192,11 +213,11 @@ export function install({ options, installed }: Project, packages: readonly stri
 	const shown = [manager, ...rest].join(" ");
 
 	if (options.skipInstall || options.dryRun) {
-		console.log(`\nThe copied files require packages that are not listed in package.json. Run this command to install them.\n  ${shown}`);
+		options.log(`\nThe copied files require packages that are not listed in package.json. Run this command to install them.\n  ${shown}`);
 		return;
 	}
 
-	console.log(`\nInstalling ${missing.join(", ")}`);
+	options.log(`\nInstalling ${missing.join(", ")}`);
 	const windows = process.platform === "win32";
 	const { status } = spawnSync(manager, windows ? rest.map((part) => `"${part}"`) : rest, {
 		cwd: options.cwd,

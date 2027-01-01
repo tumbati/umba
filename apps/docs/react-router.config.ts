@@ -5,6 +5,7 @@ import { pages } from "./app/lib/pages";
 import { siteAddress } from "./app/lib/site";
 import { screens } from "./app/lib/screens";
 import { drawShareImages } from "./share-images";
+import { writeTextPages } from "./text-pages";
 
 const files = ["/robots.txt", "/llms.txt", "/site.webmanifest"];
 
@@ -13,6 +14,8 @@ export default {
 	async buildEnd({ reactRouterConfig }) {
 		const folder = path.join(reactRouterConfig.buildDirectory, "client");
 		await copyFile(path.join(folder, "__spa-fallback.html"), path.join(folder, "404.html"));
+
+		await writeTextPages(folder);
 
 		if (siteAddress) {
 			await drawShareImages(folder);

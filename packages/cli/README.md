@@ -19,6 +19,17 @@ The command copies the component and the files it uses, imports the theme in you
 | `npx @tumbati/umba list` | Shows every component |
 | `npx @tumbati/umba add button dialog` | Adds several components |
 | `npx @tumbati/umba add button --dry-run` | Shows the changes without making them |
+| `npx @tumbati/umba mcp` | Starts the MCP server for AI tools |
+
+## AI assistants
+
+The MCP server lets Claude Code, Cursor, VS Code and other AI tools search the components, read their props and examples, and add them to a project.
+
+```bash
+claude mcp add --scope project umba -- npx -y @tumbati/umba mcp
+```
+
+The [guide](https://umba.tumbati.com/docs/ai) covers the other tools.
 
 ## Licence
 

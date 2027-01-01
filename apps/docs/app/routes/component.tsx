@@ -5,6 +5,7 @@ import { DocsPage, type DocsSection } from "~/docs-page";
 import { Example } from "~/example";
 import { packageAddress, readApi, readImports } from "~/lib/api.server";
 import { entries } from "~/lib/catalog";
+import { headingOf } from "~/lib/example-source";
 import { readInstallGuide } from "~/lib/install.server";
 import { pageOfEntry } from "~/lib/pages";
 import { metaFor } from "~/lib/site";
@@ -44,8 +45,6 @@ export async function clientLoader({ params, serverLoader }: Route.ClientLoaderA
 }
 
 export const meta = ({ loaderData }: Route.MetaArgs) => (loaderData ? metaFor(pageOfEntry(loaderData.entry)) : []);
-
-const headingOf = (name: string) => name.replace(/(?<=[a-z])[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
 
 export default function ComponentPage({ loaderData: { entry, examples, usage, install, api } }: Route.ComponentProps) {
 	const sections = useMemo<DocsSection[]>(() => {

@@ -1,16 +1,20 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { importPattern, type SourceFile, withImports } from "./modules";
 
-const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), "source");
+export const distributed = (file: string) => path.join(path.dirname(fileURLToPath(import.meta.url)), file);
+
+const folder = distributed("source");
 
 export const styleFiles = ["styles.css", "themes.css"];
 
-const { name, exports, dependencies, peerDependencies } = JSON.parse(readFileSync(path.join(folder, "package.json"), "utf8"));
+const { name, version, exports, dependencies, peerDependencies } = JSON.parse(readFileSync(path.join(folder, "package.json"), "utf8"));
 const versions: Record<string, string> = { ...peerDependencies, ...dependencies };
 
 export const packageName: string = name;
+
+export { version };
 
 export const withVersion = (dependency: string) => (versions[dependency] ? `${dependency}@${versions[dependency]}` : dependency);
 
@@ -22,7 +26,7 @@ export function componentNames(): string[] {
 }
 
 function readModule(module: string): SourceFile {
-	const file = [`${module}.tsx`, `${module}.ts`].find((candidate) => existsSync(path.join(folder, candidate)));
+	const file = [`${module}.tsx`, `${module}.ts`].find((candidate) => readdirSync(folder).includes(candidate));
 
 	if (!file) {
 		throw new Error(`There is no component called ${module}. Run umba list to display the available components.`);

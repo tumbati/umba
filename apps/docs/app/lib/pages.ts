@@ -52,6 +52,14 @@ export const guides: Page[] = [
 			"Copy the source code of a React component into a project with one command. The tool imports the theme, installs the required packages and keeps existing files.",
 	},
 	{
+		title: "AI assistants",
+		href: "/docs/ai",
+		description: "Let Claude Code, Cursor and other AI tools find, read and add components.",
+		searchTitle: "MCP server for React components",
+		summary:
+			"Connect Claude Code, Cursor or VS Code to the Umba MCP server. The assistant can search React components, read their props and examples, and add them to a project.",
+	},
+	{
 		title: "Typeset",
 		href: "/docs/typeset",
 		description: "Style plain HTML and rendered Markdown.",
@@ -82,6 +90,8 @@ export const setupGuides: Page[] = [
 		summary: "Copy Umba components into a React project by hand. Includes the packages, shared files, theme and stylesheet needed before adding a component.",
 	},
 ];
+
+export const textAddressOf = (href: string) => `${href}.md`;
 
 export const componentsPage: Page = {
 	title: "Components",

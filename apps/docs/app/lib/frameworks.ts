@@ -1,6 +1,6 @@
 import { themeScript } from "@tumbati/umba-ui";
+import type { Code } from "./example-source";
 import type { Page } from "./pages";
-import type { Code } from "./source.server";
 
 interface Step {
 	title: string;

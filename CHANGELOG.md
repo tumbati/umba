@@ -8,6 +8,11 @@ Changes to Umba, with the most recent first. `@tumbati/umba-ui` and `@tumbati/um
 
 - [HoverCard](https://umba.tumbati.com/components/hover-card) shows a summary beside a link, and can load its content when it opens.
 
+### AI assistants
+
+- `npx @tumbati/umba mcp` starts an MCP server. Claude Code, Cursor, VS Code and other AI tools can use it to search the components, read their props and examples, and add them to a project. The [guide](https://umba.tumbati.com/docs/ai) explains how to connect it.
+- Every page of the documentation has a plain text version. Add `.md` to its address, or start from [llms.txt](https://umba.tumbati.com/llms.txt).
+
 ### Changes
 
 - [Code and CodeBlock](https://umba.tumbati.com/components/code) have their own file, so `add code` copies them. They were part of the `copy` file before. Imports from the package stay the same.
