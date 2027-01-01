@@ -20,7 +20,7 @@ pnpm release      # publishes both packages and creates the GitHub release
 - `phone-input`, `country-select`, `map-view`, `qr-code` and `qr-scanner` are separate entry points because they need optional packages. Keep them out of `src/index.ts`.
 - `packages/ui/src/styles.css` holds the default theme. `themes.css` holds the optional colours, greys and corner sizes, which are chosen with `data-` attributes.
 - `packages/cli` copies the ui sources into its own build, so a new component needs no registration there.
-- `apps/docs/app/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/app/examples`, and the site shows both the running example and its source.
+- `apps/docs/app/lib/catalog.ts` lists the documented components. Each entry points at an exported object in `apps/docs/app/examples`, and the site shows both the running example and its source. An object whose name would be a reserved word, such as `switch`, ends in `Example`.
 - `apps/docs/app/lib/pages.ts` lists the guides in reading order. Each one is a route in `apps/docs/app/routes/docs` that passes its sections to `DocsPage`. The navigation, search, footer and page turner all read this list.
 - `apps/docs/app/lib/frameworks.ts` holds the framework installation guides. `routes/docs/setup.tsx` displays them.
 - `apps/docs/app/lib/site.ts` holds the metadata for search engines. Pages set `searchTitle` and `summary` in `pages.ts`. `VITE_SITE_URL` gives the public address at build time.

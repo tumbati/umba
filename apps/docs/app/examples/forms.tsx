@@ -210,17 +210,11 @@ export const datePicker = {
 	},
 };
 
-export const choices = {
-	Checkbox() {
-		return (
-			<div className="grid gap-4">
-				<Checkbox defaultChecked label="Include insurance" description="Covers the car from the port to delivery." />
-				<Checkbox indeterminate label="All documents" />
-				<Checkbox disabled label="Express customs clearance" />
-			</div>
-		);
+export const checkbox = {
+	Default() {
+		return <Checkbox defaultChecked label="Include insurance" description="Covers the car from the port to delivery." />;
 	},
-	CheckboxGroup() {
+	Group() {
 		return (
 			<Field label="Notification types">
 				<CheckboxGroup
@@ -228,30 +222,95 @@ export const choices = {
 					options={[
 						{ value: "arrival", label: "Arrivals" },
 						{ value: "payment", label: "Payments" },
+						{ value: "delay", label: "Delays" },
 					]}
 				/>
 			</Field>
 		);
 	},
-	Radio() {
+	SelectAll() {
+		const documents = ["Invoice", "Insurance certificate", "Customs declaration"];
+		const [chosen, setChosen] = useState(["Invoice"]);
+		const all = chosen.length === documents.length;
+
+		return (
+			<div className="grid gap-3">
+				<Checkbox
+					label="All documents"
+					checked={all}
+					indeterminate={chosen.length > 0 && !all}
+					onCheckedChange={(checked) => setChosen(checked ? documents : [])}
+				/>
+				<CheckboxGroup
+					aria-label="Documents"
+					className="pl-7"
+					value={chosen}
+					onValueChange={setChosen}
+					options={documents.map((name) => ({ value: name, label: name }))}
+				/>
+			</div>
+		);
+	},
+	Disabled() {
+		return (
+			<div className="grid gap-4">
+				<Checkbox disabled label="Express customs clearance" />
+				<Checkbox disabled defaultChecked label="Standard delivery" />
+			</div>
+		);
+	},
+};
+
+export const radioGroup = {
+	Default() {
 		return (
 			<Field label="Role">
 				<RadioGroup options={roles} defaultValue="editor" />
 			</Field>
 		);
 	},
-	RadioCards() {
+	Cards() {
 		return (
 			<Field label="Role" className="w-full">
 				<RadioGroup variant="cards" options={roles} defaultValue="editor" />
 			</Field>
 		);
 	},
-	Switch() {
+	DisabledOption() {
+		return (
+			<Field label="Delivery">
+				<RadioGroup
+					defaultValue="standard"
+					options={[
+						{ value: "standard", label: "Standard", description: "Arrives in five days." },
+						{ value: "express", label: "Express", description: "Not available in this area.", disabled: true },
+					]}
+				/>
+			</Field>
+		);
+	},
+};
+
+export const switchExample = {
+	Default() {
+		return <Switch defaultChecked label="Email alerts" />;
+	},
+	Settings() {
 		return (
 			<div className="w-full max-w-sm divide-y *:py-3">
 				<Switch defaultChecked label="Email alerts" description="Sent when a car clears customs." />
 				<Switch label="Weekly summary" description="Sent every Monday." />
+			</div>
+		);
+	},
+	WithoutLabel() {
+		return <Switch defaultChecked aria-label="Publish the article" />;
+	},
+	Disabled() {
+		return (
+			<div className="w-full max-w-sm divide-y *:py-3">
+				<Switch disabled label="Two-step sign-in" description="Managed by your organisation." />
+				<Switch disabled defaultChecked label="Security alerts" description="These alerts are always sent." />
 			</div>
 		);
 	},
@@ -266,18 +325,63 @@ export const slider = {
 	},
 };
 
-export const specialInputs = {
-	Phone() {
+export const phoneInput = {
+	Default() {
 		return (
-			<Field label="Phone" className="w-full max-w-72">
+			<Field label="Phone number" className="w-full max-w-72">
 				<PhoneInput defaultCountry="MW" defaultValue="+265991234567" />
 			</Field>
 		);
 	},
-	OneTimeCode() {
+	Validation() {
+		const [message, setMessage] = useState("Enter a phone number.");
+
+		return (
+			<Field label="Phone number" hint={message} className="w-full max-w-72">
+				<PhoneInput
+					defaultCountry="MW"
+					onValueChange={(value, valid) => setMessage(valid ? `The number is ${value}.` : "The number is incomplete.")}
+				/>
+			</Field>
+		);
+	},
+	Disabled() {
+		return (
+			<Field label="Phone number" className="w-full max-w-72">
+				<PhoneInput disabled defaultCountry="ZM" defaultValue="+260971234567" />
+			</Field>
+		);
+	},
+};
+
+export const otpInput = {
+	Default() {
 		return (
 			<Field label="Verification code" hint="Enter the code sent to your phone.">
 				<OtpInput />
+			</Field>
+		);
+	},
+	Length() {
+		return (
+			<Field label="Collection code" hint="Enter the four digits on the receipt.">
+				<OtpInput length={4} />
+			</Field>
+		);
+	},
+	Masked() {
+		return (
+			<Field label="PIN" hint="The digits are hidden as you type.">
+				<OtpInput length={4} mask />
+			</Field>
+		);
+	},
+	OnComplete() {
+		const [message, setMessage] = useState("The code is checked after the last digit.");
+
+		return (
+			<Field label="Verification code" hint={message}>
+				<OtpInput onValueComplete={(code) => setMessage(`Checking the code ${code}.`)} />
 			</Field>
 		);
 	},
