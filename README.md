@@ -15,8 +15,16 @@
   <a href="https://umba.tumbati.com/components">Components</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#theming">Theming</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#contributing">Contributing</a> ·
   <a href="LICENSE">MIT licence</a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@tumbati/umba-ui"><img src="https://img.shields.io/npm/v/%40tumbati%2Fumba-ui?label=umba-ui&color=42c26a" alt="Version of @tumbati/umba-ui on npm"></a>
+  <a href="https://www.npmjs.com/package/@tumbati/umba"><img src="https://img.shields.io/npm/v/%40tumbati%2Fumba?label=umba%20cli&color=42c26a" alt="Version of @tumbati/umba on npm"></a>
+  <a href="https://github.com/tumbati/umba/releases"><img src="https://img.shields.io/github/v/release/tumbati/umba?label=release&color=42c26a" alt="Latest release on GitHub"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/tumbati/umba?label=licence&color=42c26a" alt="MIT licence"></a>
 </p>
 
 Umba is an open source design system for building web applications with React. It covers the everyday controls, such as buttons, forms and dialogs, and the larger parts that business applications need, such as data tables, invoices, file imports, permissions and change history.
@@ -148,17 +156,40 @@ pnpm test
 pnpm build:docs
 ```
 
+Describe each change that affects users under **Unreleased** in the [changelog](CHANGELOG.md).
+
 | Folder | Contents |
 | --- | --- |
 | `packages/ui` | The components and the theme |
 | `packages/cli` | The command line tool |
 | `apps/docs` | The documentation and example pages |
+| `scripts` | The release command |
 
 To publish the documentation, set its public address at build time. Canonical addresses, the sitemap and share images need it.
 
 ```bash
 VITE_SITE_URL=https://your-domain.example pnpm build:docs
 ```
+
+## Releases
+
+Every version is listed on the [releases page](https://github.com/tumbati/umba/releases) and published to npm as [`@tumbati/umba-ui`](https://www.npmjs.com/package/@tumbati/umba-ui) and [`@tumbati/umba`](https://www.npmjs.com/package/@tumbati/umba). Both packages share the same version number.
+
+| Change | Example | Contents |
+| --- | --- | --- |
+| Patch | 0.1.0 to 0.1.1 | Corrections |
+| Minor | 0.1.0 to 0.2.0 | New components, and changes that may need an update to your code |
+
+After version 1.0.0, changes that need an update to your code will increase the first number instead.
+
+Maintainers publish a version from the `master` branch.
+
+```bash
+pnpm release minor --dry-run
+pnpm release minor
+```
+
+The command runs every check, updates both packages and the changelog, publishes to npm and creates the GitHub release. If it stops before the end, run `pnpm release` to finish.
 
 ## About the project
 
@@ -169,3 +200,5 @@ The name comes from the Swahili/Tumbuka/Chewa word *umba*, which means to create
 ## Licence
 
 Umba is available under the [MIT licence](LICENSE). You can use it in personal and commercial projects.
+
+The package manager icons in the documentation come from [Devicon](https://github.com/devicons/devicon) (MIT) and [SVG Logos](https://github.com/gilbarbara/logos) (CC0).
