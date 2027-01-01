@@ -88,7 +88,7 @@ export function DocumentViewer({
 					{shown === "pdf" ? (
 						<iframe src={src} title={name} className="w-full flex-1 border-0" />
 					) : shown === "image" ? (
-						<div tabIndex={0} role="group" aria-label="Preview" className={cn("min-h-0 flex-1 overflow-auto", focusRing, "focus-visible:ring-inset")}>
+						<div tabIndex={0} role="group" aria-label="Preview" className={cn("min-h-0 flex-1 overflow-auto", focusRing, "focus-visible:-outline-offset-2")}>
 							<div className="flex min-h-full p-4" style={{ width: `${(zooms[zoom] ?? 1) * 100}%` }}>
 								<img
 									src={src}

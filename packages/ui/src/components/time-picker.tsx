@@ -3,7 +3,7 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { Clock as ClockIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { cn } from "./cn";
 import { DatePicker } from "./date-picker";
 import { fieldFrame, fieldHeight, focusRing, listSurface, optionClass } from "./styles";
@@ -88,6 +88,7 @@ export function TimePicker({
 	className,
 	"aria-label": ariaLabel,
 }: SharedProps & TimeOptions & { placeholder?: string }) {
+	const triggerId = useId();
 	const [text, setText] = useState(() => showTime(value ?? defaultValue, clock));
 	const current = readTime(text) ?? text.trim();
 
@@ -121,6 +122,7 @@ export function TimePicker({
 						className="h-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:text-muted-foreground"
 					/>
 					<Autocomplete.Trigger
+						id={triggerId}
 						aria-label="Open the list of times"
 						aria-labelledby={undefined}
 						className={cn(
@@ -134,7 +136,7 @@ export function TimePicker({
 				<Autocomplete.Portal>
 					<Autocomplete.Positioner sideOffset={6} collisionPadding={8} className="z-50 outline-none">
 						<Autocomplete.Popup className={cn(listSurface, "max-h-[min(var(--available-height),16rem)]")}>
-							<Autocomplete.List>
+							<Autocomplete.List aria-label="Times">
 								{(time: string) => (
 									<Autocomplete.Item
 										key={time}

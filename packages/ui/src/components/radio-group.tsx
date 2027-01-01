@@ -4,11 +4,12 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { ChoiceRow } from "./choice-row";
 import { cn } from "./cn";
+import { useGroupLabel } from "./field";
 import type { Option } from "./option";
 import { focusRing } from "./styles";
 
 const dotClass = cn(
-	"relative flex size-4.5 shrink-0 items-center justify-center rounded-full border border-border-strong bg-field pointer-coarse:size-5",
+	"relative flex size-4.5 shrink-0 items-center justify-center rounded-full border border-border-strong bg-field forced-color-adjust-none pointer-coarse:size-5",
 	"transition-[background-color,border-color] duration-150 data-checked:border-selected data-checked:bg-selected",
 	"data-disabled:cursor-not-allowed data-disabled:opacity-55 data-invalid:border-destructive",
 	focusRing,
@@ -32,6 +33,7 @@ export function RadioGroup<Value extends string>({
 	onValueChange?: (value: Value) => void;
 	className?: string;
 }) {
+	useGroupLabel();
 	const cards = variant === "cards";
 
 	return (

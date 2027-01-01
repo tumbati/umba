@@ -104,6 +104,7 @@ export function DatePicker({
 						onOpenChange={setOpen}
 						align="end"
 						sideOffset={10}
+						label="Calendar"
 						className="p-3"
 						trigger={
 							<IconButton size="sm" label="Open the calendar" disabled={disabled} className="-mr-1.5">
@@ -159,6 +160,7 @@ export function DateRangePicker({
 		const date = readDate(day);
 		return date ? format(date, displayFormat) : day;
 	};
+	const shownRange = value ? `${show(value.from)} to ${show(value.to)}` : placeholder;
 
 	function commit(range: DateRange | null) {
 		onValueChange(range);
@@ -172,15 +174,16 @@ export function DateRangePicker({
 				setDraft(value ? { from: readDate(value.from), to: readDate(value.to) } : undefined);
 				setOpen(next);
 			}}
+			label={ariaLabel ?? "Date range"}
 			className="p-0"
 			trigger={
 				<Button
-					aria-label={ariaLabel}
+					aria-label={ariaLabel && `${ariaLabel}, ${shownRange}`}
 					disabled={disabled}
 					className={cn("justify-start font-normal", !value && "text-muted-foreground", className)}
 				>
 					<CalendarDays aria-hidden="true" className="text-muted-foreground" />
-					{value ? `${show(value.from)} to ${show(value.to)}` : placeholder}
+					{shownRange}
 				</Button>
 			}
 		>

@@ -19,7 +19,7 @@ export function Switch({
 	const control = (
 		<SwitchPrimitive.Root
 			className={cn(
-				"relative inline-flex h-5 w-8.5 shrink-0 items-center rounded-full bg-border-strong p-0.5",
+				"relative inline-flex h-5 w-8.5 shrink-0 items-center rounded-full bg-border-strong p-0.5 forced-color-adjust-none",
 				"transition-colors duration-200 after:absolute after:-inset-2 data-checked:bg-selected",
 				"data-disabled:cursor-not-allowed data-disabled:opacity-55",
 				focusRing,

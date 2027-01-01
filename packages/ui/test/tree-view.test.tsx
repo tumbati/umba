@@ -10,8 +10,8 @@ describe("TreeView", () => {
 		{ id: "assets", label: "Assets", items: [{ id: "cash", label: "Cash" }, { id: "stock", label: "Stock" }] },
 		{ id: "income", label: "Income" },
 	];
-	const names = () => screen.getAllByRole("treeitem").map((row) => row.getAttribute("aria-label"));
-	const focused = () => document.activeElement?.getAttribute("aria-label");
+	const names = () => screen.getAllByRole("treeitem").map((row) => row.textContent);
+	const focused = () => document.activeElement?.textContent;
 
 	it("is one tab stop that the arrow keys move through", async () => {
 		render(<TreeView label="Accounts" items={items} />);

@@ -21,7 +21,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
 							{render ? (
 								cloneElement(
 									render,
-									{ className: cn("truncate rounded-sm px-1 transition-colors hover:text-foreground", focusRing) },
+									{ className: cn("-my-1 truncate rounded-sm px-1 py-1 transition-colors hover:text-foreground", focusRing) },
 									label,
 								)
 							) : (

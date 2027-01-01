@@ -29,7 +29,7 @@ export function Gallery() {
 						<Link
 							to={`/components/${slug}`}
 							prefetch="intent"
-							className="group inline-flex items-center gap-1 rounded-sm outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30"
+							className="group inline-flex items-center gap-1 rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
 							{title}
 							<ArrowUpRight

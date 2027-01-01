@@ -43,7 +43,7 @@ export function SegmentedControl<Value extends string>({
 					title={iconOnly ? option.label : undefined}
 					className={cn(
 						"relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md text-ui font-medium text-muted-foreground transition-colors select-none hover:text-foreground",
-						"has-checked:text-foreground has-disabled:pointer-events-none has-disabled:opacity-50 has-focus-visible:ring-3 has-focus-visible:ring-ring/30",
+						"has-checked:text-foreground has-disabled:pointer-events-none has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
 						"[&_svg:not([class*='size-'])]:size-4",
 						size === "sm" ? "h-6 px-2 pointer-coarse:h-8" : "h-8 px-3 pointer-coarse:h-10",
 					)}

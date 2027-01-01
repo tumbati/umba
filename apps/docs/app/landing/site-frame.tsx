@@ -12,7 +12,7 @@ import { DocsSearch } from "../search";
 const main = [guideAt("/docs"), componentsPage, examplesPage, guideAt("/docs/theming"), guideAt("/docs/typeset"), guideAt("/docs/changelog")];
 
 const linkClass =
-	"rounded-sm text-ui text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30";
+	"rounded-sm text-ui text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
 	const [open, setOpen] = useState(false);

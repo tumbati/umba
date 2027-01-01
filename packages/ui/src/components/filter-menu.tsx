@@ -43,6 +43,7 @@ export function FilterMenu({
 				setDraft(value);
 				setOpen(next);
 			}}
+			label="Filters"
 			className="w-72"
 			trigger={
 				<Button size={size}>

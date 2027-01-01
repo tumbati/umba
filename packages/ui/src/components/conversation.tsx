@@ -71,7 +71,7 @@ export function Conversation({
 	}, [messages.length, latest?.id]);
 
 	return (
-		<section aria-label={label} className={cn("flex min-h-0 w-full flex-col", className)}>
+		<div className={cn("flex min-h-0 w-full flex-col", className)}>
 			<div
 				ref={log}
 				role="log"
@@ -80,7 +80,7 @@ export function Conversation({
 				onScroll={({ currentTarget: { scrollHeight, scrollTop, clientHeight } }) => {
 					follow.current = scrollHeight - scrollTop - clientHeight < nearEnd;
 				}}
-				className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain p-4", focusRing, "focus-visible:ring-inset")}
+				className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain p-4", focusRing, "focus-visible:-outline-offset-2")}
 			>
 				{messages.length === 0 ? (
 					<EmptyState icon={<MessagesSquare aria-hidden="true" />} title={empty} />
@@ -110,7 +110,7 @@ export function Conversation({
 					{...{ attachments, accept, maxSize, placeholder }}
 				/>
 			) : null}
-		</section>
+		</div>
 	);
 }
 

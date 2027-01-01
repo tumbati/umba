@@ -66,7 +66,7 @@ function Article() {
 				</li>
 			</ol>
 			<h3>Example costs</h3>
-			<table>
+			<table tabIndex={0} aria-label="Example costs">
 				<thead>
 					<tr>
 						<th>Item</th>

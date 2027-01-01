@@ -47,7 +47,7 @@ export function ChartLegend({ items, className }: { items: { label: string; ink:
 		<ul className={cn("flex flex-wrap gap-x-4 gap-y-1.5 text-ui", className)}>
 			{items.map(({ label, ink, note }) => (
 				<li key={label} className="flex items-center gap-2">
-					<span aria-hidden="true" className="size-2 shrink-0 rounded-[3px]" style={{ background: ink }} />
+					<span aria-hidden="true" className="size-2 shrink-0 rounded-[3px] forced-color-adjust-none" style={{ background: ink }} />
 					<span className="text-muted-foreground">{label}</span>
 					{note ? <span className="ml-auto tabular-nums">{note}</span> : null}
 				</li>
@@ -160,7 +160,7 @@ export function Chart({
 					tabIndex={0}
 					role="group"
 					aria-label={`${label}. Use the left and right arrow keys to read each value.`}
-					className="relative rounded-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+					className="relative rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					style={{ height }}
 					onPointerMove={track}
 					onPointerLeave={() => setActive(null)}
@@ -198,7 +198,7 @@ export function Chart({
 
 								return (
 									<span key={item.key} className="flex items-center gap-2 whitespace-nowrap">
-										<span className="size-2 rounded-[3px]" style={{ background: inks[index] }} />
+										<span className="size-2 rounded-[3px] forced-color-adjust-none" style={{ background: inks[index] }} />
 										<span className="text-muted-foreground">{item.label}</span>
 										<span className="ml-auto pl-3 font-medium">
 											{value === null || value === undefined ? "No data" : format(value)}
@@ -277,7 +277,7 @@ function Bars({ data, series, inks, stacked, heightOf, active }: MarksProps & { 
 								<span
 									key={item.key}
 									className={cn(
-										"w-[70%] max-w-6",
+										"w-[70%] max-w-6 forced-color-adjust-none",
 										stacked ? "absolute" : "relative",
 										value < 0 ? "rounded-b-sm" : (!stacked || index === series.length - 1) && "rounded-t-sm",
 									)}
@@ -358,7 +358,7 @@ function Lines({
 						return value === null || value === undefined ? null : (
 							<span
 								key={item.key}
-								className="absolute size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full ring-2 ring-card"
+								className="absolute size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full ring-2 ring-card forced-color-adjust-none"
 								style={{ background: inks[index], left: `${centreOf(active)}%`, bottom: `${heightOf(value)}%` }}
 							/>
 						);
@@ -419,7 +419,7 @@ export function ShareBar({
 
 	return (
 		<div className={cn("grid gap-3", className)}>
-			<div role="img" aria-label={describe(label, slices, format)} className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-muted">
+			<div role="img" aria-label={describe(label, slices, format)} className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-muted forced-color-adjust-none">
 				{slices.map((slice, index) =>
 					slice.value > 0 ? (
 						<span

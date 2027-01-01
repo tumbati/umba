@@ -2,7 +2,7 @@
 
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { cn } from "./cn";
 
 export interface FieldProps {
@@ -18,6 +18,18 @@ export interface FieldProps {
 	children: ReactNode;
 }
 
+const GroupContext = createContext<(grouped: boolean) => void>(() => {});
+
+/** Marks the control as a group, which a label element cannot point at. */
+export function useGroupLabel() {
+	const setGrouped = useContext(GroupContext);
+
+	useEffect(() => {
+		setGrouped(true);
+		return () => setGrouped(false);
+	}, [setGrouped]);
+}
+
 export const labelClass = "text-ui font-medium text-foreground data-disabled:opacity-55";
 export const hintClass = "text-ui text-muted-foreground";
 
@@ -30,6 +42,8 @@ export function RequiredMark() {
 }
 
 export function Field({ label, hint, error, required, aside, name, disabled, className, children }: FieldProps) {
+	const [grouped, setGrouped] = useState(false);
+
 	return (
 		<FieldPrimitive.Root
 			name={name}
@@ -38,13 +52,13 @@ export function Field({ label, hint, error, required, aside, name, disabled, cla
 			className={cn("grid min-w-0 grid-cols-1 content-start gap-1.5", className)}
 		>
 			<div className="flex items-baseline justify-between gap-3">
-				<FieldPrimitive.Label className={labelClass}>
+				<FieldPrimitive.Label className={labelClass} nativeLabel={!grouped} render={grouped ? <div /> : undefined}>
 					{label}
 					{required ? <RequiredMark /> : null}
 				</FieldPrimitive.Label>
 				{aside ? <span className="text-ui">{aside}</span> : null}
 			</div>
-			{children}
+			<GroupContext value={setGrouped}>{children}</GroupContext>
 			{hint && !error ? <FieldPrimitive.Description className={hintClass}>{hint}</FieldPrimitive.Description> : null}
 			{error ? (
 				<FieldPrimitive.Error match className="text-ui text-destructive">

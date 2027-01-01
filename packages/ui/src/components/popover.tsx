@@ -9,6 +9,7 @@ type Placement = Pick<PopoverPrimitive.Positioner.Props, "side" | "align" | "sid
 
 export function Popover({
 	trigger,
+	label,
 	title,
 	description,
 	open,
@@ -21,6 +22,8 @@ export function Popover({
 	children,
 }: Placement & {
 	trigger: ReactElement;
+	/** The accessible name of a popover without a title. */
+	label?: string;
 	title?: ReactNode;
 	description?: ReactNode;
 	open?: boolean;
@@ -41,6 +44,7 @@ export function Popover({
 					className="z-50"
 				>
 					<PopoverPrimitive.Popup
+						aria-label={label}
 						className={cn(floatingSurface, "max-h-(--available-height) max-w-(--available-width) min-w-56 overflow-y-auto p-4 text-sm", className)}
 					>
 						{title || description ? (

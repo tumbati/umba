@@ -23,9 +23,9 @@ export function DocsPage({ page, sections, lead }: { page: Page; sections: DocsS
 						</PageSection>
 					))}
 				</div>
-				<aside className="max-xl:hidden">
+				<div className="max-xl:hidden">
 					<Contents key={page.href} items={sections} />
-				</aside>
+				</div>
 			</div>
 			<PageTurner {...neighboursOf(page.href)} />
 		</>

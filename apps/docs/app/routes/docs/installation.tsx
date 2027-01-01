@@ -1,5 +1,6 @@
 import { Typeset } from "@tumbati/umba-ui";
 import { Link } from "react-router";
+import { TableFrame } from "~/table-frame";
 import { DocsPage } from "~/docs-page";
 import { LinkGrid } from "~/link-grid";
 import { guideAt, setupGuides } from "~/lib/pages";
@@ -78,7 +79,7 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 						<li key={href} className="relative rounded-xl bg-card p-5 shadow-raised transition-colors hover:bg-surface">
 							<a
 								href={href}
-								className="text-sm font-semibold tracking-tight outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring/30"
+								className="text-sm font-semibold tracking-tight after:absolute after:inset-0 after:rounded-xl outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
 							>
 								{title}
 							</a>
@@ -153,7 +154,7 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 					title: "Copied components and the package",
 					description: "Both use the same source code and theme. A project can also use the package and copy only the components it needs to change.",
 					body: (
-						<div className="relative overflow-x-auto rounded-xl bg-card shadow-raised">
+						<TableFrame label="Copied components and the package">
 							<table aria-label="Copied components and the package" className="w-full text-left text-ui">
 								<thead className="border-b text-muted-foreground *:*:px-4 *:*:py-2.5 *:*:font-medium">
 									<tr>
@@ -174,7 +175,7 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 									))}
 								</tbody>
 							</table>
-						</div>
+						</TableFrame>
 					),
 				},
 				{
