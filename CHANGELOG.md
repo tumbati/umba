@@ -1,0 +1,36 @@
+# Changelog
+
+Changes to Umba, with the most recent first. `@tumbati/umba-ui` and `@tumbati/umba` always share the same version.
+
+## Unreleased
+
+## 0.1.0 (1 January 2027)
+
+The first public release of the component package and the command line tool.
+
+### Components
+
+- More than 60 components for forms, tables, charts, overlays, navigation and feedback. Each one is a single import that accepts its content as props.
+- [DataTable](https://umba.tumbati.com/components/data-table) can hide columns, expand rows, add a totals row and keep its header in view.
+- [LineItems](https://umba.tumbati.com/components/line-items), [PrintLayout](https://umba.tumbati.com/components/print-layout) and [SignaturePad](https://umba.tumbati.com/components/signature-pad) prepare invoices, reports and signed documents.
+- [ImportWizard](https://umba.tumbati.com/components/import-wizard) imports records from a CSV file, and [FormWizard](https://umba.tumbati.com/components/form-wizard) divides a long form into steps.
+- [Gallery](https://umba.tumbati.com/components/gallery), [DocumentViewer](https://umba.tumbati.com/components/document-viewer), [Scheduler](https://umba.tumbati.com/components/scheduler), [Board](https://umba.tumbati.com/components/board) and [Conversation](https://umba.tumbati.com/components/conversation) display records and workflows.
+- [PermissionTable](https://umba.tumbati.com/components/permission-table) sets the permissions of each role, and [ChangeHistory](https://umba.tumbati.com/components/change-history) shows who changed a record.
+- [TreeView](https://umba.tumbati.com/components/tree-view), [SortableList](https://umba.tumbati.com/components/sortable-list) and [TagInput](https://umba.tumbati.com/components/tag-input) display and edit lists.
+- [QrCode and QrScanner](https://umba.tumbati.com/components/qr-codes) display and scan QR codes, and [MapView](https://umba.tumbati.com/components/map-view) displays places and a route on a map.
+- [Typeset](https://umba.tumbati.com/docs/typeset) styles rendered Markdown and other plain HTML.
+
+### Themes
+
+- The [theme](https://umba.tumbati.com/docs/theming) includes every Tailwind CSS colour and shade, nine sets of greys and five corner sizes. They can be set for a page or for a single component.
+- Every component supports light and dark themes.
+- [ThemePicker](https://umba.tumbati.com/components/theme) lets users choose and save their own colours.
+
+### Command line tool
+
+- The [command line tool](https://umba.tumbati.com/docs/cli) adds a single component to an existing project with one command. It imports the theme and installs the required packages.
+
+### Requirements
+
+- React 19
+- Tailwind CSS 4.2 or later

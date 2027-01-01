@@ -11,6 +11,7 @@ pnpm typecheck
 pnpm test
 pnpm dev          # documentation site, which reads the built ui package
 pnpm build:docs
+pnpm release      # publishes both packages and creates the GitHub release
 ```
 
 ## Structure
@@ -29,6 +30,9 @@ pnpm build:docs
 - `apps/docs/public/samples` holds the drawings and sample documents the examples use.
 - The props tables are read from the component source at build time, so a comment on a prop appears on the site.
 - `apps/docs` uses React Router 8 in framework mode. Every page is rendered to static HTML at build time, so loaders run only during the build.
+
+- `CHANGELOG.md` is the only source for the changelog page and the notes of each GitHub release. Describe changes that affect users under `Unreleased`.
+- `scripts/release.ts` publishes both packages with one version. Run it with `pnpm release`, on a computer and not in GitHub Actions.
 
 ## Component rules
 
