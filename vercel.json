@@ -5,7 +5,11 @@
 	"buildCommand": "pnpm build && VITE_SITE_URL=https://umba.tumbati.com pnpm build:docs",
 	"outputDirectory": "apps/docs/build/client",
 	"trailingSlash": false,
-	"redirects": [{ "source": "/social.png", "destination": "/social/home.png", "permanent": true }],
+	"redirects": [
+		{ "source": "/social.png", "destination": "/social/home.png", "permanent": true },
+		{ "source": "/components/choices", "destination": "/components/checkbox", "permanent": true },
+		{ "source": "/components/special-inputs", "destination": "/components/phone-input", "permanent": true }
+	],
 	"headers": [
 		{
 			"source": "/assets/(.*)",

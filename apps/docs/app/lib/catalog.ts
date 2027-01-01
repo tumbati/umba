@@ -10,7 +10,7 @@ export interface Entry {
 }
 
 const entry = (file: ExampleFile, name: string, title: string, description: string, ...sources: string[]): Entry => {
-	const slug = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+	const slug = name.replace(/Example$/, "").replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 	return { slug, title, description, file, name, sources: sources.length > 0 ? sources : [slug] };
 };
 
@@ -35,9 +35,12 @@ export const catalog: { label: string; entries: Entry[] }[] = [
 			entry("forms", "combobox", "Combobox", "Searches a long list of options, which can be loaded from a server.", "combobox", "country-select"),
 			entry("forms", "datePicker", "Date picker", "Accepts a date or a date range, typed or selected from a calendar."),
 			entry("forms", "timePicker", "Time picker", "Accepts a time, or a date and time together."),
-			entry("forms", "choices", "Checkbox, radio and switch", "Turns options on or off, or selects one option from a small set.", "checkbox", "radio-group", "switch"),
+			entry("forms", "checkbox", "Checkbox", "Turns an option on or off, or selects several options from a list."),
+			entry("forms", "radioGroup", "Radio group", "Selects one option from a small set, as a list or as cards."),
+			entry("forms", "switchExample", "Switch", "Turns a setting on or off immediately."),
 			entry("forms", "slider", "Slider", "Selects an approximate value or range."),
-			entry("forms", "specialInputs", "Phone and one-time code", "Accepts phone numbers and verification codes.", "phone-input", "otp-input"),
+			entry("forms", "phoneInput", "Phone input", "Accepts an international phone number and checks it."),
+			entry("forms", "otpInput", "OTP input", "Accepts a one-time code or a PIN, with a box for each character."),
 			entry("forms", "fileUpload", "File upload", "Accepts dropped or selected files and checks their type and size."),
 			entry("forms", "inlineEdit", "Inline edit", "Edits a single value in place, without opening a dialog."),
 			entry("forms", "saveBar", "Save bar", "Appears when a form has unsaved changes."),

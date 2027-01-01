@@ -9,7 +9,7 @@ const shown: Record<string, string> = {
 	"segmented-control": "Labels",
 	input: "Affixes",
 	select: "Multiple",
-	choices: "Checkbox",
+	checkbox: "SelectAll",
 	"date-picker": "Default",
 	slider: "Default",
 	toasts: "Kinds",
