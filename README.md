@@ -37,9 +37,6 @@ You own the code you copy. Use the components as they are, adjust them through t
 
 Umba needs React 19 and Tailwind CSS 4.2 or later.
 
-> [!NOTE]
-> The packages are not on npm yet. Until the first release, [run Umba from source](#run-from-source).
-
 ### Add a component to a project
 
 Run this command from the folder that contains `package.json`.

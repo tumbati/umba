@@ -3,6 +3,8 @@
 	"version": "0.1.0",
 	"description": "Accessible React components for Tailwind CSS, with light and dark themes in every Tailwind CSS colour.",
 	"keywords": ["react", "react-components", "component-library", "design-system", "tailwindcss", "ui", "ui-kit", "accessibility", "base-ui", "dark-mode"],
+	"homepage": "https://umba.tumbati.com",
+	"bugs": "https://github.com/tumbati/umba/issues",
 	"license": "MIT",
 	"type": "module",
 	"repository": {
