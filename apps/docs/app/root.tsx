@@ -6,10 +6,11 @@ import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
+import { releases } from "./lib/releases.server";
 import { siteName } from "./lib/site";
 import { readStars } from "./lib/stars.server";
 
-export const loader = async () => ({ stars: await readStars() });
+export const loader = async () => ({ stars: await readStars(), version: releases[0]?.version });
 
 export const links: Route.LinksFunction = () => [
 	{ rel: "preload", href: geist, as: "font", type: "font/woff2", crossOrigin: "anonymous" },

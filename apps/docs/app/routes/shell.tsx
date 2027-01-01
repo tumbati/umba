@@ -5,6 +5,7 @@ import { componentsPage, examplesPage, guides, setupGuides } from "~/lib/pages";
 import { GitHubLink } from "~/github-link";
 import { Logo } from "~/logo";
 import { DocsSearch } from "~/search";
+import { VersionLink } from "~/version-link";
 
 export default function Shell() {
 	const { pathname } = useLocation();
@@ -38,8 +39,8 @@ export default function Shell() {
 			header={
 				<>
 					<DocsSearch />
-					<div className="flex shrink-0 items-center gap-4">
-						<code className="font-mono text-xs text-muted-foreground max-md:hidden">@tumbati/umba-ui</code>
+					<div className="flex shrink-0 items-center gap-3">
+						<VersionLink />
 						<div className="flex items-center gap-1.5">
 							<GitHubLink />
 							<ThemePicker />
