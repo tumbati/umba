@@ -8,6 +8,7 @@ import { GitHubLink } from "../github-link";
 import { Logo } from "../logo";
 import { gutter } from "../page";
 import { DocsSearch } from "../search";
+import { VersionLink } from "../version-link";
 
 const main = [guideAt("/docs"), componentsPage, examplesPage, guideAt("/docs/theming"), guideAt("/docs/typeset"), guideAt("/docs/changelog")];
 
@@ -32,7 +33,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 					open={open}
 					onOpenChange={setOpen}
 					trigger={
-						<IconButton label="Open navigation" className="-mr-4 -ml-2 lg:hidden">
+						<IconButton label="Open navigation" className="-mr-4 -ml-2 xl:hidden">
 							<Menu aria-hidden="true" />
 						</IconButton>
 					}
@@ -45,7 +46,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 				<Link to="/" aria-label="Umba home">
 					<Logo />
 				</Link>
-				<nav aria-label="Main" className="flex gap-6 max-lg:hidden">
+				<nav aria-label="Main" className="flex gap-6 whitespace-nowrap max-xl:hidden">
 					{main.map(({ title, href }) => (
 						<Link key={href} to={href} prefetch="intent" className={linkClass}>
 							{title}
@@ -54,6 +55,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 				</nav>
 				<div className="ml-auto flex items-center gap-3">
 					<DocsSearch />
+					<VersionLink />
 					<div className="flex items-center gap-1.5">
 						<GitHubLink />
 						<ThemePicker />
