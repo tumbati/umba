@@ -76,10 +76,33 @@ export const progress = {
 	Meter() {
 		return <Meter label="Storage used" value={86} tone="warning" className="w-full max-w-sm" />;
 	},
-	Spinner() {
+};
+
+export const spinner = {
+	Default() {
 		return <Spinner label="Loading records" />;
 	},
-	Skeleton() {
+	Sizes() {
+		return (
+			<div className="flex items-center gap-6">
+				<Spinner label="Loading the total" className="size-3.5" />
+				<Spinner label="Loading the card" className="size-5" />
+				<Spinner label="Loading the page" className="size-8 text-muted-foreground" />
+			</div>
+		);
+	},
+	WithText() {
+		return (
+			<p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+				<Spinner />
+				Calculating duty
+			</p>
+		);
+	},
+};
+
+export const skeleton = {
+	Default() {
 		return (
 			<div className="flex w-full max-w-sm gap-3">
 				<Skeleton className="size-10 shrink-0 rounded-full" />
@@ -87,6 +110,23 @@ export const progress = {
 					<SkeletonText />
 				</div>
 			</div>
+		);
+	},
+	Text() {
+		return (
+			<div className="w-full max-w-sm">
+				<SkeletonText lines={4} label="Loading the description" />
+			</div>
+		);
+	},
+	Card() {
+		return (
+			<Card className="w-full max-w-sm">
+				<div className="grid gap-4">
+					<Skeleton className="h-32" />
+					<SkeletonText lines={2} label="Loading the car" />
+				</div>
+			</Card>
 		);
 	},
 };

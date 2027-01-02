@@ -113,7 +113,7 @@ Replace `../my-app` with the path to your project.
 | Data | Data table, charts, stat, card, timeline, tree view |
 | Records and workflows | Scheduler, board, print layout, import wizard, QR codes, permission table, map view |
 | Navigation | App shell, tabs, breadcrumbs, steps, pagination |
-| Feedback | Alert, banner, notifications, progress, empty state |
+| Feedback | Alert, banner, notifications, progress, spinner, skeleton, empty state |
 
 The [documentation](https://umba.tumbati.com/components) has a page for each component, with live examples, source code and props. It also includes complete [example pages](https://umba.tumbati.com/examples).
 
