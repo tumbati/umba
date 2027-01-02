@@ -7,6 +7,10 @@ import { guideAt, setupGuides } from "~/lib/pages";
 import { metaFor } from "~/lib/site";
 import { snippets } from "~/lib/source.server";
 import { gutter } from "~/page";
+import manualIcon from "~/setup-icons/manual.svg";
+import nextIcon from "~/setup-icons/next.svg";
+import reactRouterIcon from "~/setup-icons/react-router.svg";
+import viteIcon from "~/setup-icons/vite.svg";
 import { PackageCommand, SnippetBlock } from "~/snippet";
 import type { Route } from "./+types/installation";
 
@@ -28,6 +32,15 @@ export const loader = () =>
 @import "@fontsource-variable/geist-mono";`,
 		],
 	});
+
+const setupIcons: Record<string, string> = {
+	"/docs/installation/vite": viteIcon,
+	"/docs/installation/next": nextIcon,
+	"/docs/installation/react-router": reactRouterIcon,
+	"/docs/installation/manual": manualIcon,
+};
+
+const setupLinks = setupGuides.map((guide) => ({ ...guide, icon: setupIcons[guide.href] }));
 
 const starts = [
 	{ title: "Existing project", description: "Add one or more components to an application you already have.", href: "#existing-project" },
@@ -114,7 +127,7 @@ export default function Installation({ loaderData }: Route.ComponentProps) {
 					id: "frameworks",
 					title: "Framework guides",
 					description: "Each guide covers existing and new projects, and includes the complete files.",
-					body: <LinkGrid links={setupGuides} />,
+					body: <LinkGrid links={setupLinks} />,
 				},
 				{
 					id: "effects",
